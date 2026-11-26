@@ -2,6 +2,10 @@
 
 按日期倒序（多伦多日期），每次发布在最上方追加；每条一句，带 commit hash。dist/ 随源码一起提交，push main 即由 Cloudflare Workers Builds 上线。
 
+## 2026-11-26
+
+- `84b962b` 短链接计数：`/go/<短码>` 先记一次点击再 302 跳走，短码表在 worker/go-links.json（每样印刷品一行，印出去的短码不删不改名，只改去向；未知短码跳首页）。点击记在 R2 桶 nextgenergy-gated 的 go-log/ 前缀，只存国家与设备类型（手机、电脑、机器人），不存 IP、不设 Cookie、页面不加脚本。`/api/go-report` 把按短码的汇总发到公司邮箱，十分钟内只发一次，浏览器里不显示数字。首个短码 lcr-en1-author 用于《The Liquid Cooling Revolution》英文版作者简介页二维码。wrangler.jsonc 的 run_worker_first 加了 /go、/go/*。
+
 ## 2026-11-08
 
 - `85d3019` Insights 新增《The Bubble Lays the Rails》（Substack 11-08 同篇，导入脚本生成，标签 ai-economics/power/commissioning，关联 /evidence/commissioning）；修正 Insights 列表、标签页、详情页日期比实际早一天（格式化加 timeZone UTC）。
