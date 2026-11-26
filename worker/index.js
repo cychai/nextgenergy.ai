@@ -1,5 +1,6 @@
 // nextgenergy.ai Worker: serves the static site from ./dist and handles POST /api/contact,
 // POST /api/whitepaper and GET /download/commissioning-white-paper[-zh] (gated white paper, English and Chinese editions, see the second half of this file).
+// GET /go/<code> short links with a click count and GET /api/go-report are in worker/go.js.
 //
 // Contact flow: browser form → here → Gmail SMTP (worker/mail.js) → CONTACT_TO (default sales@nextgenergy.ai).
 // Nothing is stored; the enquiry lives only in the company mailbox.
@@ -12,6 +13,7 @@
 // Spam controls: same-origin check, hidden honeypot field, minimum fill time, field length limits. No third-party script.
 
 import { sendMail } from './mail.js';
+import { go, goReport, isGoPath } from './go.js';
 
 const ALLOWED_HOSTS = /^(nextgenergy\.ai|www\.nextgenergy\.ai|[a-z0-9-]+\.workers\.dev|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/i;
 const TOPICS = new Set([
@@ -310,7 +312,7 @@ async function download(request, env, id) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     let path = url.pathname;
     try { path = decodeURIComponent(path); } catch {}
@@ -318,6 +320,8 @@ export default {
       const nf = await env.ASSETS.fetch(new Request(new URL('/404', url), { method: 'GET' }));
       return new Response(nf.body, { status: 404, headers: nf.headers });
     }
+    if (isGoPath(url.pathname)) return go(request, env, ctx);   // short links with a click count, see worker/go.js
+    if (url.pathname === '/api/go-report') return goReport(request, env);
     if (url.pathname === '/api/contact') return contact(request, env);
     if (url.pathname === '/api/whitepaper') return whitepaper(request, env);
     const dl = /^\/download\/([a-z0-9-]+)$/.exec(url.pathname);

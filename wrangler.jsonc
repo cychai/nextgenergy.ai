@@ -14,7 +14,7 @@
   // The Worker runs first on its own routes. /_gated/* holds files served only through a signed download link
   // (worker/index.js), and the Worker answers 404 there. With a run_worker_first list, paths not in the list never
   // reach the Worker (wrangler 4.129 local test: POST /api/contact got 405), so every Worker route is listed.
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/download/*", "/_gated/*"] },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/download/*", "/_gated/*", "/go", "/go/*"] },
   // Gated PDF from a private R2 bucket (preferred, since the GitHub repository is public and the PDF is not committed).
   // Create the bucket, upload commissioning-white-paper.pdf, then uncomment:
   "r2_buckets": [{ "binding": "GATED_FILES", "bucket_name": "nextgenergy-gated" }]
