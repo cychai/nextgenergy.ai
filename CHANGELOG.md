@@ -4,6 +4,7 @@
 
 ## 2026-11-26
 
+- `1d35b8a` 隐私页加「When you scan a code or follow a short link」一节（#short-links）：/go/ 链接跳转前计一次数，只记国家和手机或电脑，不记 IP、不设 Cookie；页尾更新日期改为 2026-11-26。Jim 当天确认加。
 - `84b962b` 短链接计数：`/go/<短码>` 先记一次点击再 302 跳走，短码表在 worker/go-links.json（每样印刷品一行，印出去的短码不删不改名，只改去向；未知短码跳首页）。点击记在 R2 桶 nextgenergy-gated 的 go-log/ 前缀，只存国家与设备类型（手机、电脑、机器人），不存 IP、不设 Cookie、页面不加脚本。`/api/go-report` 把按短码的汇总发到公司邮箱，十分钟内只发一次，浏览器里不显示数字。首个短码 lcr-en1-author 用于《The Liquid Cooling Revolution》英文版作者简介页二维码。wrangler.jsonc 的 run_worker_first 加了 /go、/go/*。
 
 ## 2026-11-08
