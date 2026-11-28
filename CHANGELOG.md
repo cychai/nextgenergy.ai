@@ -2,6 +2,10 @@
 
 按日期倒序（多伦多日期），每次发布在最上方追加；每条一句，带 commit hash。dist/ 随源码一起提交，push main 即由 Cloudflare Workers Builds 上线。
 
+## 2026-11-28
+
+- `12cb30d` 调试作为主营业务的改版。首页头条改为液冷调试，预制化第二、仿真台第三，首屏换成「六边界 × 四闸门」证据矩阵，slogan 落成 Prove · Prefabricate · Predict，加六条优势；数字块去掉 Toronto 一格。新建调试栏目四页：/commissioning、/commissioning/scope、/commissioning/pre-fill、/commissioning/site-acceptance，共用数据在 src/data/commissioning.ts。产品主页重做为预制主页，仿真台提到第二屏并标 Sign-in required。导航改六项（Commissioning 在前）；/services/commissioning 跳 /commissioning，/services/operations 跳 /services/field#operations。口径统一：G3 为 Before production；「十个边界」改回「十个泄漏点」，交付资料包按六边界 × 四闸门编索引；故障分级 L0–L3 改 Sev 0–3；调试等级 L0–L6；commissioning authority (CxA)；controlled commissioning permit；Engineering tools 改 Planning tools。产品页、方案页加出厂放行与调试要点，设计、集成、冷板、边缘、合作方等短页扩写。经 ChatGPT 四轮校核，按白皮书 V1.6 与 SOP 对齐。白皮书留资、联系表单、短链接、后端均未动。中文站未同步；记录样张 PDF 未重做（第 2 份标题与网页不一致）。回滚点 17d87ea。
+
 ## 2026-11-26
 
 - `1d35b8a` 隐私页加「When you scan a code or follow a short link」一节（#short-links）：/go/ 链接跳转前计一次数，只记国家和手机或电脑，不记 IP、不设 Cookie；页尾更新日期改为 2026-11-26。Jim 当天确认加。
