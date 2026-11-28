@@ -1,6 +1,6 @@
 # NextGenergy — full text for language models
 
-> Prefabricated Liquid Cooling and Field Services for AI Data Centres. NextGenergy plans and designs liquid-cooled AI data centres and delivers them as prefabricated skids, CDUs, ORv3 racks and cooling plant. Across North America it also provides field testing, commissioning and operations for the liquid cooling loop, with the evidence for every boundary.
+> Liquid-Cooling Commissioning and Prefabricated Systems for AI Data Centres. NextGenergy commissions liquid-cooled AI data centres across North America and delivers prefabricated liquid cooling systems: skids, CDUs, ORv3 racks and cooling plant, with the evidence for every boundary.
 
 Source: https://nextgenergy.ai · Generated at build time · Short index: https://nextgenergy.ai/llms.txt
 
@@ -32,13 +32,13 @@ Page: https://nextgenergy.ai/evidence/leak-points
 
 ### The turnover package
 
-The turnover package is the set of records handed over with a liquid-cooling system at commissioning. In its minimum form it answers three questions for each of the ten leak points, thirty answers in all: was the boundary tested, against what acceptance criterion, and where is the record. It also carries the metering boundary drawing, fluid chemistry at fill, flow balance per branch and the CDU approach at a stated load.
+The turnover package is the set of records handed over with a liquid-cooling system at commissioning, indexed by six boundaries and four release gates. In its minimum form it answers three questions for each of the ten leak points, thirty answers in all: was the point tested, against what acceptance criterion, and where is the record. It also carries the metering boundary drawing, fluid chemistry at fill, flow balance per branch and the CDU approach at a stated load.
 
 Page: https://nextgenergy.ai/evidence/turnover
 
 ### Commissioning and acceptance criteria
 
-Commissioning and acceptance criteria are the tests and pass/fail thresholds agreed in writing before a liquid-cooling system is built, then checked at four gates: factory release, before the loop is filled, before compute is energised, and before handover. A criterion agreed after the test only describes what happened; one agreed before the work is a specification.
+Commissioning and acceptance criteria are the tests and pass/fail thresholds agreed in writing before a liquid-cooling system is built, then checked at four gates: factory release, before the loop is filled, before production, and before handover. A criterion agreed after the test only describes what happened; one agreed before the work is a specification.
 
 Page: https://nextgenergy.ai/evidence/commissioning
 
@@ -82,7 +82,7 @@ Leak risk as three failures on three timelines: manufacturing, commissioning, se
 
 **Q: How is liquid-cooling leak risk classified, and who is responsible?**
 
-A: By the clock on which the risk was created. Manufacturing leaks (a void in a braze, a crimp out of tolerance) belong to the factory and its acceptance-test records; commissioning leaks (a quick disconnect disturbed during install, a weld never passivated) belong to the integrator and commissioning agent; service-life leaks (aged hoses, hardened elastomers, depleted inhibitor) belong to the operator and its trend data. (https://nextgenergy.ai/evidence/leak-points)
+A: By the clock on which the risk was created. Manufacturing leaks (a void in a braze, a crimp out of tolerance) belong to the factory and its acceptance-test records; commissioning leaks (a quick disconnect disturbed during install, a weld never passivated) belong to the integrator and commissioning authority; service-life leaks (aged hoses, hardened elastomers, depleted inhibitor) belong to the operator and its trend data. (https://nextgenergy.ai/evidence/leak-points)
 
 **Q: What does a leak sensor actually tell you?**
 
@@ -121,7 +121,7 @@ A: Quick disconnects, because they are the highest-count removable joint in the 
 
 ### The turnover package
 
-Three questions for each of ten boundaries: tested, against what, where is the record. (https://nextgenergy.ai/evidence/turnover)
+Three questions for each of ten leak points: tested, against what, where is the record. (https://nextgenergy.ai/evidence/turnover)
 
 **Q: What should a liquid-cooling turnover package contain?**
 
@@ -129,11 +129,11 @@ A: For each of the ten leak points: the test that was done, the acceptance crite
 
 **Q: How is a turnover package scored?**
 
-A: Three questions for each of ten boundaries gives a maximum of 30 points. Count only what could be handed to an auditor today, not what is believed to have been done. A boundary that was tested but has no retrievable record scores one, not three. (https://nextgenergy.ai/tools/leak-checklist)
+A: Three questions for each of ten leak points gives a maximum of 30 points. Count only what could be handed to an auditor today, not what is believed to have been done. A leak point that was tested but has no retrievable record scores one, not three. (https://nextgenergy.ai/tools/leak-checklist)
 
 **Q: What if a boundary was tested but the record is missing?**
 
-A: Treat it as untested for acceptance purposes and re-test before handover if the boundary can still be isolated; if it cannot, record the gap explicitly in the package so the operator's service-life clock starts from a known state rather than an assumed one. (https://nextgenergy.ai/evidence/commissioning)
+A: A missing required record is logged as an open item and cannot support a pass. It is resolved before the applicable first, second or third gate. At the fourth gate, only documented items eligible for deferral may remain open, with the owner's written acceptance. Items involving safety, regulatory or OEM compliance, impaired safeguards or unfinished core tests must be resolved. (https://nextgenergy.ai/evidence/commissioning)
 
 ### Commissioning and acceptance criteria
 
@@ -141,15 +141,15 @@ Four gates from factory release to handover, with criteria written before the wo
 
 **Q: When is a liquid-cooled hall ready to carry an AI training run?**
 
-A: When the acceptance criteria agreed before the work have been tested and recorded at all four gates: factory release, before fill, before compute is energised, and before handover. Powered-on and walked-through is not the same as AI-ready; the difference is a set of numbers in the contract and the records that show they were met. (https://nextgenergy.ai/services/commissioning)
+A: A batch is ready for production when its third-gate criteria, agreed before the work, have been tested and passed and the owner authorizes operation within the approved envelope. Handover is a separate, fourth decision. Powered-on and walked-through is not the same as AI-ready; the difference is a set of numbers in the contract and the records that show they were met. (https://nextgenergy.ai/commissioning)
 
 **Q: What are the four commissioning gates for liquid cooling?**
 
-A: Gate 1, before release from the factory: pressure and leak tests per skid and CDU, cleanliness class verified by sample, material certificates against the named fluid. Gate 2, before fill: weld map complete, flush and passivation confirmed separately, all ports capped and logged. Gate 3, before compute is energised: fluid chemistry at fill, flow balance per branch, CDU approach measured. Gate 4, before handover: baselines recorded at a stated load and the turnover package assembled. (https://nextgenergy.ai/evidence/turnover)
+A: Gate 1, before release from the factory: pressure and leak tests per skid and CDU, cleanliness class verified by sample, material certificates against the named fluid. Gate 2, before fill: weld map complete, flushing confirmed against the approved cleanliness criterion, with any required passivation verified separately, all ports capped and logged. Gate 3, before production: fluid accepted after fill, flow balance per branch, alarms, isolation and switchover tested under load. Gate 4, before handover: baselines recorded at a stated load and the turnover package assembled. (https://nextgenergy.ai/evidence/turnover)
 
-**Q: Who writes the acceptance criteria, and when?**
+**Q: Who sets the acceptance criteria, and when?**
 
-A: They are written into the contract before the work, by the party accountable for the whole thermal path, and reviewed by the operator and the commissioning agent. A criterion agreed after a test only describes what happened; one agreed before is a specification that a supplier can be held to. (https://nextgenergy.ai/approach/thermal-path)
+A: They are brought to the project before the work, drawn from OCP, ASHRAE and the equipment makers' written requirements, and approved by the owner's engineer. Factory criteria go into the purchase specification. A criterion agreed after a test only describes what happened; one agreed before is a specification that a supplier can be held to. (https://nextgenergy.ai/approach/thermal-path)
 
 ### White paper: Liquid Cooling Commissioning and Site Acceptance
 
@@ -237,7 +237,7 @@ A: Something you could hand to an auditor today: a test sheet with a date, a tec
 
 ### Resources
 
-Hub for the approach pages, evidence pages, engineering tools and latest articles. (https://nextgenergy.ai/resources)
+Hub for the approach pages, evidence pages, planning tools and latest articles. (https://nextgenergy.ai/resources)
 
 ### Solutions
 
@@ -250,6 +250,42 @@ Four product families delivered as a coordinated package: prefabricated skids, O
 ### Field testing, verification and operations (North America)
 
 Four commissioning gates and a three-tier operations programme for the liquid cooling loop, on systems we supplied and on systems we did not; regulated site work is performed by licensed and insured partner companies. (https://nextgenergy.ai/services/field)
+
+### Commissioning and site acceptance
+
+Six boundaries, four release gates, pre-fill cleaning and flushing, tests under load, and a turnover package indexed by boundary and gate. (https://nextgenergy.ai/commissioning)
+
+**Q: What is liquid-cooling commissioning?**
+
+A: It is the work of proving, before production, that a liquid-cooled hall can carry its load, ride through a fault and be taken over by an operator. The thermal path is divided into six boundaries and the work passes four release gates: before shipment, before fill, before production and before handover. The criteria for each gate are approved before the work, and each gate closes with a signed record. (https://nextgenergy.ai/commissioning/scope#gates)
+
+**Q: When should a liquid-cooling commissioning specialist be engaged?**
+
+A: Before the purchase order. The CDU guarantee points, tolerances and test method belong in the purchase specification before ordering, so that site tests can verify the supplier's commitments. A specialist can also be engaged later, for a single gate, for a system built by others, or to rebuild the records of a system already in service. (https://nextgenergy.ai/commissioning#engage)
+
+**Q: Is powering on the servers the same as being released for production?**
+
+A: No. Load equipment and IT are energized for testing under a controlled commissioning permit that names the batch, the load limit, the protections in force and the abort criteria. Testing under permit is not production. The owner authorizes production only after the third gate, when the functional and integrated tests are closed, the permit is closed and the production configuration is restored. (https://nextgenergy.ai/commissioning/site-acceptance)
+
+**Q: Who signs off liquid-cooling commissioning?**
+
+A: The owner's engineer approves the acceptance criteria. The owner approves the plan, authorizes production and accepts the handover. The project inspection and test plan names who signs and who witnesses. Where it authorizes it, the commissioning specialist issues the technical release against the approved criteria. The commissioning authority witnesses the tests and releases assigned to it in the plan. Regulated work, meaning pressure testing, electrical work and professional engineering, is done and signed by licensed parties. (https://nextgenergy.ai/commissioning/scope#roles)
+
+**Q: Can a liquid-cooling system be commissioned by someone who did not supply it?**
+
+A: Yes, and a multi-vendor site is the one that most needs it. Each supplier can prove its own segment, and the interfaces between them often remain untested unless responsibility for each one is assigned. The work starts from written criteria and a test plan, or, for a loop already in service, from a records audit and a fluid sample. (https://nextgenergy.ai/commissioning/scope)
+
+### Commissioning scope and release gates
+
+Six boundaries, the mapping to commissioning levels L0 to L6, the four release gates, the hold points and who signs. (https://nextgenergy.ai/commissioning/scope)
+
+### Before fill: cleaning, flushing and fill
+
+Receipt, pressure integrity, cleaning as needed, passivation, final flush, CDU release, fill and batch connection. (https://nextgenergy.ai/commissioning/pre-fill)
+
+### Site acceptance and handover
+
+The commissioning permit, functional and integrated tests under load, readiness, and the evidence index and baseline handed over. (https://nextgenergy.ai/commissioning/site-acceptance)
 
 ### Services
 

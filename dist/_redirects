@@ -1,3 +1,6 @@
 # www -> apex is handled by a Cloudflare Redirect Rule in the zone; Workers static assets only accept relative redirect URLs here.
 # Old single-page anchors from the previous site
 /index.html / 301
+# Commissioning has its own section
+/services/commissioning /commissioning 301
+/services/operations /services/field#operations 301
