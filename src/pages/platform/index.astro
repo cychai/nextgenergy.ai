@@ -12,22 +12,58 @@ const families = [
 ];
 const components = ['manifolds', 'cold-plates', 'coolants'].map(by);
 const steps = [
-  { n: '01', t: 'Plan', d: 'Translate IT loads, site climate, facility water and heat demand into a system concept and a clear design basis.' },
-  { n: '02', t: 'Select and design', d: 'Coordinate rack, CDU and heat-rejection choices. Check temperatures, flow, interfaces, redundancy and service access.' },
-  { n: '03', t: 'Integrate and deliver', d: 'Work with manufacturing partners to prefabricate the package, then commission on site and support its lifecycle.' },
+  { n: '01', t: 'Plan', d: 'Translate IT loads, site climate, facility water and heat demand into a system concept and a clear design basis. The simulator is where this starts.' },
+  { n: '02', t: 'Select and design', d: 'Work the thermal path outside-in: heat off-taker, facility supply temperature, free-cooling hours, CDU approach, secondary loop, manifold, plate operating point. The output is a design basis, an equipment selection with alternatives, and the acceptance criteria each boundary must meet.' },
+  { n: '03', t: 'Prefabricate', d: 'Skids, manifolds and CDUs are assembled and tested by manufacturing partners we qualify against our factory test protocols. We witness or audit the tests and hold the records.' },
+  { n: '04', t: 'Release and deliver', d: 'Each assembly passes Gate 1 before it ships. On site, the package is commissioned through the remaining gates and handed over with its evidence.' },
+];
+const why = [
+  ['Site work moves to the factory', 'Frames, piping, cable pathways and containment are integrated under factory conditions, where a joint can be made, tested and remade before anything reaches the hall.'],
+  ['Interfaces are agreed before manufacture', 'Connection points, flows, pressures and controls are written down first. Every supplier builds to the same interface and bids to the same test.'],
+  ['The records travel with the equipment', 'Pressure-test, cleanliness and torque records travel with each assembly by serial number. At receipt, identity, packaging, preservation and condition are verified, and site acceptance uses the criteria approved for the as-installed configuration.'],
+  ['One integration scope', 'Each manufacturer warrants its own equipment at its own flange. We hold one integration scope across them, with written acceptance criteria for how the parts perform together.'],
 ];
 import CallLink from '@/components/CallLink.astro';
+import { gates } from '@/data/commissioning';
+const g1 = gates[0];
 ---
-<Base title="Products" description="Four product families for liquid-cooled AI data centres, built to work together: prefabricated skids, ORv3 racks, CDUs and cooling equipment. Select individual products or a coordinated package, with interfaces and acceptance criteria agreed before manufacture.">
-  <PageHero eyebrow="Products" title="Four product families, built to work together." lede="Select individual products or a coordinated package, with interfaces and acceptance criteria agreed before manufacture. We plan the system, design and specify each product, have it built by manufacturing partners we qualify, and take responsibility for how the parts perform together." />
+<Base title="Prefabricated liquid cooling systems" description="Prefabricated liquid cooling for AI data centres: factory-built skids, racks, CDUs and cooling equipment, with the first commissioning gate closed at the factory.">
+  <PageHero eyebrow="Products · Prefabricated systems" title="Prefabricated liquid cooling, released at the factory." lede="Four product families, built to work together. Select individual products or a coordinated package, with interfaces and acceptance criteria agreed before manufacture. We plan the system, specify each product, have it built by manufacturing partners we qualify, and each assembly ships after its first-gate sign-off under the approved test plan.">
+    <div class="btn-row" style="margin-top:1.6rem;align-items:center">
+      <a class="btn primary" href="https://sim.nextgenergy.ai">Explore configurations in the simulator</a>
+      <a class="btn" href="/company/contact?topic=product">Discuss a configuration</a>
+      <CallLink />
+    </div>
+  </PageHero>
+
+  <section class="section ink sim">
+    <div class="wrap">
+      <div class="split even">
+        <div>
+          <div class="eyebrow">Start here · Liquid cooling simulator</div>
+          <h2>See how the system behaves before anything is built.</h2>
+          <p class="lede">Pick a rack platform, a climate and a pipework layout. Watch temperatures, flow, pressure drop and pPUE settle, then stress the design with load steps, pump loss or fouling. It runs in the browser.</p>
+          <div class="btn-row">
+            <a class="btn ghost" href="https://sim.nextgenergy.ai">Open the simulator</a>
+            <a class="btn ghost" href="/tools">All planning tools</a>
+          </div>
+          <p class="small dim" style="margin-top:1.2rem">Sign-in required. Concept model for planning and comparison. Not for equipment selection, acceptance or performance claims.</p>
+        </div>
+        <a class="simcard" href="https://sim.nextgenergy.ai" aria-label="Open the liquid cooling simulator">
+          <picture><source type="image/webp" srcset="/products/simulator.webp" /><img src="/products/simulator.jpg" alt="Liquid cooling simulator: racks, CDU, dry cooler and trim chiller with live temperatures, flows and pPUE" width="1440" height="900" loading="eager" /></picture>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
-      <div class="fam">
-        {families.map(({ s, img, alt, w, h, dark }, i) => (
+      <div class="eyebrow">Four product families</div>
+      <h2>Select one, or the coordinated package.</h2>
+      <div class="fam" style="margin-top:var(--sp-6)">
+        {families.map(({ s, img, alt, w, h }, i) => (
           <a class="card media" href={`/platform/${s.slug}`}>
-            <div class="card-img render">
-              {img ? <img src={img} alt={alt} width={w} height={h} loading={i === 0 ? 'eager' : 'lazy'} /> : <div class="fam-ph"><span>Dry coolers</span><span>Adiabatic assist</span><span>Water-cooled chillers</span></div>}
-            </div>
+            <div class="card-img render"><img src={img} alt={alt} width={w} height={h} loading="lazy" /></div>
             <div class="card-body">
               <span class="num">{String(i + 1).padStart(2, '0')}</span>
               <h3>{s.title}</h3>
@@ -41,54 +77,85 @@ import CallLink from '@/components/CallLink.astro';
     </div>
   </section>
 
-  <section class="section buy-sec">
-    <div class="wrap">
-      <div class="eyebrow">What you can buy</div>
-      <div class="buy">
-        <div><h3>Individual products</h3><p>A skid, a rack, a CDU or cooling equipment on its own, specified to your interfaces.</p></div>
-        <div><h3>An integrated system</h3><p>Products selected and prefabricated as one package, with interfaces and acceptance criteria agreed before manufacture.</p></div>
-        <div><h3>Commissioning and verification</h3><p>Gate-by-gate testing and a turnover package, including for systems supplied by others. <a href="/services/field">Field services</a></p></div>
-        <div><h3>Operations</h3><p>A maintenance programme for the liquid loop after handover, in three tiers. <a href="/services/field">Field services</a></p></div>
-      </div>
-      <div class="btn-row" style="margin-top:1.5rem;align-items:center"><a class="btn primary" href="/company/contact?topic=product">Discuss a configuration</a><CallLink /></div>
-    </div>
-  </section>
   <section class="section alt">
     <div class="wrap">
-      <div class="eyebrow">From requirements to an integrated solution</div>
-      <div class="grid c3">
+      <div class="eyebrow">Why prefabricate</div>
+      <h2>Fewer unknowns reach the hall.</h2>
+      <div class="grid c2" style="margin-top:var(--sp-6)">
+        {why.map(([t, d]) => <div class="card pad-s"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split even">
+        <div>
+          <div class="eyebrow">Factory release · Gate 1</div>
+          <h2>{g1.q}</h2>
+          <p class="lede">That is the question the first commissioning gate asks, and for a prefabricated assembly it is answered at the factory, per serial number, before shipment.</p>
+          <div class="btn-row"><a class="btn" href="/commissioning/scope#gates">The four release gates</a></div>
+        </div>
+        <ul class="g1">{g1.items.map((it) => <li>{it}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="eyebrow">From requirements to a delivered system</div>
+      <h2>How a package comes together.</h2>
+      <div class="grid c4" style="margin-top:var(--sp-6)">
         {steps.map((st) => (
-          <div class="card">
+          <div class="card pad-s">
             <span class="num">{st.n}</span>
             <h3>{st.t}</h3>
             <p>{st.d}</p>
           </div>
         ))}
       </div>
-      <p class="muted" style="margin-top:1.4rem;max-width:70ch">One engineering scope connects product selection, system integration and delivery, with written interfaces and acceptance criteria. Explore how the parts interact before anything is built.</p>
-      <div class="btn-row" style="margin-top:0.6rem"><a class="btn primary" href="https://sim.nextgenergy.ai">Open the liquid cooling simulator</a><a class="btn" href="/tools">Engineering tools</a></div>
     </div>
   </section>
 
   <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">What you can buy</div>
+      <div class="buy">
+        <div><h3>Individual products</h3><p>A skid, a rack, a CDU or cooling equipment on its own, specified to your interfaces.</p></div>
+        <div><h3>An integrated system</h3><p>Products selected and prefabricated as one package, with interfaces and acceptance criteria agreed before manufacture.</p></div>
+        <div><h3>Commissioning and site acceptance</h3><p>Gate-by-gate testing and a turnover package, including for systems supplied by others. <a href="/commissioning">Commissioning</a></p></div>
+        <div><h3>Operations</h3><p>A maintenance programme for the liquid loop after handover, in three tiers. <a href="/services/field">Field services</a></p></div>
+      </div>
+      <div class="btn-row" style="margin-top:1.5rem;align-items:center"><a class="btn primary" href="/company/contact?topic=product">Discuss a configuration</a><CallLink /></div>
+    </div>
+  </section>
+
+  <section class="section alt">
     <div class="wrap">
       <div class="eyebrow">Components we specify with them</div>
       <h2>What each component has to prove.</h2>
       <div class="grid c3" style="margin-top:1.5rem">
         {components.map((s) => <Card href={`/platform/${s.slug}`} title={s.title}>{s.summary}</Card>)}
       </div>
-      <div class="note" style="margin-top:2.5rem;max-width:70ch"><strong>Products and the line.</strong> Each manufacturer warrants its own equipment at its own flange. We coordinate the interfaces across suppliers and hold one integration scope with written acceptance criteria, so the parts are tested and handed over as one system.</div>
     </div>
   </section>
 </Base>
 <style>
+  .simcard { display: block; border: 1px solid var(--device-edge); border-radius: 12px; overflow: hidden; background: var(--device-screen); padding: 10px; box-shadow: var(--shadow-2); }
+  .simcard img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .simcard:hover { border-color: var(--device-edge-hover); }
+  .sim .split { align-items: center; }
+  .sim .lede { font-size: var(--fs-base); }
+  .split.even { align-items: center; }
+  .g1 { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .g1 li { padding: 0.9rem 0 0.9rem 2rem; border-bottom: 1px solid var(--line); position: relative; color: var(--ink); }
+  .g1 li::before { content: ""; position: absolute; left: 0.2rem; top: 1.35rem; width: 11px; height: 11px; border-radius: var(--r-pill); background: var(--heat); }
   .buy { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-top: 1rem; }
   @media (min-width: 700px) { .buy { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .buy { grid-template-columns: repeat(4, 1fr); } }
   .buy > div { border-top: 2px solid var(--heat); padding-top: 1rem; }
   .buy h3 { margin: 0 0 0.4rem; }
   .buy p { margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
-  .section.buy-sec { padding-top: 0; }
   .fam { display: grid; gap: 2rem; grid-template-columns: 1fr; }
   @media (min-width: 700px) { .fam { grid-template-columns: 1fr 1fr; } }
   .fam-ph { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.3rem; padding: 1.6rem; font-family: var(--serif); font-size: var(--fs-md); color: var(--ink-2); background: linear-gradient(135deg, var(--paper-2), var(--paper-3)); }

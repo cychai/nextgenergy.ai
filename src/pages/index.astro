@@ -4,83 +4,126 @@ import { getCollection } from 'astro:content';
 import { site } from '@/data/site';
 import { claims } from '@/data/claims';
 import Picto from '@/components/diagram/Picto.astro';
+import CallLink from '@/components/CallLink.astro';
+import EvidenceMatrix from '@/components/EvidenceMatrix.astro';
+import GateTabs from '@/components/GateTabs.astro';
+import { moments } from '@/data/commissioning';
 const latest = (await getCollection('insights', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0];
 const stats = [
   { c: claims['founding-8-years'], label: 'of liquid-cooling focus in our founding team, immersion and direct-to-chip' },
   { c: claims['deployed-1000mw'], label: 'of liquid cooling delivered by our founding team' },
 ];
-const chain = ['Plan', 'Design', 'Prefabricate', 'Commission', 'Operate', 'Reuse heat'];
-import CallLink from '@/components/CallLink.astro';
+
+// The slogan, made concrete: three things have to be true of a watt before it counts.
+const pillars = [
+  { k: 'Prove', t: 'Commissioning and site acceptance', d: 'A hall earns nothing until it is released for production. Four gates, criteria approved first, a signed record at each one.', href: '/commissioning', more: 'Commissioning' },
+  { k: 'Prefabricate', t: 'Prefabricated liquid cooling systems', d: 'Work finished at the factory does not hold up the hall. Skids, racks, CDUs and cooling plant arrive with the first gate closed.', href: '/platform', more: 'Products' },
+  { k: 'Predict', t: 'Liquid cooling simulator', d: 'Model the whole thermal path before buying it or testing it, then compare the prediction with the measurement.', href: 'https://sim.nextgenergy.ai', more: 'Open the simulator' },
+];
+
+const families = [
+  { href: '/platform/skids', t: 'Factory-built skids', d: 'Frames, piping, CDU, cable pathways and containment, integrated at the factory.', img: '/products/hero-skid-700.webp', alt: 'Prefabricated liquid-cooling skid with racks, overhead headers and an integrated CDU', w: 700, h: 467 },
+  { href: '/platform/racks', t: 'ORv3 and 19-inch racks', d: 'Open Rack V3 and standard 19-inch configurations with liquid distribution.', img: '/products/racks-family.jpg', alt: 'Liquid-cooled rack configurations', w: 1200, h: 800 },
+  { href: '/platform/cdu', t: 'CDUs', d: 'In-rack, in-row and liquid-to-air units, selected against load, temperature and redundancy.', img: '/products/cdu-family.jpg', alt: 'Three coolant distribution units: in-rack, liquid-to-air and in-row', w: 1200, h: 800 },
+  { href: '/platform/cooling-equipment', t: 'Cooling equipment', d: 'Dry coolers and water-cooled chillers matched to site climate.', img: '/products/cooling-equipment.jpg', alt: 'Heat-rejection equipment for a liquid-cooled hall', w: 627, h: 665 },
+];
+
+const why: [string, string, string, string][] = [
+  ['We have delivered what we now commission', 'The founding team has delivered liquid cooling since 2020, immersion first and then direct-to-chip. We know where a loop fails because we have had to hand them over.', '/company/track-record', 'Track record'],
+  ['The method is published', 'A 41-page white paper, the acceptance criteria gate by gate and five record templates are on this site. You can read how we work before you call.', '/resources/commissioning-white-paper', 'White paper'],
+  ['Systems we did not supply', 'We work on systems we supplied and on systems we did not. On a multi-vendor site we assign responsibility for each interface and coordinate the tests that cross supplier boundaries.', '/commissioning', 'Commissioning'],
+  ['From the factory to handover', 'Gate 1 is executed at the manufacturer, wherever the equipment is built. The factory records travel with the equipment, and site tests use the criteria approved for the installed configuration.', '/commissioning/scope#gates', 'Four gates'],
+  ['A simulator in the open', 'The loop model we plan and predict with is online, with sign-in. Customers can run their own case before they talk to us.', 'https://sim.nextgenergy.ai', 'Simulator'],
+  ['The watt after it becomes heat', 'Return-water grade decides whether anybody can buy your heat. We design for it from the first drawing, and measure it at the fence line.', '/solutions/heat-reuse', 'Heat reuse'],
+];
 ---
 <Base title={site.name} eventBar>
   <section class="hero home-hero">
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">Liquid cooling for AI data centres · Toronto</div>
-          <h1>Prefabricated liquid cooling and heat reuse for AI data centres.</h1>
-          <p class="lede">We plan and design the liquid-cooled compute hall and deliver it as factory-built skids, CDUs, ORv3 racks and cooling plant. Across North America we also test, commission and maintain the liquid loop on site. Every boundary is handed over with its evidence.</p>
+          <div class="eyebrow">Commissioning · Prefabricated systems · North America</div>
+          <h1>Liquid-cooling commissioning for AI data centres. <span class="h1-b">Prefabricated systems that arrive factory-tested.</span></h1>
+          <p class="lede">Site acceptance for single-phase cold-plate loops across North America, on systems we supplied and on systems we did not. The systems we deliver ship as factory-built skids, CDUs, racks and cooling plant, with the first gate already signed.</p>
           <div class="btn-row">
-            <a class="btn primary" href="/platform">Products and systems</a>
-            <a class="btn" href="/services/field">Field testing and operations</a>
+            <a class="btn primary" href="/commissioning">Commissioning and site acceptance</a>
+            <a class="btn" href="/platform">Prefabricated systems</a>
+          </div>
+          <p class="pe-note">Professional engineering, where required, is carried out by licensed engineers engaged by the owner.</p>
+        </div>
+        <EvidenceMatrix />
+      </div>
+    </div>
+  </section>
+
+  <section class="section mewc">
+    <div class="wrap">
+      <div class="eyebrow">Make every watt count</div>
+      <h2>A watt only counts once it is proven.</h2>
+      <p class="lede">Power is the scarce thing in an AI data centre. A megawatt that is contracted but not released for production does no work, and a megawatt of heat that nobody measured cannot be sold. Our three lines of work exist to close that gap.</p>
+      <div class="pillars">
+        {pillars.map((x, i) => (
+          <a class="pillar" href={x.href}>
+            <span class="pk"><i>{String(i + 1).padStart(2, '0')}</i>{x.k}</span>
+            <span class="pt">{x.t}</span>
+            <span class="pd">{x.d}</span>
+            <span class="more">{x.more} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="split even cxs">
+        <div>
+          <div class="eyebrow">01 · Prove · Commissioning and site acceptance</div>
+          <h2>Four release gates. Criteria approved before the work begins.</h2>
+          <p class="lede">A gate is a decision to release a defined scope: to ship, to fill, to enter production, to hand over. Each one closes with a signed record and can be engaged on its own, on systems we supplied and on systems we did not.</p>
+          <div class="btn-row" style="align-items:center">
+            <a class="btn primary" href="/commissioning">How we commission</a>
           </div>
         </div>
-        <figure class="hero-fig">
-          <picture><source type="image/webp" srcset="/products/hero-skid-700.webp 700w, /products/hero-skid-1400.webp 1400w" sizes="(min-width: 900px) 520px, calc(100vw - 5rem)" /><img src="/products/hero-skid.jpg" alt="Prefabricated liquid-cooling skid: a row of liquid-cooled racks on a steel frame with overhead supply and return headers, cable trays and an integrated CDU" width="1400" height="933" fetchpriority="high" decoding="async" /></picture>
-          <figcaption>Illustrative prefabricated configuration. Equipment and performance are confirmed per project.</figcaption>
-        </figure>
+        <GateTabs />
       </div>
-      <div class="chain" aria-label="What we do, in order">
-        {chain.map((s, i) => <span class="step"><span>{s}</span>{i < chain.length - 1 && <span class="arrow" aria-hidden="true">›</span>}</span>)}
+      <h3 class="sub-h">Three moments to bring us in</h3>
+      <div class="grid c3">
+        {moments.map((m) => (
+          <div class="card pad-s">
+            <span class="num">{m.n}</span>
+            <h3>{m.t}</h3>
+            <p>{m.d}</p>
+          </div>
+        ))}
       </div>
+      <a class="wp" href="/resources/commissioning-white-paper">
+        <span class="wp-k">White paper · 41 pages</span>
+        <span class="wp-t">Liquid Cooling Commissioning and Site Acceptance</span>
+        <span class="wp-d">Six boundaries, four release gates, a controlled commissioning permit and the evidence each release requires.</span>
+        <span class="more">Download the white paper →</span>
+      </a>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="eyebrow">What we do</div>
-      <h2>Two things, and the records for both.</h2>
-      <div class="lines">
-        <a class="card media line" href="/platform">
-          <div class="card-img render"><picture><source type="image/webp" srcset="/products/cdu-family.webp" /><img src="/products/cdu-family.jpg" alt="Three coolant distribution units: in-rack, liquid-to-air and in-row" loading="lazy" width="1200" height="800" /></picture></div>
-          <div class="card-body">
-            <span class="num">01</span>
-            <h3>Prefabricated liquid cooling systems</h3>
-            <p>We plan and design liquid-cooled AI data centres and deliver the cooling system as a coordinated package of four product families, with interfaces and acceptance criteria agreed before manufacture.</p>
-            <ul class="chips">
-              <li>Prefabricated skids</li><li>ORv3 and 19-inch racks</li><li>CDUs</li><li>Cooling equipment</li>
-            </ul>
-            <span class="more">Four product families →</span>
-          </div>
-        </a>
-        <a class="card media line" href="/services/field">
-          <div class="card-img"><picture><source type="image/webp" srcset="/products/field-tech.webp" /><img src="/products/field-tech.jpg" alt="Technician with a tablet checking pressure gauges on liquid-cooling pipework" loading="lazy" width="621" height="658" /></picture></div>
-          <div class="card-body">
-            <span class="num">02</span>
-            <h3>Field testing, verification and operations</h3>
-            <p>For liquid-cooled halls across North America, on systems we supplied and on systems we did not: four commissioning gates with written criteria, then a three-tier operations programme for the cooling loop, not the servers.</p>
-            <ul class="chips">
-              <li>Four gates</li><li>Turnover package</li><li>Tiers 1–3</li><li>L0–L3 service levels</li>
-            </ul>
-            <span class="more">Field services in North America →</span>
-          </div>
-        </a>
-      </div>
-      <div class="stats" id="figures">
-        {stats.map((s) => (
-          <div class="stat">
-            <span class="v">{s.c.value}</span>
-            <span class="l">{s.label}</span>
-            <details class="stat-basis" data-print><summary data-v2>Basis</summary><span class="cond"><b>Condition:</b> {s.c.condition}</span></details>
-          </div>
+      <div class="eyebrow">02 · Prefabricate · Prefabricated liquid cooling systems</div>
+      <h2>Four product families, released at the factory.</h2>
+      <p class="lede">We plan and design the liquid-cooled hall and deliver the cooling system as a coordinated package. Pressure test, cleanliness release and torque records are completed before each assembly ships: the first commissioning gate travels with the equipment as a record.</p>
+      <div class="grid c4" style="margin-top:var(--sp-6)">
+        {families.map((f) => (
+          <a class="card media" href={f.href}>
+            <div class="card-img render"><img src={f.img} alt={f.alt} loading="lazy" width={f.w} height={f.h} /></div>
+            <div class="card-body">
+              <h3>{f.t}</h3>
+              <p>{f.d}</p>
+              <span class="more">Details →</span>
+            </div>
+          </a>
         ))}
-        <div class="stat">
-          <span class="v">Toronto</span>
-          <span class="l">sourcing, integration and field coordination for North America</span>
-          <details class="stat-basis" data-print><summary data-v2>Basis</summary><span class="cond">NextGenergy, Toronto, Ontario. Manufacturing by qualified partners; site work by licensed and insured partner companies.</span></details>
-        </div>
       </div>
-      <p class="small" style="margin-top:1rem"><a href="/company/track-record">The projects behind these figures →</a></p>
+      <div class="btn-row" style="margin-top:var(--sp-6)"><a class="btn" href="/platform">Prefabricated systems</a></div>
     </div>
   </section>
 
@@ -88,14 +131,14 @@ import CallLink from '@/components/CallLink.astro';
     <div class="wrap">
       <div class="split">
         <div>
-          <div class="eyebrow">Plan the system before building it</div>
+          <div class="eyebrow">03 · Predict · Liquid cooling simulator</div>
           <h2>Simulate the whole thermal path, boundary by boundary.</h2>
-          <p class="lede">Selection, planning and design are informed by the whole loop: rack load, coolant temperatures, CDU approach, heat rejection and the heat you could reuse. Our concept simulator lets you pick a rack platform, a climate and a pipework layout, then watch junction temperature, flow, pressure drop and pPUE settle, and stress the design with load steps, pump loss or fouling.</p>
+          <p class="lede">Before a test, a model helps choose the test conditions and gives a prediction to compare the measurement against. Before an order, it compares layouts and operating points. Pick a rack platform, a climate and a pipework layout, then watch temperatures, flow, pressure drop and pPUE settle, and stress the design with load steps, pump loss or fouling.</p>
           <div class="btn-row">
             <a class="btn ghost" href="https://sim.nextgenergy.ai">Open the simulator</a>
-            <a class="btn ghost" href="/tools">All engineering tools</a>
+            <a class="btn ghost" href="/tools">All planning tools</a>
           </div>
-          <p class="small dim" style="margin-top:1.2rem">Concept model for planning and comparison. Not for equipment selection, acceptance or performance claims.</p>
+          <p class="small dim" style="margin-top:1.2rem">Sign-in required. Concept model for planning and comparison. Not for equipment selection, acceptance or performance claims.</p>
         </div>
         <a class="laptop" href="https://sim.nextgenergy.ai" aria-label="Open the liquid cooling simulator">
           <span class="screen"><picture><source type="image/webp" srcset="/products/simulator.webp" /><img src="/products/simulator.jpg" alt="Liquid cooling simulator on a laptop: racks, CDU, dry cooler and trim chiller with live temperatures, flows and pPUE" width="1440" height="900" loading="lazy" /></picture></span>
@@ -105,10 +148,37 @@ import CallLink from '@/components/CallLink.astro';
     </div>
   </section>
 
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">Why NextGenergy</div>
+      <h2>Six reasons, each one checkable.</h2>
+      <div class="grid c3" style="margin-top:var(--sp-6)">
+        {why.map(([t, d, href, label], i) => (
+          <a class="card pad-s" href={href}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+            <span class="more">{label} →</span>
+          </a>
+        ))}
+      </div>
+      <div class="stats" id="figures">
+        {stats.map((s) => (
+          <div class="stat">
+            <span class="v">{s.c.value}</span>
+            <span class="l">{s.label}</span>
+            <details class="stat-basis" data-print><summary data-v2>Basis</summary><span class="cond"><b>Condition:</b> {s.c.condition}</span></details>
+          </div>
+        ))}
+      </div>
+      <p class="small" style="margin-top:1rem">Projects are coordinated from Toronto, with manufacturing by qualified partners and site work by licensed and insured partner companies. <a href="/company/track-record">The projects behind these figures →</a></p>
+    </div>
+  </section>
+
   <section class="section alt">
     <div class="wrap">
       <div class="eyebrow">Go deeper</div>
-      <h2>The thinking and the records behind the products.</h2>
+      <h2>The thinking and the records behind the work.</h2>
       <div class="deeper">
         <a class="card pad-s deep" href="/solutions"><Picto name="site" /><span class="card-title">Solutions</span><span class="d">New build, retrofit, heat reuse, cold climate and edge, each with what to decide early.</span><span class="more">By project type →</span></a>
         <a class="card pad-s deep" href="/approach"><Picto name="path" /><span class="card-title">Our approach</span><span class="d">The thermal path, return-water grade and the three clocks of leak risk.</span><span class="more">How we think →</span></a>
@@ -121,7 +191,7 @@ import CallLink from '@/components/CallLink.astro';
   <section class="section ink cta">
     <div class="wrap center">
       <h2>Bring us your project.</h2>
-      <p class="lede">A new build, a retrofit, a heat-reuse scheme, a hall that needs commissioning, or a turnover package you would like verified. Start with your system diagram, equipment list and existing records.</p>
+      <p class="lede">A hall that needs commissioning, a turnover package you would like verified, a new build, a retrofit or a heat-reuse scheme. Start with your system diagram, equipment list and existing records.</p>
       <div class="btn-row" style="justify-content:center;align-items:center"><a class="btn ghost" href="/company/contact">Talk to our team</a><CallLink onDark /></div>
     </div>
   </section>
@@ -131,29 +201,37 @@ import CallLink from '@/components/CallLink.astro';
   @media (min-width: 640px) { .deeper { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1000px) { .deeper { grid-template-columns: repeat(4, 1fr); } }
   .deep .d { color: var(--ink-2); }
-  .home-hero { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .home-hero { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
   .hero.home-hero h1 { max-width: none; }
   .hero-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; align-items: center; }
   @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 3.5rem; } }
-  .hero-fig { margin: 0; }
-  .hero-fig img { width: 100%; height: auto; mix-blend-mode: multiply; }
-  @media (min-width: 900px) { .hero-fig { margin-right: -1rem; } }
-  .hero-fig figcaption { font-size: var(--fs-xs); color: var(--ink-3); margin-top: 0.4rem; text-align: center; }
-  .chain { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin-top: clamp(1.8rem, 3vw, 2.6rem); padding-top: 1.2rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
-  .chain { gap: 0.6rem 0; border-top: 0; padding-top: 0; }
-  .chain .step { display: inline-flex; gap: 0; align-items: center; }
-  .chain .step::before { content: ""; flex: none; width: 9px; height: 9px; margin-right: 0.55rem; border: 1.5px solid var(--ink); border-radius: var(--r-pill); background: var(--white); }
-  .chain .step:last-child::before { background: var(--heat); border-color: var(--heat-text); }
-  .chain .arrow { flex: none; width: clamp(0.9rem, 3vw, 2.6rem); height: 1.5px; margin: 0 0.6rem; background: var(--line-strong); color: transparent; line-height: 0; overflow: hidden; }
+  .h1-b { display: block; margin-top: 0.6em; font-size: 0.6em; line-height: 1.3; color: var(--ink-2); }
+  .pe-note { margin: 1.1rem 0 0; font-size: var(--fs-xs); color: var(--ink-3); max-width: 48ch; }
 
-  .lines { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; margin-top: var(--sp-6); }
-  @media (min-width: 820px) { .lines { grid-template-columns: 1fr 1fr; } }
-  .chips { list-style: none; padding: 0; margin: auto 0 0; padding-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .chips li { font-size: var(--fs-xs); font-weight: 600; padding: 0.3rem 0.6rem; border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink); }
-  .line .more { margin-top: 0; }
+  .mewc h2 { font-size: var(--fs-xl); }
+  .pillars { display: grid; gap: 0; grid-template-columns: 1fr; margin-top: var(--sp-6); border-top: 2px solid var(--ink); }
+  @media (min-width: 820px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
+  .pillar { display: flex; flex-direction: column; gap: 0.45rem; padding: var(--sp-5) var(--sp-5) var(--sp-5) 0; color: inherit; border-bottom: 1px solid var(--line); }
+  @media (min-width: 820px) { .pillar { border-bottom: 0; padding-right: var(--sp-6); } .pillar + .pillar { padding-left: var(--sp-6); border-left: 1px solid var(--line); } }
+  .pk { font-family: var(--font-head); font-weight: var(--fw-head); font-size: var(--fs-xl); line-height: 1.1; color: var(--ink); }
+  .pk i { font-family: var(--mono); font-style: normal; font-size: var(--fs-xs); font-weight: 400; color: var(--heat-text); letter-spacing: 0.1em; margin-right: 0.7rem; vertical-align: 0.6em; }
+  .pt { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .pd { color: var(--ink-2); }
+  .pillar .more { margin-top: auto; padding-top: 0.5rem; font-size: var(--fs-sm); font-weight: 600; color: var(--water); }
+  .pillar:hover .pk, .pillar:hover .more { color: var(--heat-text); }
+
+  .cxs { align-items: center; }
+  .cxs h2 { margin-top: 0; }
+  .sub-h { margin: var(--sp-7) 0 var(--sp-5); font-family: var(--font-head); font-size: var(--fs-lg); }
+  .wp { display: grid; gap: 0.3rem; margin-top: var(--sp-6); padding: var(--sp-6); border-left: 3px solid var(--heat); background: var(--white); color: inherit; border-radius: 0 var(--r) var(--r) 0; }
+  .wp-k { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--heat-text); }
+  .wp-t { font-family: var(--font-head); font-size: var(--fs-lg); font-weight: var(--fw-head); line-height: var(--lh-head); color: var(--ink); }
+  .wp-d { color: var(--ink-2); max-width: var(--measure); }
+  .wp .more { font-size: var(--fs-sm); font-weight: 600; color: var(--water); margin-top: 0.4rem; }
+  .wp:hover .more { color: var(--heat-text); }
 
   .stats { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: 1fr; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-  @media (min-width: 720px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
   .stat .v { display: block; font-family: var(--font-figure); line-height: 1; font-weight: var(--fw-figure); color: var(--ink); margin-bottom: 0.4rem; }
   .stat .l { display: block; color: var(--ink-2); font-size: var(--fs-sm); }
   .stat .cond { display: block; font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-3); margin-top: 0.45rem; max-width: var(--measure-wide); }

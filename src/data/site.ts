@@ -1,12 +1,12 @@
 export const site = {
   name: 'NextGenergy',
   url: 'https://nextgenergy.ai',
-  tagline: 'Prefabricated liquid cooling and field services for AI data centres',
-  headline: 'Prefabricated Liquid Cooling and Field Services for AI Data Centres',
+  tagline: 'Liquid-cooling commissioning and prefabricated systems for AI data centres',
+  headline: 'Liquid-Cooling Commissioning and Prefabricated Systems for AI Data Centres',
   legalName: 'NextGenergy Technology Inc.',
   foundingDate: '2025',
   description:
-    'NextGenergy plans and designs liquid-cooled AI data centres and delivers them as prefabricated skids, CDUs, ORv3 racks and cooling plant. Across North America it also provides field testing, commissioning and operations for the liquid cooling loop, with the evidence for every boundary.',
+    'NextGenergy commissions liquid-cooled AI data centres across North America and delivers prefabricated liquid cooling systems: skids, CDUs, ORv3 racks and cooling plant, with the evidence for every boundary.',
   email: 'sales@nextgenergy.ai',
   /** Business line. Answered 24/7 by an AI receptionist that takes inquiries and messages for the team; not an emergency line, no SMS. */
   phone: { display: '+1 (877) 373-7761', tel: 'tel:+18773737761', e164: '+18773737761' },
@@ -16,6 +16,7 @@ export const site = {
 };
 
 export const nav: { href: string; label: string; match?: string[] }[] = [
+  { href: '/commissioning', label: 'Commissioning' },
   { href: '/platform', label: 'Products' },
   { href: '/services', label: 'Services' },
   { href: '/solutions', label: 'Solutions' },
@@ -27,8 +28,9 @@ export const footerNav = [
   {
     title: 'What we do',
     links: [
-      ['/platform', 'Products: skids, racks, CDUs, cooling plant'],
+      ['/commissioning', 'Commissioning and site acceptance'],
       ['/services/field', 'Field testing and operations'],
+      ['/platform', 'Products: skids, racks, CDUs, cooling plant'],
       ['/solutions', 'Solutions by project type'],
       ['/resources', 'Resources: approach, evidence, tools, insights'],
     ],

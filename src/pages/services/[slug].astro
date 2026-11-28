@@ -2,18 +2,37 @@
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import Related from '@/components/Related.astro';
+import SubSections from '@/components/SubSections.astro';
 import { services } from '@/data/sections';
-export function getStaticPaths() { return services.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+export function getStaticPaths() { return services.filter((s) => s.slug !== 'commissioning' && s.slug !== 'operations').map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props;
 const rel = { design: [{ href: '/approach/thermal-path', label: 'The thermal path', kind: 'approach' }, { href: '/tools/approach-temp', label: 'CDU approach and free-cooling estimator', kind: 'tool' }], integration: [{ href: '/platform/skids', label: 'Factory-built skids', kind: 'approach' }], commissioning: [{ href: '/evidence/commissioning', label: 'Acceptance criteria, gate by gate', kind: 'evidence' }, { href: '/evidence/turnover', label: 'The turnover package', kind: 'evidence' }], operations: [{ href: '/approach/three-clocks', label: 'Three clocks', kind: 'approach' }, { href: '/platform/coolants', label: 'Coolants and water chemistry', kind: 'approach' }] } as const;
 ---
 <Base title={s.title} description={s.summary}>
   <PageHero eyebrow="Services" title={s.title} lede={s.summary} crumbs={[['/services', 'Services']]} />
   <section class="section">
-    <div class="wrap prose">
-      {s.body.map((p) => <p>{p}</p>)}
-      <div class="btn-row"><a class="btn primary" href={`/company/contact?topic=${s.slug === 'commissioning' || s.slug === 'operations' ? 'commissioning' : 'product'}`}>Talk to our team</a></div>
-      <Related items={[...rel[s.slug as keyof typeof rel]]} />
+    <div class="wrap">
+      <div class="split main">
+        <div class="prose">
+          {s.body.map((p) => <p>{p}</p>)}
+          <SubSections sections={s.sections} />
+          <Related items={[...rel[s.slug as keyof typeof rel]]} />
+        </div>
+        {s.asks && (
+          <aside class="sticky">
+            <div class="tool" style="padding:1.4rem">
+              <div class="eyebrow plain">What we ask the project to bring</div>
+              <ul class="asks">{s.asks.map((a) => <li>{a}</li>)}</ul>
+              <a class="btn" href="/company/contact?topic=product" style="margin-top:1rem">Talk to our team</a>
+            </div>
+          </aside>
+        )}
+      </div>
     </div>
   </section>
 </Base>
+<style>
+  .asks { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+  .asks li { padding: 0.6rem 0 0.6rem 1.4rem; border-bottom: 1px solid var(--line-2); font-size: var(--fs-sm); position: relative; }
+  .asks li::before { content: "→"; position: absolute; left: 0; color: var(--heat); }
+</style>

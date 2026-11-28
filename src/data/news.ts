@@ -147,7 +147,7 @@ const items: NewsItem[] = [
     body: [
       'Toronto, 1 October 2026. NextGenergy will exhibit at Global Data Centre &amp; Cloud Expo Canada 2026 (GDCC Canada), held on 20 and 21 October at the International Centre in Mississauga, Ontario. The company will be at booth A20.',
       'The booth covers two subjects. The first is operations for liquid-cooling infrastructure: commissioning, inspection, fluid sampling and records for the liquid loop, delivered across equipment brands, on systems NextGenergy supplied and on systems it did not. The second is prefabricated liquid cooling: skids, coolant distribution units (CDUs) and ORv3 racks, specified and integrated as one package, with interfaces and acceptance criteria agreed before manufacture.',
-      'NextGenergy writes the specification and the acceptance criteria and holds the records. Regulated site work on its projects is carried out by licensed and insured partner companies.',
+      'NextGenergy brings the specification and the acceptance criteria and holds the records. Regulated site work on its projects is carried out by licensed and insured partner companies.',
       'Visitors can book a time at the booth in advance through the <a href="/company/contact?topic=gdcc#form">contact page</a>, stating which day suits them and what they would like to discuss. A system diagram, an equipment list or an existing turnover package is a useful starting point for the conversation.',
     ],
     links: [
@@ -180,13 +180,13 @@ const items: NewsItem[] = [
     body: [
       'Toronto, 14 September 2026. NextGenergy has published a free liquid cooling simulator at <a href="https://sim.nextgenergy.ai">sim.nextgenergy.ai</a>. It runs in the browser and is available in English and Chinese.',
       'The simulator models the liquid loop from the chip to heat rejection with a four-node transient thermal model. Users choose a rack platform, a climate and a pipework layout, then watch junction temperature, flow, pressure drop and pPUE settle, and can stress the design with load steps, pump loss or fouling.',
-      'Since going online the simulator has added equipment selection, a 3D view, an annual weather profile for the chosen location, N-1 failure scenarios and a total cost of ownership (TCO) comparison.',
+      'Since going online the simulator has added equipment comparison, a 3D view, an annual weather profile for the chosen location, N-1 failure scenarios and a total cost of ownership (TCO) comparison.',
       'All figures are model values. They are intended for comparing options and for early screening, not as a substitute for manufacturer data, project design calculations or acceptance testing.',
       'Feedback is welcome, including cases where the model gives a result you believe is wrong. Write to <a href="mailto:sales@nextgenergy.ai">sales@nextgenergy.ai</a> or use the <a href="/company/contact">contact page</a>.',
     ],
     links: [
       ['https://sim.nextgenergy.ai', 'Open the simulator'],
-      ['/tools', 'All engineering tools'],
+      ['/tools', 'All planning tools'],
     ],
   },
   {
@@ -197,7 +197,7 @@ const items: NewsItem[] = [
     body: [
       'Toronto, 12 September 2026. On 3 September 2026 the Government of Canada and the Federation of Canadian Municipalities published five principles for responsible data centre development, and 23 companies signed. The principles are voluntary and are addressed to developers and operators.',
       'Two of the five ask for measurement. Principle 3 asks that water consumption and environmental impacts be measured and transparently reported using recognised standards. Principle 4 asks for independently verifiable information on local impacts, including power and water use. Neither says who produces the figures or what the record should contain.',
-      'NextGenergy has published a page setting out what it measures as a supplier on every project it delivers in Canada, where, and who signs: electricity at the point of connection, with the metering boundary drawn on a single-line diagram; water withdrawn and consumed; heat available and delivered at the site boundary; and the method, including the ISO/IEC 30134 metrics and the commissioning agent\'s sign-off.',
+      'NextGenergy has published a page setting out what it measures as a supplier on every project it delivers in Canada, where, and who signs: electricity at the point of connection, with the metering boundary drawn on a single-line diagram; water withdrawn and consumed; heat available and delivered at the site boundary; and the method, including the ISO/IEC 30134 metrics and the commissioning authority\'s sign-off.',
       'A four-page guide for municipal staff, <a href="/downloads/reading-data-centre-numbers.pdf">Reading a Data Centre\'s Power, Water and Heat Numbers</a>, ends in a fourteen-line evidence schedule that can be attached to a development agreement. It is free to copy and adapt.',
     ],
     links: [

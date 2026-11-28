@@ -2,6 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import Related from '@/components/Related.astro';
+import EvidenceMatrix from '@/components/EvidenceMatrix.astro';
 import { leakPoints } from '@/data/leakPoints';
 import Definition from '@/components/Definition.astro';
 import Faq from '@/components/Faq.astro';
@@ -15,24 +16,35 @@ const records: Record<number, [string, string, string]> = {
   5: ['Material certification, fluid compatibility statement', 'Named elastomer grade vs named fluid, temperature range', 'Material cert file, cross-referenced to BOM'],
   6: ['Torque verification, thread sealant record', 'Torque table by size and material', 'Fitting log with torque wrench calibration'],
   7: ['CDU FAT: pump seal, HX gasket, filter housing', 'Manufacturer FAT protocol', 'CDU FAT report with serial'],
-  8: ['Weld inspection, flush, passivation, sample', 'Weld procedure spec; cleanliness class; passivation confirmation', 'Weld map, flush log, lab sample result'],
+  8: ['Weld inspection, flushing and sampling; passivation where required', 'Weld procedure, approved cleanliness criterion and applicable passivation requirements', 'Weld map, flush log, sample result and applicable passivation record'],
   9: ['Stem and body leak check under operating pressure', 'Zero weep, valve position recorded', 'Valve schedule with as-left positions'],
   10: ['Cap and plug verification after every use', 'All ports capped, valves closed, tagged', 'Port log; last-disturbed date per port'],
 };
 const path = '/evidence/turnover';
 const d = definitions[path];
 const qa = faqs[path];
-const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'Ten boundaries. Three questions each. That is the turnover package.', description: 'What a liquid-cooling turnover package should contain: for each of ten boundaries, the test, the acceptance criterion and the record.', about: 'term' }), faqLd(path, qa)];
+const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'One evidence index: six boundaries, four gates, three questions for every leak point.', description: 'What a liquid-cooling turnover package should contain: for each of ten leak points, the test, the acceptance criterion and the record.', about: 'term' }), faqLd(path, qa)];
 ---
-<Base ld={ld} title="The turnover package" description="What a liquid-cooling turnover package should contain: for each of ten boundaries, the test, the acceptance criterion and the record.">
-  <PageHero eyebrow="Evidence · Records" title="Ten boundaries. Three questions each. That is the turnover package." lede="Was it tested? Against what acceptance criteria? Where is the record? Below is the minimum we hand over for a liquid-cooled deployment, boundary by boundary. A package should answer all three for all ten." crumbs={[['/evidence', 'Evidence']]} />
+<Base ld={ld} title="The turnover package" description="What a liquid-cooling turnover package should contain: for each of ten leak points, the test, the acceptance criterion and the record.">
+  <PageHero eyebrow="Evidence · Records" title="One evidence index: six boundaries, four gates, three questions for every leak point." lede="Was it tested? Against what acceptance criteria? Where is the record? Below is the minimum we hand over for a liquid-cooled deployment: the index it is filed under, then the ten leak points one by one. A package should answer all three for all ten." crumbs={[['/evidence', 'Evidence']]} />
   <Definition d={d} />
   <section class="section">
     <div class="wrap">
+      <div class="split even" style="align-items:center;margin-bottom:var(--sp-7)">
+        <div>
+          <h2 style="margin-top:0">Filed by boundary and by gate</h2>
+          <p>Every record in the package has an address: one of six boundaries on the thermal path, and one of four release gates. An in-scope cell holds a named record, or the missing evidence is logged as an open item with an owner and a date. An out-of-scope cell names the handoff dependency and the responsible party, and cites that party's records. Missing records are treated as open, not as passed.</p>
+          <p>For each entry the index records the asset or batch, the criterion and its revision, where the data sits, the responsible party, the witness, the approver, the status, and any issues and re-tests. Each of the four release decisions cites the entries it relied on.</p>
+          <p class="small"><a href="/commissioning/site-acceptance#deliverables">How the index is built up during commissioning →</a></p>
+        </div>
+        <EvidenceMatrix note="" detail="An in-scope cell holds a named record, or is logged as an open item with an owner and a date. An out-of-scope cell names the responsible party and cites its records. Evidence names only." />
+      </div>
+      <h2>The ten leak points, three questions each</h2>
+      <p style="max-width:var(--measure)">Inside that index, the joints are where liquid escapes. These ten are checked one by one.</p>
       <p class="table-hint">Swipe sideways to see all columns.</p>
       <div class="table-wrap">
         <table class="table">
-          <thead><tr><th>#</th><th>Boundary</th><th>Was it tested?</th><th>Against what?</th><th>Where is the record?</th></tr></thead>
+          <thead><tr><th>#</th><th>Leak point</th><th>Was it tested?</th><th>Against what?</th><th>Where is the record?</th></tr></thead>
           <tbody>
             {leakPoints.map((l) => (
               <tr>
@@ -52,11 +64,11 @@ const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'Ten boundar
   <section class="section alt">
     <div class="wrap prose">
       <h2>Beyond the joints: the system-level records</h2>
-      <p>The ten-boundary table covers leak risk. A complete package also carries the records that make the system's performance defensible later:</p>
+      <p>The ten-leak-point table covers leak risk. A complete package also carries the records that make the system's performance defensible later:</p>
       <ul>
         <li>IT power and facility power, metered separately, with the metering boundary drawn</li>
         <li>Supply and return temperature with calibrated flow on each loop boundary</li>
-        <li>CDU approach at rated load, with the fouling allowance stated</li>
+        <li>CDU approach measured at the approved acceptance conditions, with the actual load and both flow rates recorded</li>
         <li>Make-up and blowdown as separate water streams where evaporative rejection is used</li>
         <li>Local dry-bulb and wet-bulb, from a station you can name</li>
         <li>Delivered heat, where reuse exists: flow, supply and return, contract-grade meter</li>
@@ -67,7 +79,7 @@ const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'Ten boundar
       <Related items={[
         { href: '/tools/leak-checklist', label: 'Score your own package', kind: 'tool' },
         { href: '/evidence/commissioning', label: 'How the acceptance criteria are written', kind: 'evidence' },
-        { href: '/services/commissioning', label: 'Commissioning as a service', kind: 'approach' },
+        { href: '/commissioning', label: 'Commissioning as a service', kind: 'approach' },
         { href: '/evidence/canada-principles', label: 'The four lines Canada\'s principles add to the package', kind: 'evidence' },
       ]} />
     </div>

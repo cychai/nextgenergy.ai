@@ -1,0 +1,305 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import EvidenceMatrix from '@/components/EvidenceMatrix.astro';
+import GateTabs from '@/components/GateTabs.astro';
+import CallLink from '@/components/CallLink.astro';
+import CxNav from '@/components/CxNav.astro';
+import { boundaries, holds, prefillSteps, satFunctional, satIntegrated, handover, engage, needs, moments } from '@/data/commissioning';
+import Faq from '@/components/Faq.astro';
+import { faqs } from '@/data/geo';
+import { faqLd } from '@/lib/ld';
+const path = '/commissioning';
+const qa = faqs[path];
+const ld = [faqLd(path, qa)];
+
+const resources = [
+  { href: '/resources/commissioning-white-paper', k: 'White paper · 41 pages', t: 'Liquid Cooling Commissioning and Site Acceptance', d: 'The method in full: six boundaries, four release gates, the commissioning permit and the evidence each release requires.' },
+  { href: '/evidence/commissioning', k: 'Criteria', t: 'Acceptance criteria, gate by gate', d: 'What is checked at each gate, and the three principles behind the gates.' },
+  { href: '/evidence/samples', k: 'Templates', t: 'What the records look like', d: 'Five record templates, from the factory acceptance sheet to the re-test log.' },
+  { href: '/evidence/leak-points', k: 'Checklist', t: 'Ten leak points', d: 'The ten places a liquid loop leaks, and the three questions to ask of each.' },
+];
+---
+<Base
+  ld={ld}
+  title="Liquid-cooling commissioning and site acceptance"
+  description="Liquid-cooling commissioning and site acceptance for AI data centres in North America: six boundaries, four release gates, and a turnover package indexed by both."
+>
+  <PageHero
+    eyebrow="Commissioning · North America"
+    title="Liquid-cooling commissioning and site acceptance"
+    lede="Equipment on site, piping installed, a CDU running and servers powering on are four different facts. None of them shows that a hall can carry a training run, ride through a fault, or be taken over by an operator. We take the loop from the factory to handover through four release gates, each with criteria approved before the work and a signed record at the end."
+  >
+    <div class="btn-row" style="margin-top:1.6rem;align-items:center">
+      <a class="btn primary" href="/company/contact?topic=commissioning">Request a commissioning review</a>
+      <a class="btn" href="/resources/commissioning-white-paper">Download the white paper</a>
+      <CallLink />
+    </div>
+    <p class="pe-note">Professional engineering, where required, is carried out by licensed engineers engaged by the owner.</p>
+  </PageHero>
+
+  <CxNav />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split even">
+        <div class="prose-b">
+          <div class="eyebrow">Why it is needed</div>
+          <h2>Five suppliers can build a hall that none of them commissions.</h2>
+          <p>Every party can prove its own segment, and the seam between them remains untested. The CDU maker tests the CDU. The rack maker tests the rack. Nobody is asked whether the last rack on the row receives its flow when a pump trips at full load.</p>
+          <p>In a fifteen-year FM loss review cited by Swiss Re Institute, about 24 % of total data-centre loss cost was liquid-related (all liquid categories, not a direct-to-chip failure rate). Liquid cooling needs a commissioning method of its own.</p>
+          <p>Ours is published. It works on systems we supplied and on systems we did not. On a multi-vendor site we assign responsibility for each interface and coordinate the tests that cross supplier boundaries.</p>
+        </div>
+        <EvidenceMatrix note="" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="scope">
+    <div class="wrap">
+      <div class="eyebrow">Scope</div>
+      <h2>Six boundaries, from facility water to the chip.</h2>
+      <p class="lede">The boundaries group functions and responsibilities. For each one we name the provider, the receiver, the test lead, the witness and the approver before procurement, so no interface is left between two contracts.</p>
+      <div class="grid c3 bd">
+        {boundaries.map((x) => (
+          <div class="card pad-s">
+            <span class="num">{x.b}</span>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+            <span class:list={['tag', { core: x.s === 'Core scope', out: x.s === 'Outside' }]}>{x.s}</span>
+          </div>
+        ))}
+      </div>
+      <div class="also">
+        <div><b>Controls</b><span>CDU loops, valves, leak detection, BMS alarms and the IT power-down path, tested under load.</span></div>
+        <div><b>Power</b><span>The cooling response to UPS and transfer-switch events, co-signed by the electrical side.</span></div>
+        <div><b>Covered</b><span>New single-phase cold-plate loops on propylene glycol. Water-based, immersion, two-phase and heat-rejection plant are scoped separately.</span></div>
+      </div>
+      <div class="btn-row"><a class="btn" href="/commissioning/scope">Scope and gates in detail</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="gates">
+    <div class="wrap">
+      <div class="split even">
+        <div>
+          <div class="eyebrow">Sequence</div>
+          <h2>Four release gates, with signed hold points between them.</h2>
+          <p class="lede">A stage describes work. A gate is a decision to release a defined scope: to ship, to fill, to enter production, to hand over. Criteria for all four are approved at the first hold point, before the work, and the factory criteria go into the purchase specification. They are not written, or relaxed, after a test. For equipment that has already shipped, the original factory evidence is reviewed at H0 and supplemented by testing where needed, and unresolved gaps are recorded for disposition before the applicable release.</p>
+          <p class="muted">Each gate closes with a certificate and can be engaged on its own. No conditional pass is given at G1 to G3. Only at G4 may the owner accept documented open items, in writing, and never ones that involve safety, regulatory or OEM compliance, impaired safeguards or unfinished core tests. The original findings, corrective actions and re-tests stay in the record.</p>
+        </div>
+        <GateTabs name="hubgate" />
+      </div>
+      <h3 class="sub-h">Hold points</h3>
+      <p class="muted" style="max-width:var(--measure);margin:0 0 var(--sp-5)">Each hold point is a stop. Work continues only after it has been witnessed and the accountable party has signed a release.</p>
+      <ol class="holds">
+        {holds.map(([h, g, t]) => <li><b>{h}</b><span class="hg">{g}</span><span>{t}</span></li>)}
+      </ol>
+      <div class="btn-row" style="margin-top:var(--sp-5)"><a class="btn" href="/commissioning/scope#gates">Gates, hold points and who signs</a></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="pre-fill">
+    <div class="wrap">
+      <div class="eyebrow">Before fill · Gate 2</div>
+      <h2>The loop must be clean before the fluid goes in.</h2>
+      <p class="lede">Cold-plate channels are narrow, and what is left in the pipework at fill can end up in them. The pre-fill work follows a written procedure, with sign-off at the hold points named in the project test plan. Cleanliness is released on measured, repeatable results.</p>
+      <ol class="flow">{prefillSteps.map((s) => <li>{s}</li>)}</ol>
+      <div class="q3">
+        <div><b>Results, not time</b><span>Cleanliness is released on measured, repeatable results, not on hours of flushing or number of passes.</span></div>
+        <div><b>Clean before glycol</b><span>Cleaning agents and treated water are removed and verified before the operating fluid goes in.</span></div>
+        <div><b>Protect sensitive parts</b><span>OEM hoses, quick disconnects and cold plates are excluded from row-pipe flushing. Sensitive CDU components are isolated as the approved connection path requires. Any exception requires written OEM approval and an approved project procedure.</span></div>
+      </div>
+      <p class="muted" style="max-width:var(--measure);margin-top:var(--sp-6)">Three exposure intervals are tracked separately: stagnation, contact with uninhibited water, and the time from final flush to fill. Circulation does not reset the second. Fill and venting follow the second gate, and the fluid is accepted after circulation and mixing. Acceptance values are set in the approved project criteria, from the equipment makers' written requirements.</p>
+      <div class="btn-row"><a class="btn" href="/commissioning/pre-fill">Before fill in detail</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="site-acceptance">
+    <div class="wrap">
+      <div class="eyebrow">Site acceptance · Gate 3</div>
+      <h2>Proven under load and under fault, before production.</h2>
+      <p class="lede">We verify what the equipment manuals leave out: controls, failover and load steps, on the integrated system. Where the approved test plan calls for load equipment, it stands in for the servers for the identified thermal and hydraulic tests, and what it covers is recorded. Telemetry, power policy, isolation and shutdown interfaces are verified on the actual IT equipment for each batch.</p>
+      <div class="permit"><b>Controlled commissioning permit.</b> After fill acceptance, batch connection acceptance and static completion, the signatories named in the test plan approve a permit that states the equipment and batch, the approved tests, the load limit, the time window, the authorized people, the protections in force, the IT load-reduction and shutdown interfaces, and the stop and recovery conditions. Testing under permit is not production.</div>
+      <div class="grid c2 sat">
+        <div class="card">
+          <span class="num">L4</span>
+          <h3>Functional tests</h3>
+          <ul>{satFunctional.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div class="card">
+          <span class="num">L5</span>
+          <h3>Integrated systems test</h3>
+          <ul>{satIntegrated.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      </div>
+      <p class="muted" style="max-width:var(--measure);margin-top:var(--sp-5)">Before G3 the permit is closed, the production configuration restored, temporary overrides and bypasses removed, suppressed alarms reinstated, and the safeguards verified active. Where the full design load is not available, the achieved conditions are recorded and the remaining design-load verification is assigned to a later batch in the commissioning plan. Extrapolation cannot establish a pass for a core item. The G3 certificate is signed for each batch only after its applicable core tests have passed, the permit is closed and the production configuration and safeguards are verified restored. The owner then authorizes production within the approved operating envelope. Each test has four possible determinations: pass, fail, not demonstrated, and not applicable by approval.</p>
+      <div class="btn-row"><a class="btn" href="/commissioning/site-acceptance">Site acceptance and handover in detail</a></div>
+    </div>
+  </section>
+
+  <section class="section ink" id="predict">
+    <div class="wrap">
+      <div class="split even">
+        <div>
+          <div class="eyebrow">Predict before you test</div>
+          <h2>A prediction on the table before the first measurement.</h2>
+          <p class="lede">Before the test, a model of the loop helps choose the test conditions and states what the measurement should show. During the test, the two are compared. Afterwards the model is calibrated against the measurements. The operating baseline that is handed over is the measured one.</p>
+          <p class="small dim">The simulator requires sign-in. Model values never replace physical acceptance. A large gap between prediction and measurement starts an investigation, never a pass or a fail.</p>
+        </div>
+        <div>
+          <a class="simcard" href="https://sim.nextgenergy.ai">
+            <picture><source type="image/webp" srcset="/products/simulator.webp" /><img src="/products/simulator.jpg" alt="Liquid cooling simulator: racks, CDU, dry cooler and trim chiller with live temperatures, flows and pPUE" width="1440" height="900" loading="lazy" /></picture>
+          </a>
+          <div class="btn-row" style="margin-top:1.2rem"><a class="btn ghost" href="https://sim.nextgenergy.ai">Open the simulator</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="deliverables">
+    <div class="wrap">
+      <div class="eyebrow">What you receive</div>
+      <h2>Every boundary, every gate, one evidence index.</h2>
+      <div class="q3">
+        <div><b>Was it tested?</b><span>Each interface in scope is listed with its record, or marked open.</span></div>
+        <div><b>Against what?</b><span>Criteria approved before the work started, with source and version named.</span></div>
+        <div><b>Where is it?</b><span>Raw files and signed releases, indexed by boundary and gate. Failures are kept.</span></div>
+      </div>
+      <h3 class="sub-h">The handover is a baseline, not a finish line</h3>
+      <div class="grid c4">
+        {handover.map(([t, d]) => <div class="card pad-s"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+      <p class="muted" style="max-width:var(--measure);margin-top:var(--sp-5)">Re-test when a new rack batch is added, when a CDU or its controls change, and when the fluid is changed or topped up. Project data belongs to the owner and stays under NDA.</p>
+      <div class="btn-row"><a class="btn" href="/commissioning/site-acceptance#deliverables">The evidence index in detail</a></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="roles">
+    <div class="wrap">
+      <div class="eyebrow">Who signs</div>
+      <h2>The owner's engineer approves the criteria. We release against them. Your commissioning authority witnesses.</h2>
+      <div class="q3">
+        <div><b>The owner</b><span>The owner's engineer approves the acceptance criteria. The owner approves the plan, authorizes energization for testing and production, and accepts the handover.</span></div>
+        <div><b>NextGenergy</b><span>Brings the method, the criteria and the test plans, coordinates and witnesses the tests, and issues the technical release against the approved criteria where the project test plan authorizes it.</span></div>
+        <div><b>Licensed parties</b><span>Pressure testing, electrical work, chemical cleaning and professional engineering are done and signed by the companies and people licensed to do them.</span></div>
+      </div>
+      <p class="muted" style="max-width:var(--measure-wide);margin-top:var(--sp-6)">The project inspection and test plan names who signs and who witnesses each hold point and gate. Where the owner has a commissioning authority (CxA), we work as its liquid-cooling specialist. Where there is none, the owner assigns coordination, witnessing and approval in writing before testing.</p>
+      <div class="btn-row"><a class="btn" href="/commissioning/scope#roles">Who signs at each gate</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="engage">
+    <div class="wrap">
+      <div class="eyebrow">Engage</div>
+      <h2>The whole sequence, or one gate at a time.</h2>
+      <div class="grid c3" style="margin-top:var(--sp-6)">
+        {moments.map((m) => (
+          <div class="card pad-s">
+            <span class="num">{m.n}</span>
+            <h3>{m.t}</h3>
+            <p>{m.d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="split even" style="margin-top:var(--sp-7)">
+        <div>
+          <h3 class="sub-h" style="margin-top:0">Five ways to start</h3>
+          <dl class="dlist">{engage.map(([k, t, d]) => <div><dt><span>{k}</span>{t}</dt><dd>{d}</dd></div>)}</dl>
+        </div>
+        <div>
+          <h3 class="sub-h" style="margin-top:0">What we need from you</h3>
+          <dl class="dlist">{needs.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="eyebrow">Read further</div>
+      <h2>The method and the records, in the open.</h2>
+      <div class="grid c2" style="margin-top:var(--sp-6)">
+        {resources.map((r) => (
+          <a class="card pad-s" href={r.href}>
+            <span class="num">{r.k}</span>
+            <h3>{r.t}</h3>
+            <p>{r.d}</p>
+            <span class="more">Open →</span>
+          </a>
+        ))}
+      </div>
+      <p class="small" style="margin-top:var(--sp-5)">After handover: <a href="/services/field">a three-tier operations programme for the cooling loop →</a> · Long-form writing: <a href="/insights/tag/commissioning">articles on commissioning →</a></p>
+    </div>
+  </section>
+
+  <Faq items={qa} />
+
+  <section class="section ink cta">
+    <div class="wrap center">
+      <h2>Bring us the loop.</h2>
+      <p class="lede">Start with your system diagram, equipment list and existing records. We will tell you which gates are still open and what each one needs.</p>
+      <div class="btn-row" style="justify-content:center;align-items:center"><a class="btn ghost" href="/company/contact?topic=commissioning">Request a commissioning review</a><CallLink onDark /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .pe-note { margin: 1.1rem 0 0; font-size: var(--fs-xs); color: var(--ink-3); }
+  .prose-b p { color: var(--ink-2); }
+  .prose-b h2 { margin-top: 0; }
+  .split.even { align-items: center; }
+  .sub-h { margin: var(--sp-7) 0 var(--sp-4); font-family: var(--font-head); font-size: var(--fs-lg); }
+  .bd { margin-top: var(--sp-6); }
+  .tag { align-self: flex-start; margin-top: auto; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.55rem; border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink-2); }
+  .tag.core { background: var(--ok-bg); color: var(--heat-text); }
+  .tag.out { background: transparent; border: 1px dashed var(--line-strong); color: var(--ink-3); }
+  .also { display: grid; gap: var(--sp-4) var(--sp-6); grid-template-columns: 1fr; margin: var(--sp-6) 0 var(--sp-4); }
+  @media (min-width: 820px) { .also { grid-template-columns: repeat(3, 1fr); } }
+  .also > div { border-top: 2px solid var(--heat); padding-top: 0.8rem; }
+  .also b { display: block; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.3rem; }
+  .also span { color: var(--ink-2); font-size: var(--fs-sm); }
+
+  .holds { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+  @media (min-width: 820px) { .holds { grid-template-columns: repeat(3, 1fr); column-gap: var(--sp-6); } }
+  .holds li { display: grid; grid-template-columns: 3rem 2.6rem 1fr; gap: 0.4rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); color: var(--ink-2); }
+  .holds b { font-family: var(--mono); color: var(--ink); }
+  .holds .hg { font-family: var(--mono); font-size: var(--fs-xs); color: var(--heat-text); }
+
+  .flow { list-style: none; margin: var(--sp-6) 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0; counter-reset: f; }
+  .flow li { display: inline-flex; align-items: center; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 0.45rem 0.9rem; }
+  .flow li { position: relative; margin-right: 1.6rem; }
+  .flow li:last-child { margin-right: 0; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 0.35rem); top: 50%; width: 0.9rem; height: 1.5px; background: var(--line-strong); }
+  .flow.set li { margin-right: 0.5rem; }
+  .flow.set li::after { display: none; }
+  .flow.set li:last-child { background: var(--white); border-color: var(--line-strong); color: var(--ink); }
+  .flow li:last-child { background: var(--ok-bg); border-color: var(--heat); color: var(--heat-text); }
+
+  .permit { max-width: var(--measure-wide); margin: var(--sp-5) 0 var(--sp-6); padding: var(--sp-4) var(--sp-5); border-left: 3px solid var(--warn); background: var(--notice-bg); color: var(--notice-text); border-radius: 0 var(--r) var(--r) 0; font-size: var(--fs-sm); }
+  .sat ul, .card ul { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--ink-2); font-size: var(--fs-sm); }
+  .sat li { margin-bottom: 0.4rem; }
+
+  .simcard { display: block; border: 1px solid var(--device-edge); border-radius: 12px; overflow: hidden; background: var(--device-screen); padding: 10px; box-shadow: var(--shadow-2); }
+  .simcard img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .simcard:hover { border-color: var(--device-edge-hover); }
+  .section.ink .lede { font-size: var(--fs-base); }
+
+  .q3 { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; margin-top: var(--sp-6); }
+  @media (min-width: 820px) { .q3 { grid-template-columns: repeat(3, 1fr); } }
+  .q3 > div { border-top: 2px solid var(--ink); padding-top: 0.9rem; }
+  .q3 b { display: block; font-family: var(--font-head); font-size: var(--fs-lg); line-height: var(--lh-head); color: var(--ink); margin-bottom: 0.4rem; }
+  .q3 span { color: var(--ink-2); }
+
+  .tbl { width: 100%; border-collapse: collapse; margin: var(--sp-5) 0; font-size: var(--fs-sm); }
+  .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--line); }
+  .tbl th { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  .tbl td { color: var(--ink-2); }
+  .tbl td strong { color: var(--ink); }
+  @media (max-width: 700px) { .tbl { min-width: 40rem; } }
+
+  .dlist { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .dlist > div { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .dlist dt { font-weight: 600; color: var(--ink); }
+  .dlist dt span { font-family: var(--mono); font-size: var(--fs-xs); color: var(--heat-text); margin-right: 0.7rem; }
+  .dlist dd { margin: 0.2rem 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
+</style>

@@ -1,0 +1,138 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import CxNav from '@/components/CxNav.astro';
+import CxFoot from '@/components/CxFoot.astro';
+import { holds, roles } from '@/data/commissioning';
+
+const rows: [string, string, string, string][] = [
+  ['B1', 'Facility water interface', 'Interface', 'Can the interface sustain the agreed temperature, flow, pressure and fluid conditions?'],
+  ['B2', 'Heat rejection and heat reuse', 'Outside', 'Can the system reject heat when conditions change, or when a heat user or a piece of equipment drops out?'],
+  ['B3', 'CDU and secondary loop', 'Core scope', 'Are integrity, cleanliness, fluid, hydraulics and controls ready for connection?'],
+  ['B4', 'Rack manifold and quick disconnects', 'Interface', 'Does each rack receive the required flow, and what does isolating one do to the other branches?'],
+  ['B5', 'Hoses and fittings', 'Interface', 'Are materials, ratings, cleanliness, bend limits and restraints suitable?'],
+  ['B6', 'Cold-plate interface', 'Interface', 'Does the actual platform stay within its envelope under load, and how does it protect itself?'],
+];
+const levels: [string, string, string, string][] = [
+  ['L0', 'Design and planning', 'Requirements, design basis, scope, criteria, methods and authorization', 'H0, common prerequisite'],
+  ['L1', 'Factory acceptance', 'Review and witness of specified equipment tests and serial-number records', 'G1'],
+  ['L2', 'Receipt and installation', 'Receiving, installation, pressure integrity and startup readiness', 'G2'],
+  ['L3', 'Startup and prefunctional checks', 'Cleaning, flushing, filling, venting, control checks and safe startup', 'G2 → G3'],
+  ['L4', 'Functional performance testing', 'Balance, controls, alarms and interlocks at agreed loads', 'G3'],
+  ['L5', 'Integrated systems testing', 'Failure and recovery sequences across cooling, power and IT, using load equipment where specified and verifying IT-specific functions on actual IT for each batch', 'G3'],
+  ['L6', 'Operations handover', 'Issue dispositions recorded, eligible open items accepted in writing by the owner, records indexed, baselines set, operators trained', 'G4'],
+];
+const gates = [
+  { g: 'G1', when: 'Before shipment', q: 'Is the specified equipment ready to ship in the agreed condition?', by: 'The commissioning specialist, where the test plan authorizes it. The plan names the witness.', auth: 'Shipment may proceed' },
+  { g: 'G2', when: 'Before fill', q: 'Is the specified wetted path ready for the operating fluid?', by: 'The commissioning specialist, where the test plan authorizes it. The plan names the witness.', auth: 'Filling may proceed' },
+  { g: 'G3', when: 'Before production', q: 'Has this batch demonstrated the capability required for its approved operating envelope?', by: 'The commissioning specialist issues the technical release, as authorized. The owner authorizes production.', auth: 'The batch may enter production' },
+  { g: 'G4', when: 'Before handover', q: 'Can operations take over with complete records and assigned responsibilities?', by: 'The owner.', auth: 'Operations takes over' },
+];
+---
+<Base title="Commissioning scope and release gates" description="Liquid-cooling commissioning scope as six boundaries, and the four release gates the work passes. Who releases, who witnesses and who executes.">
+  <PageHero eyebrow="Commissioning · Scope and gates" title="Six boundaries, four gates, and who answers for each" lede="Scope arguments on a liquid-cooled project are almost always arguments about an interface. We settle them before procurement by drawing the thermal path as six boundaries, and by fixing the four points at which somebody has to sign before the work goes on." crumbs={[['/commissioning', 'Commissioning']]} />
+  <CxNav />
+
+  <section class="section cx">
+    <div class="wrap">
+      <div class="eyebrow">Scope</div>
+      <h2>One question per boundary.</h2>
+      <p class="lede">The boundaries group functions and responsibilities. They are not six pipe sections in series: the drawings govern how fluid and heat actually flow.</p>
+      <p class="table-hint">Swipe sideways to see all columns.</p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Boundary</th><th>Status</th><th>The question</th></tr></thead>
+          <tbody>
+            {rows.map(([b, t, s, q]) => (
+              <tr>
+                <td><span class="code">{b}</span>{t}</td>
+                <td><span class:list={['tag', { core: s === 'Core scope', out: s === 'Outside' }]}>{s}</span></td>
+                <td>{q}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="rule3">
+        <div><b>Core scope</b><span>The secondary loop: row manifolds, branches, valves and the CDU connection. This is where we coordinate the work and, where the test plan authorizes it, issue the technical release. The plan assigns witnesses and signatories.</span></div>
+        <div><b>Interface</b><span>We record the conditions at the boundary and test the response across it. The equipment on the far side stays with its maker.</span></div>
+        <div><b>Outside</b><span>Commissioned by others. Facility cooling and protected test power have to be available before connection and testing under load.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt cx">
+    <div class="wrap">
+      <div class="eyebrow">Where the work stops, on purpose</div>
+      <h2>Hard boundaries, and interfaces that are not pipes.</h2>
+      <div class="body cx-gap">
+        <p><strong>The rack hose inlet valve is a hard boundary.</strong> Row-pipe cleaning and flushing stop there. OEM hoses, quick disconnects and cold plates are excluded from row-pipe flushing. Any exception requires written OEM approval and an approved project procedure.</p>
+        <p><strong>An OEM's written requirement always wins.</strong> Where a server, cold-plate, CDU or fluid supplier has put a limit or a prohibition in writing, that is the criterion we test against.</p>
+        <p><strong>Controls, power and data are acceptance items too.</strong> CDU loops, valves, leak detection, alarms and the IT power-down path are tested under load, and the cooling response to power transfer is co-signed by the electrical side. A displayed reading does not prove that it comes from the right location, or that it can trigger the right action.</p>
+        <p><strong>What is covered.</strong> New single-phase cold-plate loops on propylene glycol. Water-based coolants, immersion, two-phase systems and heat-rejection plant are scoped separately.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cx" id="levels">
+    <div class="wrap">
+      <div class="eyebrow">Commissioning levels</div>
+      <h2>How the gates map to levels L0 to L6.</h2>
+      <p class="lede">North American owners plan commissioning in levels. Our gates are the release decisions inside that sequence, so the two can be read side by side. This site numbers the sequence L0 to L6. Our white paper uses L1 to L5, and its integrated-testing stage covers load equipment, actual IT load and simulated faults.</p>
+      <p class="table-hint">Swipe sideways to see all columns.</p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Level</th><th>Stage</th><th>Work</th><th>Gate or prerequisite</th></tr></thead>
+          <tbody>{levels.map(([l, s, w, g]) => <tr><td>{l}</td><td>{s}</td><td>{w}</td><td><span class="tag core">{g}</span></td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt cx" id="gates">
+    <div class="wrap">
+      <div class="eyebrow">The four release gates</div>
+      <h2>A stage describes work. A gate is a decision.</h2>
+      <p class="lede">Criteria for all four gates are approved at the first hold point, before the work, and the factory criteria go into the purchase specification. They are not written, or relaxed, after a test. For equipment that has already shipped, the original factory evidence is reviewed at H0 and supplemented by testing where needed, and unresolved gaps are recorded for disposition before the applicable release.</p>
+      <div class="grid c2 cx-gap">
+        {gates.map((x) => (
+          <div class="card">
+            <span class="num">{x.g} · {x.when}</span>
+            <h3>{x.q}</h3>
+            <p class="meta"><b>Released by.</b> {x.by} <b>Effect.</b> {x.auth}.</p>
+          </div>
+        ))}
+      </div>
+      <div class="rule3">
+        <div><b>Gate 3 is not first power</b><span>IT and load equipment are energized for testing under a signed permit. Testing under permit is not production. Before the third gate the permit is closed, the production configuration restored, temporary overrides and bypasses removed, suppressed alarms reinstated and the safeguards verified active. The owner then authorizes production.</span></div>
+        <div><b>No conditional pass at G1 to G3</b><span>Those gates require zero open nonconformities at sign-off. Only at the fourth gate may the owner accept documented open items, in writing, and never ones that involve safety, regulatory or OEM compliance, impaired safeguards or unfinished core tests.</span></div>
+        <div><b>No backdating</b><span>Each release names the assets, loops and batches it covers. For stages already past, the evidence is reviewed at H0 and supplemented by testing.</span></div>
+      </div>
+      <h3 class="sub-h">Hold points between the gates</h3>
+      <ol class="holds">
+        {holds.map(([h, g, t]) => <li><b>{h}</b><span class="hg">{g}</span><span>{t}</span></li>)}
+      </ol>
+      <p class="body cx-gap">Each hold point is a stop. Work continues only after it has been witnessed and the accountable party has signed a release. The evidence each gate requires, and how a test result is determined, are set out in the white paper.</p>
+    </div>
+  </section>
+
+  <section class="section cx" id="roles">
+    <div class="wrap">
+      <div class="eyebrow">Who signs</div>
+      <h2>The owner's engineer approves the criteria. We release against them. Your commissioning authority witnesses.</h2>
+      <p class="table-hint">Swipe sideways to see all columns.</p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Step</th><th>Releases</th><th>Witnesses</th><th>Executes</th></tr></thead>
+          <tbody>{roles.map((r) => <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div class="body">
+        <p>Where the owner has a commissioning authority (CxA), we work as its liquid-cooling specialist. Where there is none, the owner assigns coordination, witnessing and approval in writing before testing. The project inspection and test plan names who signs and who witnesses each hold point and gate. We bring the acceptance criteria, drawn from OCP, ASHRAE and the equipment makers' written requirements, and set them out for the owner's engineer to approve.</p>
+        <p><strong>Regulated work is done and signed by licensed parties.</strong> Pressure testing, electrical work and chemical cleaning are performed by licensed trades. Work that falls within professional engineering is carried out by licensed professional engineers, or firms holding the authorization the province or state requires, engaged by the owner.</p>
+      </div>
+    </div>
+  </section>
+
+  <CxFoot next={['/commissioning/pre-fill', 'Before fill: cleaning and flushing']} more="The white paper adds the evidence required at each gate, the acceptance-criteria register, the four possible test determinations and the rule for measurement uncertainty." />
+</Base>

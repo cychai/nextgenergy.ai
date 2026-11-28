@@ -8,10 +8,10 @@ import Faq from '@/components/Faq.astro';
 import { definitions, faqs } from '@/data/geo';
 import { definedTermLd, techArticleLd, faqLd } from '@/lib/ld';
 const stages = [
-  { t: 'Before release from the factory', items: ['Pressure and leak test of every skid, manifold and CDU as shipped, with serials', 'Cleanliness class of wetted surfaces, verified by sample, not by statement', 'Material certificates for elastomers and wetted metals against the named fluid', 'Factory run of controls: pump staging, valve travel, sensor calibration'] },
-  { t: 'Before the loop is filled', items: ['Weld map complete; every field weld inspected and logged', 'Flush to cleanliness class; passivation confirmed separately from flushing', 'All fill, drain, vent and sample ports capped, tagged and logged', 'Pressure test of the assembled loop at the agreed factor and hold time'] },
-  { t: 'Before compute is energised', items: ['Fluid chemistry at fill matches specification: inhibitor, pH, conductivity, biocide', 'Flow balance across racks within tolerance, recorded per branch', 'CDU approach measured at available load and extrapolated with the method stated', 'Compute-and-liquid isolation sequence executed and timed, not just reviewed'] },
-  { t: 'Before handover', items: ['Baselines recorded: temperatures, pressures, flows, power, at a stated load', 'Metering boundary drawn on a single-line diagram and signed', 'Every disturbance since fill closed out in the connection log', 'Turnover package assembled in the ten-boundary structure and indexed'] },
+  { t: 'Before shipment', items: ['Pressure and leak test of every skid, manifold and CDU as shipped, with serials', 'Cleanliness class of wetted surfaces, verified by sample, not by statement', 'Material certificates for elastomers and wetted metals against the named fluid', 'Factory run of controls: pump staging, valve travel, sensor calibration'] },
+  { t: 'Before fill', items: ['Weld map complete; every field weld inspected and logged', 'Flushing confirmed against the approved cleanliness criterion; any required passivation verified separately', 'All fill, drain, vent and sample ports capped, tagged and logged', 'Pressure test of the assembled loop at the agreed factor and hold time'] },
+  { t: 'Before production', items: ['Fluid chemistry at fill matches specification: inhibitor, pH, conductivity, biocide', 'Flow balance across racks within tolerance, recorded per branch', 'CDU approach measured at the approved acceptance conditions; at partial load the achieved conditions are recorded and the remaining verification assigned to a later batch. Extrapolation may support the analysis, but a core item needs measured evidence', 'Compute-and-liquid isolation sequence executed and timed, not just reviewed'] },
+  { t: 'Before handover', items: ['Baselines recorded: temperatures, pressures, flows, power, at a stated load', 'Metering boundary drawn on a single-line diagram and signed', 'Every disturbance since fill closed out in the connection log', 'Turnover package assembled in the six-boundary, four-gate structure and indexed'] },
 ];
 const path = '/evidence/commissioning';
 const d = definitions[path];
@@ -44,7 +44,7 @@ const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'Commissioni
       <Related items={[
         { href: '/evidence/turnover', label: 'The turnover package the gates produce', kind: 'evidence' },
         { href: '/approach/three-clocks', label: 'Why commissioning is its own clock', kind: 'approach' },
-        { href: '/services/commissioning', label: 'Commissioning as a standalone service', kind: 'approach' },
+        { href: '/commissioning', label: 'Commissioning as a standalone service', kind: 'approach' },
       ]} />
     </div>
   </section>

@@ -2,6 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import Related from '@/components/Related.astro';
+import SubSections from '@/components/SubSections.astro';
 import Claim from '@/components/Claim.astro';
 import { platform as items } from '@/data/sections';
 export function getStaticPaths() { return items.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
@@ -14,10 +15,12 @@ const { s } = Astro.props;
       <div class="split main">
         <div class="prose">
           {s.body.map((p) => <p>{p}</p>)}
+          <SubSections sections={s.sections} />
           {s.spec && (
             <section class="spec" aria-labelledby="spec-h">
               <h2 id="spec-h">Specification and interfaces</h2>
               <p class="muted">The fields buyers compare. Values depend on the configuration, so we do not publish one set of numbers; each project gets a data sheet with every row filled in at stated conditions.</p>
+              <p class="table-hint">Swipe sideways to see all columns.</p>
               <div class="table-wrap"><table class="table">
                 <thead><tr><th scope="col">Field</th><th scope="col">How it is stated</th><th scope="col">Value</th></tr></thead>
                 <tbody>{s.spec.rows.map(([f, h]) => <tr><th scope="row">{f}</th><td>{h}</td><td class="muted">Configured per project; data sheet on request</td></tr>)}</tbody>

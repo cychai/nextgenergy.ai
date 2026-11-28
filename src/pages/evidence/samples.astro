@@ -36,6 +36,7 @@ const boundaries = [
         <h2>1. Factory acceptance test record</h2>
         <p class="muted">One sheet per prefabricated assembly (skid, rack manifold or CDU), completed at the factory before release. Gate 1 of <a href="/evidence/commissioning">commissioning</a>.</p>
         <div class="hdr-fields"><span>Project</span><span>Assembly and serial</span><span>Drawing and revision</span><span>Date</span><span>Tested by</span><span>Witnessed by</span></div>
+        <p class="table-hint">Swipe sideways to see all columns.</p>
         <div class="table-wrap"><table class="table">
           <thead><tr><th>Test</th><th>Reference</th><th>Acceptance criterion</th><th>Result</th><th>Pass / fail</th></tr></thead>
           <tbody>{fatRows.map(([t, r, c]) => <tr><td>{t}</td><td class="muted">{r}</td><td>{c}</td><td>{blank}</td><td>{blank}</td></tr>)}</tbody>
@@ -44,10 +45,11 @@ const boundaries = [
 
       <article class="tpl">
         <div class="tag">Template · not a project record</div>
-        <h2>2. Turnover package index</h2>
-        <p class="muted">The first page of the package. Three questions for each of the <a href="/evidence/leak-points">ten leak points</a>: was it tested, against what, and where is the record.</p>
+        <h2>2. Leak-point checklist within the turnover package</h2>
+        <p class="muted">The turnover package is indexed by six boundaries and four release gates. This checklist sits within that index and links each of the <a href="/evidence/leak-points">ten leak points</a> to its test, its acceptance criterion and its record.</p>
+        <p class="table-hint">Swipe sideways to see all columns.</p>
         <div class="table-wrap"><table class="table">
-          <thead><tr><th>#</th><th>Boundary</th><th>Was it tested?</th><th>Against what criterion?</th><th>Where is the record?</th><th>Status</th></tr></thead>
+          <thead><tr><th>#</th><th>Leak point</th><th>Was it tested?</th><th>Against what criterion?</th><th>Where is the record?</th><th>Status</th></tr></thead>
           <tbody>{leakPoints.map((l) => <tr><td class="mono muted">{String(l.n).padStart(2, '0')}</td><td>{l.t}<br /><span class="small muted">{l.group}</span></td><td>{blank}</td><td>{blank}</td><td>{blank}</td><td class="small muted">Open / closed</td></tr>)}</tbody>
         </table></div>
       </article>
@@ -68,6 +70,7 @@ const boundaries = [
         <h2>4. Flow-balance test record, with its conditions</h2>
         <p class="muted">A reading without its conditions cannot be compared with anything. The conditions are recorded with the results. Gate 3 of commissioning.</p>
         <div class="hdr-fields"><span>IT load at test (%)</span><span>Facility supply T (°C)</span><span>Ambient dry bulb (°C)</span><span>Date and time</span><span>Instruments and calibration</span><span>Witnessed by</span></div>
+        <p class="table-hint">Swipe sideways to see all columns.</p>
         <div class="table-wrap"><table class="table">
           <thead><tr>{flowCols.map((c) => <th>{c}</th>)}</tr></thead>
           <tbody>{[1, 2, 3].map((n) => <tr><td class="mono muted">R{String(n).padStart(2, '0')}</td>{flowCols.slice(1).map(() => <td>{blank}</td>)}</tr>)}</tbody>
@@ -77,7 +80,8 @@ const boundaries = [
       <article class="tpl">
         <div class="tag">Template · not a project record</div>
         <h2>5. Non-conformance and re-test log</h2>
-        <p class="muted">Every finding is raised, fixed, re-tested and closed in writing. Open items at handover are listed, owned and dated, and accepted by the owner. Gate 4 of commissioning.</p>
+        <p class="muted">Each finding is logged, and the original result, the corrective action and any re-test evidence are kept. At handover, any eligible item left open is documented with its impact, owner and due date, and requires the owner's written acceptance. Gate 4 of commissioning.</p>
+        <p class="table-hint">Swipe sideways to see all columns.</p>
         <div class="table-wrap"><table class="table">
           <thead><tr>{ncrCols.map((c) => <th>{c}</th>)}</tr></thead>
           <tbody>{[1, 2, 3].map((n) => <tr><td class="mono muted">NC-{String(n).padStart(3, '0')}</td>{ncrCols.slice(1).map(() => <td>{blank}</td>)}</tr>)}</tbody>

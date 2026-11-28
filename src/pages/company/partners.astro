@@ -3,7 +3,7 @@ import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 ---
 <Base title="Partners" description="How NextGenergy works with manufacturers, integrators and mechanical contractors, and what we ask of them.">
-  <PageHero eyebrow="Company" title="Partners" lede="We qualify manufacturing partners against our factory acceptance protocols and integration partners against our commissioning plans, within the scope each contract defines." crumbs={[['/company/about', 'Company']]} />
+  <PageHero eyebrow="Company" title="Partners" lede="NextGenergy does not manufacture, and regulated site work is done by licensed companies. That makes our partners part of the product. We qualify manufacturing partners against our factory acceptance protocols and field partners against our commissioning plans, within the scope each contract defines." crumbs={[['/company/about', 'Company']]} />
   <section class="section">
     <div class="wrap">
       <div class="grid c3">
@@ -11,7 +11,41 @@ import PageHero from '@/components/PageHero.astro';
         <div class="card"><span class="num">Integration</span><h3>Rack integrators and mechanical contractors</h3><p>Deploy against our commissioning plan. Every field boundary they make or disturb is logged and re-tested. They get a plan that is countable; we get records that are complete.</p></div>
         <div class="card"><span class="num">Off-take</span><h3>Heat buyers</h3><p>District networks, greenhouse and aquaculture operators, industrial process users. We design the loop to their temperature window and meter the hand-off at the data-centre boundary.</p></div>
       </div>
-      <div class="note" style="margin-top:2.5rem;max-width:70ch"><strong>Becoming a partner.</strong> Tell us your capabilities and the regions you cover, and send your FAT protocol or commissioning checklist if you have one. We will explore where we can work together, using the <a href="/evidence/turnover">ten-boundary structure</a> as a shared checklist. <a href="/company/contact">Start a partner enquiry</a>.</div>
+      <div class="grid c3" style="margin-top:var(--sp-5)">
+        <div class="card"><span class="num">Field</span><h3>Licensed trades and specialist contractors</h3><p>Pressure testing, electrical work and chemical cleaning are regulated work. Licensed local companies perform them to our sequence and criteria, and sign for what they did. We coordinate the work and, where the test plan authorizes it, issue the technical release.</p></div>
+        <div class="card"><span class="num">Fluids</span><h3>Fluid suppliers and laboratories</h3><p>The operating fluid is managed by product and by lot, and sampled against a baseline. Suppliers provide the product documents and conversion tables; laboratories provide results we can trace to a sample and a date.</p></div>
+        <div class="card"><span class="num">Scarce capability</span><h3>Live-system repair specialists</h3><p>Sealing a leak under pressure or tapping a line in service is a scarce capability. Where the scope calls for it, we arrange qualified specialists under framework agreement before it is needed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="split even">
+        <div class="prose">
+          <h2 style="margin-top:0">What we check before we work together</h2>
+          <p>Wherever the site is, we qualify against local certified capability rather than duplicate it. For a field partner that means four checks, made on each project:</p>
+          <ul>
+            <li><strong>Certificate scope.</strong> Whether it covers shop work, field work or both.</li>
+            <li><strong>Code class.</strong> Checked against the one the project actually falls under.</li>
+            <li><strong>People.</strong> Welder and technician qualifications checked against the people attending, not the roster.</li>
+            <li><strong>Insurance.</strong> Checked for pollution liability, because many general liability policies exclude pollution, including glycol releases. The actual policy wording is read on each project.</li>
+          </ul>
+          <p>For a manufacturing partner the check is the factory test: we witness or audit it against our protocol before the first assembly ships.</p>
+        </div>
+        <div class="prose">
+          <h2 style="margin-top:0">What a partner gets from us</h2>
+          <ul>
+            <li><strong>A countable scope.</strong> Every field joint, connection and test is listed before the work starts.</li>
+            <li><strong>Written criteria.</strong> The acceptance criteria and their sources, approved by the owner's engineer before the work, so nobody argues about a result afterwards.</li>
+            <li><strong>Record templates.</strong> The same five templates we publish, so the records from different companies fit one index.</li>
+            <li><strong>Training.</strong> Dedicated training for a partner's field team can be arranged through the <a href="https://lca.nextgenergy.ai">Liquid Cooling Academy</a>, on the procedure and the records the project will use.</li>
+            <li><strong>A clear boundary.</strong> What is ours to release, what is yours to execute and sign, and what belongs to the owner's licensed engineers.</li>
+          </ul>
+          <p class="small"><a href="/evidence/samples">The record templates →</a> · <a href="/commissioning/scope#roles">Who signs at each gate →</a></p>
+        </div>
+      </div>
+      <div class="note" style="margin-top:2.5rem;max-width:70ch"><strong>Becoming a partner.</strong> Tell us your capabilities and the regions you cover, and send your FAT protocol or commissioning checklist if you have one. We will explore where we can work together, using the <a href="/commissioning/site-acceptance#deliverables">six-boundary, four-gate index</a> as a shared checklist. <a href="/company/contact">Start a partner enquiry</a>.</div>
     </div>
   </section>
 </Base>

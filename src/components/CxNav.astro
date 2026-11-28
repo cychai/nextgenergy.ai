@@ -1,0 +1,60 @@
+---
+/** Section navigation and shared styles for the commissioning sub-pages. */
+const pages: [string, string][] = [['/commissioning', 'Overview'], ['/commissioning/scope', 'Scope and gates'], ['/commissioning/pre-fill', 'Before fill'], ['/commissioning/site-acceptance', 'Site acceptance and handover']];
+const here = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '');
+---
+<nav class="pnav cxnav" aria-label="Commissioning section">
+  <div class="wrap">{pages.map(([h, t]) => <a href={h} aria-current={h === here ? 'page' : undefined}>{t}</a>)}</div>
+</nav>
+<style is:global>
+  /* The strip itself uses the site's .pnav styles (sticky under the header). */
+  .cx .lede + .cx-gap, .cx-gap { margin-top: var(--sp-6); }
+  .cx h2 { max-width: 30ch; }
+  .cx .body { max-width: var(--measure); color: var(--ink-2); }
+  .cx .body p { margin: 0 0 1rem; }
+  .cx .sub-h { margin: var(--sp-7) 0 var(--sp-4); font-family: var(--font-head); font-size: var(--fs-lg); }
+  .cx .tbl { width: 100%; border-collapse: collapse; margin: var(--sp-5) 0; font-size: var(--fs-sm); }
+  .cx .tbl th, .cx .tbl td { text-align: left; vertical-align: top; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--line); }
+  .cx .tbl th { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 600; }
+  .cx .tbl td { color: var(--ink-2); }
+  .cx .tbl td:first-child { color: var(--ink); font-weight: 600; }
+  .cx .tbl .code { font-family: var(--mono); font-size: var(--fs-xs); color: var(--heat-text); font-weight: 400; display: block; }
+  @media (max-width: 760px) { .cx .tbl { min-width: 42rem; } }
+  .cx .tag { display: inline-block; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink-2); font-weight: 400; white-space: nowrap; }
+  .cx .tag.core { background: var(--ok-bg); color: var(--heat-text); }
+  .cx .tag.out { background: transparent; border: 1px dashed var(--line-strong); color: var(--ink-3); }
+  .cx .card ul, .cx ul.plain { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--ink-2); font-size: var(--fs-sm); }
+  .cx .card li, .cx ul.plain li { margin-bottom: 0.4rem; }
+  .cx .meta { margin-top: auto; padding-top: var(--sp-3); font-size: var(--fs-xs); color: var(--ink-3); border-top: 1px solid var(--line-2); }
+  .cx .meta b { color: var(--ink-2); font-weight: 600; }
+  .cx .rule3 { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; margin-top: var(--sp-6); }
+  @media (min-width: 820px) { .cx .rule3 { grid-template-columns: repeat(3, 1fr); } .cx .rule3.c4 { grid-template-columns: repeat(4, 1fr); } .cx .rule3.c2 { grid-template-columns: repeat(2, 1fr); } }
+  .cx .rule3 > div { border-top: 2px solid var(--ink); padding-top: 0.9rem; }
+  .cx .rule3.g > div { border-top-color: var(--heat); }
+  .cx .rule3 b { display: block; font-family: var(--font-head); font-size: var(--fs-md); line-height: var(--lh-head); color: var(--ink); margin-bottom: 0.4rem; }
+  .cx .rule3 span { color: var(--ink-2); font-size: var(--fs-sm); }
+  .cx .holds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+  @media (min-width: 820px) { .cx .holds { grid-template-columns: repeat(3, 1fr); column-gap: var(--sp-6); } }
+  .cx .holds li { display: grid; grid-template-columns: 3rem 2.4rem 1fr; gap: 0.4rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); color: var(--ink-2); }
+  .cx .holds b { font-family: var(--mono); color: var(--ink); }
+  .cx .holds .hg { font-family: var(--mono); font-size: var(--fs-xs); color: var(--heat-text); }
+  .cx .flow { list-style: none; margin: var(--sp-6) 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0; }
+  .cx .flow li { display: inline-flex; align-items: center; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 0.45rem 0.9rem; }
+  .cx .flow li { position: relative; margin-right: 1.6rem; }
+  .cx .flow li:last-child { margin-right: 0; }
+  .cx .flow li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 0.35rem); top: 50%; width: 0.9rem; height: 1.5px; background: var(--line-strong); }
+  .cx .flow.set li { margin-right: 0.5rem; }
+  .cx .flow.set li::after { display: none; }
+  .cx .flow.set li:last-child { background: var(--white); border-color: var(--line-strong); color: var(--ink); }
+  .cx .flow li:last-child { background: var(--ok-bg); border-color: var(--heat); color: var(--heat-text); }
+  .cx .permit { max-width: var(--measure-wide); margin: var(--sp-5) 0 var(--sp-6); padding: var(--sp-4) var(--sp-5); border-left: 3px solid var(--warn); background: var(--notice-bg); color: var(--notice-text); border-radius: 0 var(--r) var(--r) 0; font-size: var(--fs-sm); }
+  .cx ol.steps { margin: var(--sp-5) 0 0; padding: 0; list-style: none; counter-reset: s; max-width: var(--measure-wide); border-top: 1px solid var(--line); }
+  .cx ol.steps li { counter-increment: s; position: relative; padding: 0.85rem 0 0.85rem 3rem; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+  .cx ol.steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 0.95rem; font-family: var(--mono); font-size: var(--fs-xs); color: var(--heat-text); letter-spacing: 0.08em; }
+  .cx ol.steps li b { color: var(--ink); }
+  .cx .next { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); align-items: center; justify-content: space-between; }
+  .cx .next a.nx { font-family: var(--font-head); font-size: var(--fs-lg); font-weight: var(--fw-head); color: var(--ink); }
+  .cx .next a.nx:hover { color: var(--heat-text); }
+  .cx .next small { display: block; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.3rem; }
+  .cx .src { font-size: var(--fs-xs); color: var(--ink-3); max-width: var(--measure-wide); margin-top: var(--sp-5); }
+</style>

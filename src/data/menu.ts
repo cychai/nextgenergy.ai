@@ -17,7 +17,14 @@ const subs = (base: string, items: { slug: string; title: string }[]): Link[] =>
 
 export const menu: Record<string, MenuGroup[]> = {
   '/platform': [{ links: subs('/platform', platform) }],
-  '/services': [{ links: [foot('What we do')[1], ...subs('/services', services)] }],
+  '/commissioning': [{ links: [
+    ['/commissioning', 'Commissioning and site acceptance'],
+    ['/commissioning/scope', 'Scope and gates'],
+    ['/commissioning/pre-fill', 'Before fill: cleaning and flushing'],
+    ['/commissioning/site-acceptance', 'Site acceptance and handover'],
+    ['/resources/commissioning-white-paper', 'Commissioning white paper'],
+  ] }],
+  '/services': [{ links: [foot('What we do').find(([h]) => h === '/services/field')!, ...subs('/services', services.filter((s) => s.slug !== 'commissioning' && s.slug !== 'operations'))] }],
   '/solutions': [{ links: subs('/solutions', solutions) }],
   '/resources': [
     { title: 'Approach', href: '/approach', lede: 'How we decide what to build, what to test and what to write down.', links: corePages[0].pages.map(([h, t]) => [h, t]) },

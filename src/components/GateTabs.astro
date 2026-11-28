@@ -1,0 +1,37 @@
+---
+/** The four release gates as a manual switcher. Radio inputs and CSS only, so it works without script. */
+import { gates } from '@/data/commissioning';
+interface Props { name?: string }
+const { name = 'gate' } = Astro.props;
+---
+<div class="card gcard">
+  <div class="gt" role="radiogroup" aria-label="The four release gates">
+    {gates.map((s, i) => (
+      <Fragment>
+        <input type="radio" name={name} id={`${name}-${s.g}`} checked={i === 0} />
+        <label for={`${name}-${s.g}`}><b>{s.g}</b><span>{s.t}</span></label>
+        <div class="gp">
+          <p class="gq">{s.q}</p>
+          <ul>{s.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      </Fragment>
+    ))}
+  </div>
+</div>
+<style>
+  .gcard { --card-pad: var(--sp-5); box-shadow: var(--shadow-1); }
+  .gt { display: flex; flex-wrap: wrap; gap: 0 0.4rem; }
+  .gt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .gt label { order: 1; flex: 1 1 0; min-width: 0; min-height: var(--tap); padding: 0.55rem 0.4rem; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; text-align: left; }
+  .gt label b { display: block; font-family: var(--mono); font-size: var(--fs-sm); color: var(--ink-3); }
+  .gt label span { display: block; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.3; }
+  .gt label:hover b { color: var(--ink); }
+  .gt input:checked + label { border-bottom-color: var(--heat); }
+  .gt input:checked + label b, .gt input:checked + label span { color: var(--ink); }
+  .gt input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .gt .gp { order: 2; flex-basis: 100%; display: none; padding: 1.2rem 0 0.2rem; min-height: 15.5rem; border-top: 1px solid var(--line); }
+  .gt input:checked + label + .gp { display: block; }
+  .gp .gq { font-family: var(--font-head); font-size: var(--fs-md); line-height: var(--lh-head); color: var(--ink); margin: 0 0 0.7rem; }
+  .gp ul { margin: 0; padding-left: 1.1rem; color: var(--ink-2); font-size: var(--fs-sm); }
+  .gp li { margin-bottom: 0.35rem; }
+</style>

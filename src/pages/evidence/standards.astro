@@ -28,6 +28,7 @@ const reviewed = '2 October 2026';
       <p>The documents below are the ones we have read and use. Where no stable public link exists we say so rather than link to a copy. Edition numbers for ISO and CENELEC standards should be checked against the publisher's catalogue before they are cited in a contract.</p>
     </div>
     <div class="wrap">
+      <p class="table-hint">Swipe sideways to see all columns.</p>
       <div class="table-wrap"><table class="table std">
         <thead><tr><th scope="col">Document</th><th scope="col">Number / version</th><th scope="col">Status</th><th scope="col">Original</th><th scope="col">What we look at in it</th></tr></thead>
         <tbody>{docs.map((d) => <tr><td><strong>{d.name}</strong><br /><span class="small muted">{d.org}</span></td><td>{d.ver}</td><td>{d.status}</td><td>{d.href ? <a href={d.href} rel="noopener">Publisher's page</a> : <span class="muted">No stable public link</span>}</td><td>{d.topics}</td></tr>)}</tbody>

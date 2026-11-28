@@ -11,7 +11,26 @@ import { solutions as items } from '@/data/sections';
       <div class="grid c3">
         {items.map((s, i) => <Card href={`/solutions/${s.slug}`} num={String(i + 1).padStart(2, '0')} title={s.title}>{s.summary}</Card>)}
       </div>
-      
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="eyebrow">Common to all five</div>
+      <h2>What every project type shares.</h2>
+      <div class="three">
+        <div><b>Decide the hard things early</b><span>Each page ends with a short list of what we ask the project to decide before procurement. Those decisions are close to free on paper and close to impossible to change once the hall is live.</span></div>
+        <div><b>Build what can be built at the factory</b><span>Prefabrication reduces field joints to a countable number, and the first commissioning gate is closed before the equipment ships.</span></div>
+        <div><b>Prove it before production</b><span>The same four release gates apply to a new build, a retrofit and a single edge unit. The approved plan defines the scope, test conditions, evidence and signatories for each project.</span></div>
+      </div>
+      <div class="btn-row" style="margin-top:var(--sp-6)"><a class="btn primary" href="/commissioning">Commissioning and site acceptance</a><a class="btn" href="/platform">Prefabricated systems</a><a class="btn" href="https://sim.nextgenergy.ai">Try your case in the simulator</a></div>
     </div>
   </section>
 </Base>
+<style>
+  .three { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; margin-top: var(--sp-6); }
+  @media (min-width: 820px) { .three { grid-template-columns: repeat(3, 1fr); } }
+  .three > div { border-top: 2px solid var(--ink); padding-top: 0.9rem; }
+  .three b { display: block; font-family: var(--font-head); font-size: var(--fs-md); line-height: var(--lh-head); color: var(--ink); margin-bottom: 0.4rem; }
+  .three span { color: var(--ink-2); font-size: var(--fs-sm); }
+</style>

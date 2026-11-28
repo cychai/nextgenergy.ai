@@ -19,7 +19,7 @@ const lines = [
   {
     k: 'C',
     t: 'Repair and response',
-    s: 'Call-out, labour and materials. Live-system repair is arranged through pre-qualified specialists under framework agreement, because the capability is scarce and cannot be found on the day.',
+    s: 'Call-out, labour and materials. Live-system repair is arranged through pre-qualified specialists under framework agreement, because the capability is scarce and has to be arranged in advance.',
   },
   {
     k: 'D',
@@ -34,10 +34,10 @@ const lines = [
 ];
 
 const gates = [
-  { g: 'Gate 1', t: 'Before release from the factory', items: ['Pressure test of every prefabricated assembly, with serials', 'Cleanliness release of wetted surfaces, verified by sample', 'Torque record for every threaded and flanged joint, with the wrench calibration certificate', 'Quick-disconnect register opened, with the mate cycles made during factory testing recorded'] },
-  { g: 'Gate 2', t: 'Before the loop is filled', items: ['Segmented pressure test, zone by zone, with the pressure–time record', 'Flush to a stated end point, measured rather than observed', 'Filter differential baseline recorded before fill', 'Fluid concentration, pH, inhibitor and conductivity verified against specification'] },
-  { g: 'Gate 3', t: 'Before compute is energised', items: ['Leak detection and automatic isolation proven by fault injection, zone by zone', 'Flow and differential measured at every rack, not only the one nearest the pump', 'CDU failover under load: single pump, single unit, primary-side interruption', 'Telemetry proven to reach the system that has to act on it'] },
-  { g: 'Gate 4', t: 'Before handover', items: ['Turnover package assembled and indexed against the boundary structure', 'Operating baselines recorded at a stated load', 'Open items listed, owned and dated, accepted in writing by the owner', 'Warranty boundary written per interface, with a start date'] },
+  { g: 'Gate 1', t: 'Before shipment', items: ['Pressure test of every prefabricated assembly, with serials', 'Cleanliness release of wetted surfaces, verified by sample', 'Torque record for every threaded and flanged joint, with the wrench calibration certificate', 'Quick-disconnect register opened, with the mate cycles made during factory testing recorded'] },
+  { g: 'Gate 2', t: 'Before fill', items: ['Segmented pressure test, zone by zone, with the pressure–time record', 'Flush to a stated end point, measured rather than observed', 'CDU readiness verified under the approved connection path', 'Operating-fluid product, lot and concentration basis confirmed before fill'] },
+  { g: 'Gate 3', t: 'Before production', items: ['For each batch, representative leak-detection points and the agreed isolation sequence verified by approved fault injection, triggered physically at least once under field conditions', 'After venting, flow measured and balanced at every rack; differential pressure and temperature recorded at the points the test plan specifies', 'Where the design includes standby or switchover, switchover and remaining capacity verified under the approved load, standby configuration and fault scenario; loss of facility water as its own scenario', 'Leak, low-flow and high-temperature alarms reaching both the BMS and the actual duty endpoint, and acknowledged by on-duty staff'] },
+  { g: 'Gate 4', t: 'Before handover', items: ['Turnover package assembled and indexed by boundary and release gate', 'Operating baselines recorded at a stated load', 'Eligible open items documented and accepted in writing by the owner', 'Warranty boundary written per interface, with a start date'] },
 ];
 
 const tiers = [
@@ -47,10 +47,10 @@ const tiers = [
 ];
 
 const levels = [
-  { l: 'L0', d: 'Liquid is escaping in the white space and automatic isolation has not contained it', a: 'Containment unsuccessful: activate the approved emergency procedure. Authorised isolation and electrical actions come before diagnosis.' },
-  { l: 'L1', d: 'A leak has been detected and isolated, or a CDU has failed and the loop has lost cooling', a: 'Protect the IT through the approved thermal response, then restore cooling to the loop.' },
-  { l: 'L2', d: 'A single point is weeping without spreading, a standby pump has taken over, or a rack is outside the flow tolerance', a: 'Assess the impact and schedule corrective work within the approved operating envelope.' },
-  { l: 'L3', d: 'Fluid chemistry drifting from baseline, filter differential climbing, a quick disconnect approaching its cycle limit', a: 'Investigate the trend and plan the intervention before limits are exceeded.' },
+  { l: 'Sev 0', d: 'Liquid is escaping in the white space and automatic isolation has not contained it', a: 'Containment unsuccessful: activate the approved emergency procedure. Authorised isolation and electrical actions come before diagnosis.' },
+  { l: 'Sev 1', d: 'A leak has been detected and isolated, or a CDU has failed and the loop has lost cooling', a: 'Protect the IT through the approved thermal response, then restore cooling to the loop.' },
+  { l: 'Sev 2', d: 'A single point is weeping without spreading, a standby pump has taken over, or a rack is outside the flow tolerance', a: 'Assess the impact and schedule corrective work within the approved operating envelope.' },
+  { l: 'Sev 3', d: 'Fluid chemistry drifting from baseline, filter differential climbing, a quick disconnect approaching its cycle limit', a: 'Investigate the trend and plan the intervention before limits are exceeded.' },
 ];
 import CallLink from '@/components/CallLink.astro';
 ---
@@ -72,7 +72,7 @@ import CallLink from '@/components/CallLink.astro';
         A liquid-cooled hall can be built by five suppliers and commissioned by none of them. Every party can prove its own segment and the seam between them remains untested. This service takes the seam: the loops, manifolds, hoses and connectors from the facility water interface to the serviceable unit, and the records that say who tested what, against which criterion, and where the evidence sits.
       </p>
       <p>
-        We work on systems we supplied and, more often, on systems we did not. A multi-vendor site is the one that most needs somebody accountable for the interfaces.
+        We work on systems we supplied and on systems we did not. A multi-vendor site is the one that most needs somebody accountable for the interfaces.
       </p>
     </div>
   </section>
@@ -95,7 +95,8 @@ import CallLink from '@/components/CallLink.astro';
   <section class="section">
     <div class="wrap">
       <h2 class="sec-h">Commissioning: four gates</h2>
-      <p class="sec-lede">A gate is a point of no return. Past it, the cost of going back rises sharply. The acceptance criteria for each gate are written and approved before that stage of work begins, never after it.</p>
+      <p class="sec-lede"><a href="/commissioning">Commissioning and site acceptance now has its own section</a>, with the scope and gates, the pre-fill work, and site acceptance and handover each on a page. The summary below stays here for readers who arrive from our printed material.</p>
+      <p class="sec-lede">A gate is a point of no return. Past it, the cost of going back rises sharply. The criteria for all four gates are approved at H0, before the work, and never after a test. Factory criteria go into the purchase specification before ordering. For equipment that has already shipped, the original factory evidence is reviewed at H0 and supplemented by testing where needed, and any unresolved gap is recorded for disposition before the applicable release.</p>
       <Gates title="Commissioning: four gates" gates={gates} />
       <div class="grid c2">
         {gates.map((s) => (
@@ -111,9 +112,10 @@ import CallLink from '@/components/CallLink.astro';
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" id="operations">
     <div class="wrap">
       <h2 class="sec-h">Operations: three tiers</h2>
+      <p class="sec-lede">Service life is the clock most projects leave uncovered. We hand over baselines rather than binders, and we stay: scheduled fluid sampling against acceptance windows, performance trending against the commissioning baseline, and a logged re-test for every boundary the operator disturbs. When a server swap disturbs a quick disconnect in year three, there is a procedure and there is a record.</p>
       <p class="sec-lede">The lowest tier is not a marketing floor. It is built around the practices property insurers publish for liquid-cooled halls: periodic inspection of the pipework in the equipment room, monitoring of coolant quality against its design range, and an operating team trained and authorised to isolate a leak at the nearest valve. Proposed frequencies are confirmed against OEM requirements, site risk and the contract or insurance conditions actually adopted; they are not universal insurer requirements.</p>
       <Tiers title="Operations: three tiers" tiers={tiers} />
       <div class="grid c3">
@@ -133,13 +135,14 @@ import CallLink from '@/components/CallLink.astro';
 
   <section class="section">
     <div class="wrap prose">
-      <h2>How we grade a fault (NextGenergy service levels L0–L3)</h2>
+      <h2 id="severity">How we grade a fault: severity Sev 0 to Sev 3</h2>
       <p>
         Liquid cooling cannot borrow the IT severity scale. The question is not how many nodes are affected. It is whether the system is causing, or about to cause, asset damage.
       </p>
+      <p class="table-hint">Swipe sideways to see all columns.</p>
       <div class="table-wrap">
       <table class="tbl">
-        <thead><tr><th>Level</th><th>Definition</th><th>First principle</th></tr></thead>
+        <thead><tr><th>Severity</th><th>Definition</th><th>First principle</th></tr></thead>
         <tbody>
           {levels.map((r) => (
             <tr><td><strong>{r.l}</strong></td><td>{r.d}</td><td>{r.a}</td></tr>
@@ -147,7 +150,7 @@ import CallLink from '@/components/CallLink.astro';
         </tbody>
       </table>
       </div>
-      <p>These are NextGenergy's service levels, not an industry standard; at the start of each project they are mapped level by level to the owner's own incident classes. Response and attendance times are agreed per contract against this scale, and are stated in the service agreement rather than advertised.</p>
+      <p>These are NextGenergy's severity levels for the cooling loop, numbered the way operators number incidents, with Sev 0 the most serious. They are not an industry standard; at the start of each project they are mapped level by level to the owner's own incident classes. Response and attendance times are agreed per contract against this scale, and are stated in the service agreement rather than advertised.</p>
     </div>
   </section>
 
@@ -164,7 +167,7 @@ import CallLink from '@/components/CallLink.astro';
         <strong>Site work is performed by qualified partners.</strong> Wherever the site is, we qualify against local certified pipework capability rather than duplicate it: certificate scope checked for shop versus field, code class checked against the one the project actually falls under, welder qualifications checked against the people attending rather than the roster, and insurance checked for pollution liability, because many general liability policies exclude pollution, including glycol releases; the actual policy wording is checked on each project.
       </p>
       <p>
-        <strong>Scarce capability is secured in advance.</strong> Live-system repair, sealing a leak under pressure or tapping a line in service, is held by a handful of firms in any one region. That is arranged under framework agreement before it is needed, not on the day it is.
+        <strong>Scarce capability is secured in advance.</strong> Live-system repair, sealing a leak under pressure or tapping a line in service, is a scarce capability. Where the scope calls for it, we arrange qualified specialists under framework agreement before it is needed.
       </p>
       <p>
         <strong>Professional engineering is carried out by licensed engineers.</strong> Work that falls within professional engineering, such as the design of building systems, an engineering opinion or a sealed document, is carried out by licensed professional engineers, or firms holding the authorization that the province or state where the work is done requires (in Ontario, a Certificate of Authorization from Professional Engineers Ontario), engaged by the owner. Qualification questions are settled before the quote, not worked around at delivery.
@@ -176,18 +179,17 @@ import CallLink from '@/components/CallLink.astro';
     <div class="wrap prose">
       <h2>What you receive</h2>
       <p>
-        A turnover package that answers three questions for every leak point on the thermal path: <strong>was it tested, against what, and where is the record.</strong> A point that cannot answer all three is an open item, not a pass.
+        A turnover package that indexes the factory and site evidence by six boundaries and four release gates. Within that index, the leak-point checklist answers three questions for every applicable point: <strong>was it tested, against what, and where is the record.</strong> A point that cannot answer all three is an open item, not a pass.
       </p>
-      <p>
-        The same records define the warranty boundary between the parties, and they are the evidence an insurer asks for. A documented leak detection and inspection regime is one of the few things that visibly changes how a liquid-cooled hall is underwritten.
+      <p>The same records document the agreed warranty interfaces between the parties, and they can support the owner's discussions with its insurer.
       </p>
       <div class="btn-row" style="align-items:center"><a class="btn primary" href="/company/contact?topic=commissioning">Request a commissioning review</a><CallLink /></div>
       <Related items={[
         { href: '/evidence/commissioning', label: 'Acceptance criteria, gate by gate', kind: 'evidence' },
         { href: '/evidence/turnover', label: 'The turnover package', kind: 'evidence' },
         { href: '/evidence/leak-points', label: 'Ten leak points', kind: 'evidence' },
-        { href: '/services/commissioning', label: 'Commissioning as a capability', kind: 'approach' },
-        { href: '/services/operations', label: 'Operations and long-term support', kind: 'approach' },
+        { href: '/commissioning/scope#gates', label: 'The four release gates in detail', kind: 'approach' },
+        { href: '/commissioning', label: 'Commissioning and site acceptance', kind: 'approach' },
       ]} />
     </div>
   </section>

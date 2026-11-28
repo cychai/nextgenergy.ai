@@ -1,0 +1,20 @@
+---
+/** Titled sections under the opening paragraphs of a product, solution or service page. Words come from src/data/sections.ts. */
+import type { Section } from '@/data/sections';
+interface Props { sections?: Section[] }
+const { sections = [] } = Astro.props;
+---
+{sections.map((x) => (
+  <section class="subsec">
+    <h2>{x.h}</h2>
+    {(x.p ?? []).map((p) => <p>{p}</p>)}
+    {x.list && <ul>{x.list.map((l) => <li>{l}</li>)}</ul>}
+    {x.more && <p class="small"><a href={x.more[0]}>{x.more[1]} →</a></p>}
+  </section>
+))}
+<style>
+  .subsec { margin-top: 2.2rem; }
+  .subsec h2 { font-size: var(--fs-lg); margin: 0 0 0.7rem; }
+  .subsec ul { padding-left: 1.2rem; }
+  .subsec li { margin-bottom: 0.4rem; }
+</style>
