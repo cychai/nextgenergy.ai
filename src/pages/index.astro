@@ -1,47 +1,36 @@
 ---
 import Base from '@/layouts/Base.astro';
-import { getCollection } from 'astro:content';
 import { site } from '@/data/site';
 import { claims } from '@/data/claims';
-import Picto from '@/components/diagram/Picto.astro';
 import CallLink from '@/components/CallLink.astro';
 import EvidenceMatrix from '@/components/EvidenceMatrix.astro';
-import GateTabs from '@/components/GateTabs.astro';
-import { moments } from '@/data/commissioning';
-const latest = (await getCollection('insights', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0];
-const stats = [
-  { c: claims['founding-8-years'], label: 'of liquid-cooling focus in our founding team, immersion and direct-to-chip' },
-  { c: claims['deployed-1000mw'], label: 'of liquid cooling delivered by our founding team' },
-];
 
-// The slogan, made concrete: three things have to be true of a watt before it counts.
-const heroGates = [['G1', 'Before shipment'], ['G2', 'Before fill'], ['G3', 'Before production'], ['G4', 'Before handover']];
-const pillars = [
-  { k: 'Prove', t: 'Commissioning and site acceptance', d: 'A hall earns nothing until it is released for production. Four gates, criteria approved first, a signed record at each one.', href: '/commissioning', more: 'Commissioning' },
-  { k: 'Prefabricate', t: 'Prefabricated liquid cooling systems', d: 'Work finished at the factory does not hold up the hall. Skids, racks, CDUs and cooling plant arrive with the first gate closed.', href: '/platform', more: 'Products' },
-  { k: 'Predict', t: 'Liquid cooling simulator', d: 'Model the whole thermal path before buying it or testing it, then compare the prediction with the measurement.', href: 'https://sim.nextgenergy.ai', more: 'Open the simulator' },
+// The two founding-team figures appear once on this page, here, with their basis.
+const figs = [
+  { c: claims['deployed-1000mw'], label: 'of liquid cooling delivered by our founding team' },
+  { c: claims['founding-8-years'], label: 'in liquid cooling, immersion first and then direct-to-chip' },
 ];
+const heroGates = [['G1', 'Before shipment'], ['G2', 'Before fill'], ['G3', 'Before production'], ['G4', 'Before handover']];
+const lines = [['01', 'Prove', '#prove'], ['02', 'Prefabricate', '#prefabricate'], ['03', 'Predict', '#predict']];
 
 const families = [
-  { href: '/platform/skids', t: 'Factory-built skids', d: 'Frames, piping, CDU, cable pathways and containment, integrated at the factory.', img: '/products/hero-skid-700.webp', alt: 'Prefabricated liquid-cooling skid with racks, overhead headers and an integrated CDU', w: 700, h: 467 },
-  { href: '/platform/racks', t: 'ORv3 and 19-inch racks', d: 'Open Rack V3 and standard 19-inch configurations with liquid distribution.', img: '/products/racks-family.jpg', alt: 'Liquid-cooled rack configurations', w: 1200, h: 800 },
-  { href: '/platform/cdu', t: 'CDUs', d: 'In-rack, in-row and liquid-to-air units, selected against load, temperature and redundancy.', img: '/products/cdu-family.jpg', alt: 'Three coolant distribution units: in-rack, liquid-to-air and in-row', w: 1200, h: 800 },
-  { href: '/platform/cooling-equipment', t: 'Cooling equipment', d: 'Dry coolers and water-cooled chillers matched to site climate.', img: '/products/cooling-equipment.jpg', alt: 'Heat-rejection equipment for a liquid-cooled hall', w: 627, h: 665, cover: true },
+  { href: '/platform/skids', t: 'Factory-built skids', img: '/products/hero-skid-700.webp', alt: 'Prefabricated liquid-cooling skid with racks, overhead headers and an integrated CDU', w: 700, h: 467 },
+  { href: '/platform/racks', t: 'ORv3 and 19-inch racks', img: '/products/racks-family.jpg', alt: 'Liquid-cooled rack configurations', w: 1200, h: 800 },
+  { href: '/platform/cdu', t: 'CDUs', img: '/products/cdu-family.jpg', alt: 'Three coolant distribution units: in-rack, liquid-to-air and in-row', w: 1200, h: 800 },
+  { href: '/platform/cooling-equipment', t: 'Cooling equipment', img: '/products/cooling-equipment.jpg', alt: 'Heat-rejection equipment for a liquid-cooled hall', w: 627, h: 665, cover: true },
 ];
 
 const why: [string, string, string, string][] = [
-  ['We have delivered what we now commission', 'The founding team has delivered liquid cooling since 2020, immersion first and then direct-to-chip. We know where a loop fails because we have had to hand them over.', '/company/track-record', 'Track record'],
-  ['The method is published', 'A 41-page white paper, the acceptance criteria gate by gate and five record templates are on this site. You can read how we work before you call.', '/resources/commissioning-white-paper', 'White paper'],
-  ['Systems we did not supply', 'We work on systems we supplied and on systems we did not. On a multi-vendor site we assign responsibility for each interface and coordinate the tests that cross supplier boundaries.', '/commissioning', 'Commissioning'],
-  ['From the factory to handover', 'Gate 1 is executed at the manufacturer, wherever the equipment is built. The factory records travel with the equipment, and site tests use the criteria approved for the installed configuration.', '/commissioning/scope#gates', 'Four gates'],
-  ['A simulator in the open', 'The loop model we plan and predict with is online, with sign-in. Customers can run their own case before they talk to us.', 'https://sim.nextgenergy.ai', 'Simulator'],
-  ['The watt after it becomes heat', 'Return-water grade decides whether anybody can buy your heat. We design for it from the first drawing, and measure it at the fence line.', '/solutions/heat-reuse', 'Heat reuse'],
+  ['We have delivered what we now commission', 'Our founding team built and handed over liquid-cooling systems before it commissioned them. We know where a loop fails.', '/company/track-record', 'Track record'],
+  ['Any supplier, one set of criteria', 'On a multi-vendor site we assign responsibility for each interface and coordinate the tests that cross supplier boundaries.', '/commissioning', 'Commissioning'],
+  ['The records are yours', 'Every gate closes with a signed record indexed to the handover package. Project data belongs to the owner and stays under NDA.', '/evidence/turnover', 'Turnover package'],
+  ['The watt after it becomes heat', 'Return-water grade decides whether anybody can buy your heat. We design for it from the first drawing.', '/solutions/heat-reuse', 'Heat reuse'],
 ];
 ---
 <Base title={site.name} eventBar>
   <section class="hh">
     <div class="hh-copy">
-      <p class="hh-kicker">Liquid cooling for AI data centres</p>
+      <p class="hh-kicker">Make every watt count</p>
       <h1>Liquid-cooling commissioning for AI data centres.</h1>
       <p class="hh-sub">Prefabricated systems that arrive factory-tested.</p>
       <p class="hh-lede">We take the liquid loop from the factory to handover through four release gates, on systems we supplied and on systems we did not.</p>
@@ -55,120 +44,77 @@ const why: [string, string, string, string][] = [
       <a class="gatebar" href="/commissioning/scope#gates" aria-label="The four release gates">
         {heroGates.map(([g, t], i) => <span class:list={['gb', { on: i === 0 }]}><b>{g}</b><em>{t}</em></span>)}
       </a>
-      <figcaption>Illustrative prefabricated configuration. On systems we prefabricate, G1 is closed before shipment.</figcaption>
+      <figcaption>Illustrative prefabricated configuration.</figcaption>
     </figure>
-  </section>
-  <section class="figs">
-    <div class="wrap">
-      <dl class="figs-row">
-        <div><dt>{claims['deployed-1000mw'].value}</dt><dd>of liquid cooling delivered by our founding team</dd></div>
-        <div><dt>{claims['founding-8-years'].value}</dt><dd>in liquid cooling, immersion and direct-to-chip</dd></div>
-        <div><dt>4 gates</dt><dd>from the factory to handover, each closed with a signed record</dd></div>
-        <div><dt>41 pages</dt><dd>of published method: the commissioning white paper</dd></div>
-      </dl>
-      <p class="figs-note"><a href="#figures">Basis of these figures</a> · Professional engineering, where required, is carried out by licensed engineers engaged by the owner.</p>
-    </div>
   </section>
 
   <section class="section mewc">
     <div class="wrap">
       <div class="mewc-head">
         <div>
-          <div class="eyebrow">Make every watt count</div>
+          <div class="eyebrow">What we do</div>
           <h2>A watt only counts once it is proven.</h2>
         </div>
-        <p class="lede">Power is the scarce thing in an AI data centre. A megawatt that is contracted but not released for production does no work. Our three lines of work exist to close that gap.</p>
+        <div>
+          <p class="lede">Power is the scarce thing in an AI data centre. A megawatt that is contracted but not released for production does no work. Three lines of work close that gap.</p>
+          <nav class="lines" aria-label="Our three lines of work">{lines.map(([n, k, href]) => <a href={href}><span>{n}</span>{k}</a>)}</nav>
+        </div>
       </div>
-      <div class="pillars">
-        {pillars.map((x, i) => (
-          <a class="pillar" href={x.href}>
-            <span class="pnum">{String(i + 1).padStart(2, '0')}</span>
-            <span class="pk">{x.k}</span>
-            <span class="pt">{x.t}</span>
-            <span class="pd">{x.d}</span>
-            <span class="more">{x.more} →</span>
-          </a>
+      <dl class="figs" id="figures">
+        {figs.map((f) => (
+          <div>
+            <dt>{f.c.value}</dt>
+            <dd>{f.label}</dd>
+            <details class="basis"><summary>Basis</summary><p>{f.c.condition}</p></details>
+          </div>
         ))}
-      </div>
+        <div class="figs-link"><a href="/company/track-record">The projects behind these figures →</a></div>
+      </dl>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" id="prove">
     <div class="wrap">
       <div class="split even cxs">
         <div>
           <div class="eyebrow">01 · Prove</div>
-          <h2 class="big">Four release gates. Criteria approved before the work begins.</h2>
-          <p class="lede">A gate is a decision to release a defined scope: to ship, to fill, to enter production, to hand over. Each one closes with a signed record and can be engaged on its own.</p>
-          <div class="btn-row" style="align-items:center">
-            <a class="btn primary" href="/commissioning">How we commission</a>
-            <a class="btn" href="/commissioning/scope">Scope and gates</a>
-          </div>
+          <h2 class="big">Commissioning and site acceptance.</h2>
+          <p class="lede">A hall earns nothing until it is released for production. Each gate releases a defined scope, to ship, to fill, to enter production, to hand over, against criteria approved before the work begins, and closes with a signed record. Gates can be engaged one at a time.</p>
+          <div class="btn-row"><a class="btn primary" href="/commissioning">How we commission</a></div>
         </div>
-        <EvidenceMatrix />
-      </div>
-      <div class="gates-row">
-        <GateTabs />
-        <div class="moments">
-          <h3 class="sub-h">Three moments to bring us in</h3>
-          {moments.map((m) => (
-            <div class="moment">
-              <span class="num">{m.n}</span>
-              <h4>{m.t}</h4>
-              <p>{m.d}</p>
-            </div>
-          ))}
-        </div>
+        <EvidenceMatrix note="" />
       </div>
     </div>
   </section>
 
-  <section class="wp">
-    <div class="wrap wp-grid">
-      <a class="wp-cover" href="/resources/commissioning-white-paper"><img src="/news/commissioning-white-paper/cover.jpg" alt="The white paper Liquid Cooling Commissioning and Site Acceptance" loading="lazy" width="1600" height="900" /></a>
-      <div>
-        <div class="eyebrow">White paper · 41 pages</div>
-        <h2 class="big">Liquid Cooling Commissioning and Site Acceptance</h2>
-        <p class="lede">The method behind the four gates: boundaries, hold points, evidence and the handover package.</p>
-        <div class="btn-row"><a class="btn light" href="/resources/commissioning-white-paper">Download the white paper</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="section" id="prefabricate">
     <div class="wrap">
       <div class="pf-head">
         <div>
           <div class="eyebrow">02 · Prefabricate</div>
-          <h2 class="big">Four product families, released at the factory.</h2>
+          <h2 class="big">Prefabricated liquid cooling systems.</h2>
         </div>
-        <p class="lede">We plan and design the liquid-cooled hall and deliver the cooling system as a coordinated package. The first commissioning gate is closed before each assembly ships, and the records travel with it.</p>
+        <p class="lede">We plan and design the liquid-cooled hall and deliver the cooling system as one coordinated package. Each assembly leaves the factory with its first gate closed.</p>
       </div>
       <div class="fams">
         {families.map((f) => (
           <a class="fam" href={f.href}>
             <span class:list={['fimg', { cover: f.cover }]}><img src={f.img} alt={f.alt} loading="lazy" width={f.w} height={f.h} /></span>
-            <span class="ft">{f.t}</span>
-            <span class="fd">{f.d}</span>
-            <span class="more">View →</span>
+            <span class="ft">{f.t} <span aria-hidden="true">→</span></span>
           </a>
         ))}
       </div>
-      <div class="btn-row" style="margin-top:2.5rem"><a class="btn primary" href="/platform">All prefabricated systems</a></div>
     </div>
   </section>
 
-  <section class="section ink sim">
+  <section class="section ink sim" id="predict">
     <div class="wrap">
       <div class="split">
         <div>
           <div class="eyebrow">03 · Predict</div>
           <h2 class="big">Simulate the whole thermal path before you build or test it.</h2>
           <p class="lede">Pick a rack platform, a climate and a pipework layout. Watch temperatures, flow, pressure drop and pPUE settle, then stress the design with load steps, pump loss or fouling.</p>
-          <div class="btn-row">
-            <a class="btn light" href="https://sim.nextgenergy.ai">Open the simulator</a>
-            <a class="btn ghost" href="/tools">All planning tools</a>
-          </div>
+          <div class="btn-row"><a class="btn light" href="https://sim.nextgenergy.ai">Open the simulator</a></div>
           <p class="small dim" style="margin-top:1.2rem">Sign-in required. Concept model for planning and comparison. Not for equipment selection, acceptance or performance claims.</p>
         </div>
         <a class="laptop" href="https://sim.nextgenergy.ai" aria-label="Open the liquid cooling simulator">
@@ -182,7 +128,7 @@ const why: [string, string, string, string][] = [
   <section class="section">
     <div class="wrap">
       <div class="eyebrow">Why NextGenergy</div>
-      <h2 class="big">Six reasons, each one checkable.</h2>
+      <h2 class="big">Four reasons owners bring us in.</h2>
       <div class="why">
         {why.map(([t, d, href, label], i) => (
           <a class="why-item" href={href}>
@@ -190,29 +136,6 @@ const why: [string, string, string, string][] = [
             <span class="wb"><b>{t}</b><span>{d}</span><span class="more">{label} →</span></span>
           </a>
         ))}
-      </div>
-      <div class="stats" id="figures">
-        {stats.map((s) => (
-          <div class="stat">
-            <span class="v">{s.c.value}</span>
-            <span class="l">{s.label}</span>
-            <details class="stat-basis" data-print><summary data-v2>Basis</summary><span class="cond"><b>Condition:</b> {s.c.condition}</span></details>
-          </div>
-        ))}
-      </div>
-      <p class="small" style="margin-top:1rem">Projects are coordinated from Toronto, with manufacturing by qualified partners and site work by licensed and insured partner companies. <a href="/company/track-record">The projects behind these figures →</a></p>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="wrap">
-      <div class="eyebrow">Go deeper</div>
-      <h2>The thinking and the records behind the work.</h2>
-      <div class="deeper">
-        <a class="card pad-s deep" href="/solutions"><Picto name="site" /><span class="card-title">Solutions</span><span class="d">New build, retrofit, heat reuse, cold climate and edge, each with what to decide early.</span><span class="more">By project type →</span></a>
-        <a class="card pad-s deep" href="/approach"><Picto name="path" /><span class="card-title">Our approach</span><span class="d">The thermal path, return-water grade and the three clocks of leak risk.</span><span class="more">How we think →</span></a>
-        <a class="card pad-s deep" href="/evidence"><Picto name="records" /><span class="card-title">Evidence</span><span class="d">Commissioning criteria, the turnover package and the ten leak points.</span><span class="more">What we hand over →</span></a>
-        <a class="card pad-s deep" href="/insights"><Picto name="article" /><span class="card-title">Insights</span><span class="d">{latest ? latest.data.title : 'Long-form writing on power, liquid cooling and heat reuse.'}</span><span class="more">Latest article →</span></a>
       </div>
     </div>
   </section>
@@ -256,18 +179,6 @@ const why: [string, string, string, string][] = [
   .gb.on b { color: var(--heat-2); }
   .gatebar:hover .gb b { color: var(--heat-2); }
 
-  /* Figures band, directly under the hero. */
-  .figs { background: #0b1a40; color: var(--on-ink); padding: clamp(2rem, 4vw, 3rem) 0 1.4rem; }
-  .figs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 0; margin: 0; }
-  .figs-row > div { padding: 0 1.2rem; border-left: 1px solid var(--on-ink-rule); }
-  @media (min-width: 820px) { .figs-row { grid-template-columns: repeat(4, 1fr); } .figs-row > div { padding: 0 2rem; } .figs-row > div:first-child { border-left: 0; padding-left: 0; } }
-  @media (max-width: 819px) { .figs-row > div:nth-child(odd) { border-left: 0; padding-left: 0; } }
-  .figs-row dt { font-family: var(--font-figure); font-weight: var(--fw-figure); font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.05; color: var(--on-ink); white-space: nowrap; }
-  .figs-row dd { margin: 0.5rem 0 0; font-size: var(--fs-sm); line-height: 1.4; color: var(--on-ink-muted); max-width: 24ch; }
-  .figs-note { max-width: none; margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--on-ink-rule); font-size: var(--fs-xs); color: var(--on-ink-dim); }
-  .figs-note a { color: var(--on-ink-muted); text-decoration: underline; text-underline-offset: 3px; }
-  .figs + .section { padding-top: var(--sec); }
-
   /* Section labels on this page: plain sans, no monospace. */
   .eyebrow { font-family: inherit; font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; }
   .eyebrow::before { width: 2.2rem; height: 3px; }
@@ -277,45 +188,28 @@ const why: [string, string, string, string][] = [
   @media (min-width: 900px) { .mewc-head { grid-template-columns: 1fr 1fr; } }
   .mewc-head h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
   .mewc-head .lede { margin: 0; }
-  .pillars { display: grid; grid-template-columns: 1fr; margin-top: var(--sp-7); border-top: 2px solid var(--ink); }
-  @media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
-  .pillar { display: flex; flex-direction: column; gap: 0.5rem; padding: 2rem 0 2.2rem; border-bottom: 1px solid var(--line); color: inherit; }
-  @media (min-width: 900px) { .pillar { padding: 2.2rem 2.4rem 2.4rem; border-bottom: 0; border-left: 1px solid var(--line); } .pillar:first-child { padding-left: 0; border-left: 0; } .pillar:last-child { padding-right: 0; } }
-  .pnum { font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; color: var(--heat-text); }
-  .pk { font-family: var(--font-head); font-weight: var(--fw-head); font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.05; letter-spacing: -0.015em; color: var(--ink); }
-  .pt { font-weight: 600; color: var(--ink); margin-top: 0.3rem; }
-  .pd { color: var(--ink-2); font-size: var(--fs-sm); }
-  .pillar .more { margin-top: auto; padding-top: 1rem; font-size: var(--fs-sm); font-weight: 600; color: var(--water); }
-  .pillar:hover .pk, .pillar:hover .more { color: var(--water); }
+  .lines { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 1.4rem; }
+  .lines a { font-family: var(--font-head); font-weight: var(--fw-head); font-size: var(--fs-lg); color: var(--ink); }
+  .lines a span { font-family: inherit; font-size: var(--fs-sm); color: var(--heat-text); margin-right: 0.45rem; }
+  .lines a:hover { color: var(--water); }
 
-  .wp { background: var(--ink-grad); color: var(--on-ink); padding: clamp(2.5rem, 5vw, 4.5rem) 0; }
-  .wp-grid { display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); grid-template-columns: 1fr; align-items: center; }
-  @media (min-width: 900px) { .wp-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
-  .wp-cover { display: block; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-2); }
-  .wp-cover img { display: block; width: 100%; height: auto; }
-  .wp h2 { color: var(--on-ink); margin: 0 0 0.8rem; }
-  .wp .lede { color: var(--on-ink-muted); }
-  .wp .eyebrow { color: var(--heat-2); }
-  .wp .eyebrow::before { background: currentColor; }
-  .wp + .section { padding-top: var(--sec); }
-
+  /* Founding-team figures: shown once on the page, each with its basis. */
+  .figs { display: grid; grid-template-columns: 1fr; gap: 1.6rem 3rem; margin: var(--sp-7) 0 0; padding-top: var(--sp-6); border-top: 2px solid var(--ink); }
+  @media (min-width: 820px) { .figs { grid-template-columns: 1fr 1fr 1fr; align-items: start; } }
+  .figs dt { font-family: var(--font-figure); font-weight: var(--fw-figure); font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; color: var(--ink); }
+  .figs dd { margin: 0.4rem 0 0; color: var(--ink-2); font-size: var(--fs-sm); max-width: 30ch; }
+  .basis { margin-top: 0.5rem; font-size: var(--fs-xs); color: var(--ink-3); }
+  .basis summary { cursor: pointer; color: var(--water); font-weight: 600; }
+  .basis p { margin: 0.4rem 0 0; line-height: 1.45; max-width: var(--measure-wide); }
+  .figs-link { align-self: end; font-size: var(--fs-sm); font-weight: 600; }
   .cxs { align-items: center; }
   .cxs h2 { margin-top: 0; }
-  .gates-row { display: grid; gap: var(--sp-6); grid-template-columns: 1fr; margin-top: var(--sp-7); align-items: start; }
-  @media (min-width: 900px) { .gates-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-  .sub-h { margin: 0 0 var(--sp-3); font-family: var(--font-head); font-size: var(--fs-lg); }
-  .moment { padding: 1rem 0; border-top: 1px solid var(--line); }
-  .moment .num { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--heat-text); }
-  .moment h4 { margin: 0.2rem 0 0.3rem; font-family: var(--font-head); font-size: var(--fs-md); }
-  .moment p { margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
-
   .pf-head { display: grid; gap: 1.2rem 4rem; grid-template-columns: 1fr; align-items: end; }
   @media (min-width: 900px) { .pf-head { grid-template-columns: 1fr 1fr; } }
   .pf-head h2 { margin: 0; }
   .pf-head .lede { margin: 0; }
   .pf-head .btn-row { margin-top: 1.4rem; }
-  .fams { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; margin-top: var(--sp-7); }
-  @media (min-width: 640px) { .fams { grid-template-columns: 1fr 1fr; } }
+  .fams { display: grid; gap: var(--sp-5) var(--sp-4); grid-template-columns: 1fr 1fr; margin-top: var(--sp-7); }
   @media (min-width: 1000px) { .fams { grid-template-columns: repeat(4, 1fr); } }
   .fam { display: flex; flex-direction: column; gap: 0.35rem; color: inherit; }
   .fimg { display: grid; place-items: center; aspect-ratio: 4 / 3; background: linear-gradient(160deg, #ffffff 35%, #e9eef6 100%); border: 1px solid var(--line-2); border-radius: 10px; padding: 1.2rem; margin-bottom: 0.8rem; overflow: hidden; }
@@ -324,8 +218,7 @@ const why: [string, string, string, string][] = [
   .fimg.cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; mix-blend-mode: normal; }
   .fam:hover .fimg img { transform: scale(1.04); }
   .ft { font-family: var(--font-head); font-weight: var(--fw-head); font-size: var(--fs-md); color: var(--ink); }
-  .fd { color: var(--ink-2); font-size: var(--fs-sm); }
-  .fam .more { margin-top: auto; padding-top: 0.5rem; font-size: var(--fs-sm); font-weight: 600; color: var(--water); }
+  .ft span { color: var(--water); }
   .fam:hover .ft { color: var(--water); }
 
   .why { display: grid; grid-template-columns: 1fr; margin-top: var(--sp-6); border-top: 1px solid var(--line); }
@@ -338,19 +231,6 @@ const why: [string, string, string, string][] = [
   .wb .more { font-weight: 600; color: var(--water); }
   .why-item:hover .more { color: var(--heat-text); }
 
-  .deeper { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; margin-top: var(--sp-6); }
-  @media (min-width: 640px) { .deeper { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1000px) { .deeper { grid-template-columns: repeat(4, 1fr); } }
-  .deep .d { color: var(--ink-2); }
-
-  .stats { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: 1fr; margin-top: 2.5rem; padding-top: 2rem; }
-  @media (min-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-  .stats { border-top: 1px solid var(--line); }
-  .stat .v { font-size: var(--fs-xl); display: block; font-family: var(--font-figure); line-height: 1; font-weight: var(--fw-figure); color: var(--ink); margin-bottom: 0.4rem; }
-  .stat .l { display: block; color: var(--ink-2); font-size: var(--fs-sm); }
-  .stat .cond { display: block; font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-3); margin-top: 0.45rem; max-width: var(--measure-wide); }
-  .stat .cond b { color: var(--ink-2); font-weight: 600; }
-
   .laptop { display: block; width: 100%; max-width: 680px; margin: 0 auto; padding: 0 5%; align-self: center; }
   .laptop .screen { display: block; background: var(--device-screen); border: 1px solid var(--device-edge); border-bottom: 0; border-radius: 16px 16px 0 0; padding: 14px 14px 16px; box-shadow: var(--shadow-2); }
   .laptop .screen img { display: block; width: 100%; height: auto; border-radius: 6px; }
@@ -360,4 +240,5 @@ const why: [string, string, string, string][] = [
   @media (min-width: 900px) { .sim .split { align-items: center; } }
   .cta h2 { margin-bottom: 0.4em; }
   .section.ink.sim, .section.ink.cta { background: var(--ink-grad); }
+  @media (max-width: 639px) { .fimg { padding: 0.6rem; } .ft { font-size: var(--fs-base); } }
 </style>
