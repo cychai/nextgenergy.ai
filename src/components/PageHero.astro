@@ -10,7 +10,7 @@ const motifs: Record<string, string> = {
   resources: [0, 1, 2, 3, 4].map((k) => `M4 ${34 + k * 22}C60 ${4 + k * 22} 130 ${74 + k * 22} 236 ${28 + k * 22}`).join(''),
 };
 ---
-<section class="hero" data-sec={sec}>
+<section class="hero ink" data-sec={sec}>
   {motifs[sec] && <svg class="hero-motif" viewBox="0 0 240 140" aria-hidden="true" focusable="false"><path d={motifs[sec]} /></svg>}
   <div class="wrap">
     {crumbs.length > 0 && (

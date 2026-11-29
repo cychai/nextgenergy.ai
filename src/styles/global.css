@@ -61,8 +61,8 @@ small, sub, sup { font-size: var(--fs-xs); }
 .prose pre { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 1em 1.2em; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; }
 
-.eyebrow { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--heat-text); margin-bottom: 1rem; display: flex; gap: 0.6rem; align-items: center; }
-.eyebrow::before { content: ""; width: 1.4rem; height: 1px; background: var(--heat); }
+.eyebrow { font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--heat-text); margin-bottom: 1rem; display: flex; gap: 0.6rem; align-items: center; }
+.eyebrow::before { content: ""; width: 2.2rem; height: 3px; background: var(--heat); }
 .eyebrow.plain::before { display: none; }
 .lede { font-size: var(--fs-base); line-height: var(--lh-lede); color: var(--ink-2); max-width: var(--measure-lede); }
 @media (min-width: 900px) { .lede { font-size: var(--fs-md); } }
@@ -605,7 +605,7 @@ body:has(.analytics-consent:not([hidden])) .to-top { bottom: 6.5rem; }
 }
 
 /* Dark sections: a faint drawing grid over the gradient, hairline edges, selection colour, ghost-button states. */
-.section.ink { background: linear-gradient(var(--on-ink-grid) 1px, transparent 1px) 50% 0 / 32px 32px, linear-gradient(90deg, var(--on-ink-grid) 1px, transparent 1px) 50% 0 / 32px 32px, var(--ink-grad); box-shadow: inset 0 1px 0 var(--on-ink-rule), inset 0 -1px 0 var(--on-ink-rule); }
+.section.ink { background: var(--ink-grad); box-shadow: inset 0 1px 0 var(--on-ink-rule), inset 0 -1px 0 var(--on-ink-rule); }
 .section.ink .btn.ghost:active { background: var(--on-ink-muted); border-color: var(--on-ink-muted); color: var(--ink); }
 .section.ink .btn.ghost:focus-visible { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 ::selection { background: var(--blue); color: var(--on-ink); }
@@ -660,3 +660,28 @@ body:has(.analytics-consent:not([hidden])) .to-top { bottom: 6.5rem; }
   .stat-basis summary { display: none; }
   .stat-basis::details-content { content-visibility: visible; display: block; height: auto; }
 }
+
+/* Inner-page title band: ink, to match the home hero (2026-11-28). */
+.btn.light { background: var(--white); border-color: var(--white); color: var(--ink); }
+.btn.light:hover, .btn.light:active { background: var(--heat-2); border-color: var(--heat-2); color: var(--ink); }
+.hero.ink { background: var(--ink-grad); color: var(--on-ink); padding: clamp(2.75rem, 6vw, 4.75rem) 0 clamp(2.5rem, 5vw, 4rem); }
+.hero.ink h1 { color: var(--on-ink); letter-spacing: -0.018em; }
+.hero.ink .lede { color: var(--on-ink-muted); }
+.hero.ink .eyebrow { color: var(--heat-2); }
+.hero.ink .eyebrow::before { background: currentColor; }
+.hero.ink .crumbs { color: var(--on-ink-dim); }
+.hero.ink .crumbs a:hover { color: var(--on-ink); }
+.hero.ink .crumbs span::before { color: var(--on-ink-rule); }
+.hero.ink[data-sec]::after { display: none; }
+.hero.ink .hero-motif { stroke: var(--on-ink-rule); }
+.hero.ink p:not(.lede), .hero.ink .small, .hero.ink .muted { color: var(--on-ink-dim); }
+.hero.ink p a:not(.btn) { color: var(--on-ink); text-decoration: underline; text-underline-offset: 3px; }
+.hero.ink .btn { border-color: var(--on-ink-line); color: var(--on-ink); }
+.hero.ink .btn:hover, .hero.ink .btn:active { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.hero.ink .btn.primary { background: var(--white); border-color: var(--white); color: var(--ink); }
+.hero.ink .btn.primary:hover, .hero.ink .btn.primary:active { background: var(--heat-2); border-color: var(--heat-2); color: var(--ink); }
+.hero.ink .call-link { color: var(--on-ink); }
+.hero.ink :focus-visible { outline-color: var(--white); }
+.hero.ink + .section, .hero.ink + .pnav + .section, .hero.ink + .definition { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.hero.ink + .section.ink { background: #0b1a40; }
+@media print { .hero.ink { background: none; color: inherit; } .hero.ink h1 { color: inherit; } }

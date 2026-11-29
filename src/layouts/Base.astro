@@ -2,6 +2,7 @@
 import '@/styles/fonts.css';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
+import TopBar from '@/components/TopBar.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Icon from '@/components/Icon.astro';
@@ -76,6 +77,7 @@ const jsonld = JSON.stringify({
     <IconSprite />
     <a class="skip" href="#main">Skip to main content</a>
     {eventBar && <EventBar />}
+    <TopBar />
     <Header />
     <noscript><div class="noscript wrap">This site works without JavaScript except for the interactive tools, the video player and the mobile menu. Navigation links are in the footer.</div></noscript>
     <main id="main" tabindex="-1"><slot /></main>

@@ -15,6 +15,7 @@ const stats = [
 ];
 
 // The slogan, made concrete: three things have to be true of a watt before it counts.
+const heroGates = [['G1', 'Before shipment'], ['G2', 'Before fill'], ['G3', 'Before production'], ['G4', 'Before handover']];
 const pillars = [
   { k: 'Prove', t: 'Commissioning and site acceptance', d: 'A hall earns nothing until it is released for production. Four gates, criteria approved first, a signed record at each one.', href: '/commissioning', more: 'Commissioning' },
   { k: 'Prefabricate', t: 'Prefabricated liquid cooling systems', d: 'Work finished at the factory does not hold up the hall. Skids, racks, CDUs and cooling plant arrive with the first gate closed.', href: '/platform', more: 'Products' },
@@ -25,7 +26,7 @@ const families = [
   { href: '/platform/skids', t: 'Factory-built skids', d: 'Frames, piping, CDU, cable pathways and containment, integrated at the factory.', img: '/products/hero-skid-700.webp', alt: 'Prefabricated liquid-cooling skid with racks, overhead headers and an integrated CDU', w: 700, h: 467 },
   { href: '/platform/racks', t: 'ORv3 and 19-inch racks', d: 'Open Rack V3 and standard 19-inch configurations with liquid distribution.', img: '/products/racks-family.jpg', alt: 'Liquid-cooled rack configurations', w: 1200, h: 800 },
   { href: '/platform/cdu', t: 'CDUs', d: 'In-rack, in-row and liquid-to-air units, selected against load, temperature and redundancy.', img: '/products/cdu-family.jpg', alt: 'Three coolant distribution units: in-rack, liquid-to-air and in-row', w: 1200, h: 800 },
-  { href: '/platform/cooling-equipment', t: 'Cooling equipment', d: 'Dry coolers and water-cooled chillers matched to site climate.', img: '/products/cooling-equipment.jpg', alt: 'Heat-rejection equipment for a liquid-cooled hall', w: 627, h: 665 },
+  { href: '/platform/cooling-equipment', t: 'Cooling equipment', d: 'Dry coolers and water-cooled chillers matched to site climate.', img: '/products/cooling-equipment.jpg', alt: 'Heat-rejection equipment for a liquid-cooled hall', w: 627, h: 665, cover: true },
 ];
 
 const why: [string, string, string, string][] = [
@@ -38,33 +39,51 @@ const why: [string, string, string, string][] = [
 ];
 ---
 <Base title={site.name} eventBar>
-  <section class="hero home-hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Commissioning · Prefabricated systems · North America</div>
-          <h1>Liquid-cooling commissioning for AI data centres. <span class="h1-b">Prefabricated systems that arrive factory-tested.</span></h1>
-          <p class="lede">Site acceptance for single-phase cold-plate loops across North America, on systems we supplied and on systems we did not. The systems we deliver ship as factory-built skids, CDUs, racks and cooling plant, with the first gate already signed.</p>
-          <div class="btn-row">
-            <a class="btn primary" href="/commissioning">Commissioning and site acceptance</a>
-            <a class="btn" href="/platform">Prefabricated systems</a>
-          </div>
-          <p class="pe-note">Professional engineering, where required, is carried out by licensed engineers engaged by the owner.</p>
-        </div>
-        <EvidenceMatrix />
+  <section class="hh">
+    <div class="hh-copy">
+      <p class="hh-kicker">Liquid cooling for AI data centres</p>
+      <h1>Liquid-cooling commissioning for AI data centres.</h1>
+      <p class="hh-sub">Prefabricated systems that arrive factory-tested.</p>
+      <p class="hh-lede">We take the liquid loop from the factory to handover through four release gates, on systems we supplied and on systems we did not.</p>
+      <div class="btn-row">
+        <a class="btn light" href="/commissioning">Commissioning and site acceptance</a>
+        <a class="btn ghost" href="/platform">Prefabricated systems</a>
       </div>
+    </div>
+    <figure class="stage">
+      <picture><source type="image/webp" srcset="/products/hero-skid-700.webp 700w, /products/hero-skid-1400.webp 1400w" sizes="(min-width: 1000px) 50vw, 100vw" /><img src="/products/hero-skid.jpg" alt="Prefabricated liquid-cooling skid: a row of liquid-cooled racks on a steel frame with overhead supply and return headers, cable trays and an integrated CDU" width="1400" height="933" fetchpriority="high" decoding="async" /></picture>
+      <a class="gatebar" href="/commissioning/scope#gates" aria-label="The four release gates">
+        {heroGates.map(([g, t], i) => <span class:list={['gb', { on: i === 0 }]}><b>{g}</b><em>{t}</em></span>)}
+      </a>
+      <figcaption>Illustrative prefabricated configuration. On systems we prefabricate, G1 is closed before shipment.</figcaption>
+    </figure>
+  </section>
+  <section class="figs">
+    <div class="wrap">
+      <dl class="figs-row">
+        <div><dt>{claims['deployed-1000mw'].value}</dt><dd>of liquid cooling delivered by our founding team</dd></div>
+        <div><dt>{claims['founding-8-years'].value}</dt><dd>in liquid cooling, immersion and direct-to-chip</dd></div>
+        <div><dt>4 gates</dt><dd>from the factory to handover, each closed with a signed record</dd></div>
+        <div><dt>41 pages</dt><dd>of published method: the commissioning white paper</dd></div>
+      </dl>
+      <p class="figs-note"><a href="#figures">Basis of these figures</a> · Professional engineering, where required, is carried out by licensed engineers engaged by the owner.</p>
     </div>
   </section>
 
   <section class="section mewc">
     <div class="wrap">
-      <div class="eyebrow">Make every watt count</div>
-      <h2>A watt only counts once it is proven.</h2>
-      <p class="lede">Power is the scarce thing in an AI data centre. A megawatt that is contracted but not released for production does no work, and a megawatt of heat that nobody measured cannot be sold. Our three lines of work exist to close that gap.</p>
+      <div class="mewc-head">
+        <div>
+          <div class="eyebrow">Make every watt count</div>
+          <h2>A watt only counts once it is proven.</h2>
+        </div>
+        <p class="lede">Power is the scarce thing in an AI data centre. A megawatt that is contracted but not released for production does no work. Our three lines of work exist to close that gap.</p>
+      </div>
       <div class="pillars">
         {pillars.map((x, i) => (
           <a class="pillar" href={x.href}>
-            <span class="pk"><i>{String(i + 1).padStart(2, '0')}</i>{x.k}</span>
+            <span class="pnum">{String(i + 1).padStart(2, '0')}</span>
+            <span class="pk">{x.k}</span>
             <span class="pt">{x.t}</span>
             <span class="pd">{x.d}</span>
             <span class="more">{x.more} →</span>
@@ -78,52 +97,64 @@ const why: [string, string, string, string][] = [
     <div class="wrap">
       <div class="split even cxs">
         <div>
-          <div class="eyebrow">01 · Prove · Commissioning and site acceptance</div>
-          <h2>Four release gates. Criteria approved before the work begins.</h2>
-          <p class="lede">A gate is a decision to release a defined scope: to ship, to fill, to enter production, to hand over. Each one closes with a signed record and can be engaged on its own, on systems we supplied and on systems we did not.</p>
+          <div class="eyebrow">01 · Prove</div>
+          <h2 class="big">Four release gates. Criteria approved before the work begins.</h2>
+          <p class="lede">A gate is a decision to release a defined scope: to ship, to fill, to enter production, to hand over. Each one closes with a signed record and can be engaged on its own.</p>
           <div class="btn-row" style="align-items:center">
             <a class="btn primary" href="/commissioning">How we commission</a>
+            <a class="btn" href="/commissioning/scope">Scope and gates</a>
           </div>
         </div>
+        <EvidenceMatrix />
+      </div>
+      <div class="gates-row">
         <GateTabs />
+        <div class="moments">
+          <h3 class="sub-h">Three moments to bring us in</h3>
+          {moments.map((m) => (
+            <div class="moment">
+              <span class="num">{m.n}</span>
+              <h4>{m.t}</h4>
+              <p>{m.d}</p>
+            </div>
+          ))}
+        </div>
       </div>
-      <h3 class="sub-h">Three moments to bring us in</h3>
-      <div class="grid c3">
-        {moments.map((m) => (
-          <div class="card pad-s">
-            <span class="num">{m.n}</span>
-            <h3>{m.t}</h3>
-            <p>{m.d}</p>
-          </div>
-        ))}
+    </div>
+  </section>
+
+  <section class="wp">
+    <div class="wrap wp-grid">
+      <a class="wp-cover" href="/resources/commissioning-white-paper"><img src="/news/commissioning-white-paper/cover.jpg" alt="The white paper Liquid Cooling Commissioning and Site Acceptance" loading="lazy" width="1600" height="900" /></a>
+      <div>
+        <div class="eyebrow">White paper · 41 pages</div>
+        <h2 class="big">Liquid Cooling Commissioning and Site Acceptance</h2>
+        <p class="lede">The method behind the four gates: boundaries, hold points, evidence and the handover package.</p>
+        <div class="btn-row"><a class="btn light" href="/resources/commissioning-white-paper">Download the white paper</a></div>
       </div>
-      <a class="wp" href="/resources/commissioning-white-paper">
-        <span class="wp-k">White paper · 41 pages</span>
-        <span class="wp-t">Liquid Cooling Commissioning and Site Acceptance</span>
-        <span class="wp-d">Six boundaries, four release gates, a controlled commissioning permit and the evidence each release requires.</span>
-        <span class="more">Download the white paper →</span>
-      </a>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="eyebrow">02 · Prefabricate · Prefabricated liquid cooling systems</div>
-      <h2>Four product families, released at the factory.</h2>
-      <p class="lede">We plan and design the liquid-cooled hall and deliver the cooling system as a coordinated package. Pressure test, cleanliness release and torque records are completed before each assembly ships: the first commissioning gate travels with the equipment as a record.</p>
-      <div class="grid c4" style="margin-top:var(--sp-6)">
+      <div class="pf-head">
+        <div>
+          <div class="eyebrow">02 · Prefabricate</div>
+          <h2 class="big">Four product families, released at the factory.</h2>
+        </div>
+        <p class="lede">We plan and design the liquid-cooled hall and deliver the cooling system as a coordinated package. The first commissioning gate is closed before each assembly ships, and the records travel with it.</p>
+      </div>
+      <div class="fams">
         {families.map((f) => (
-          <a class="card media" href={f.href}>
-            <div class="card-img render"><img src={f.img} alt={f.alt} loading="lazy" width={f.w} height={f.h} /></div>
-            <div class="card-body">
-              <h3>{f.t}</h3>
-              <p>{f.d}</p>
-              <span class="more">Details →</span>
-            </div>
+          <a class="fam" href={f.href}>
+            <span class:list={['fimg', { cover: f.cover }]}><img src={f.img} alt={f.alt} loading="lazy" width={f.w} height={f.h} /></span>
+            <span class="ft">{f.t}</span>
+            <span class="fd">{f.d}</span>
+            <span class="more">View →</span>
           </a>
         ))}
       </div>
-      <div class="btn-row" style="margin-top:var(--sp-6)"><a class="btn" href="/platform">Prefabricated systems</a></div>
+      <div class="btn-row" style="margin-top:2.5rem"><a class="btn primary" href="/platform">All prefabricated systems</a></div>
     </div>
   </section>
 
@@ -131,11 +162,11 @@ const why: [string, string, string, string][] = [
     <div class="wrap">
       <div class="split">
         <div>
-          <div class="eyebrow">03 · Predict · Liquid cooling simulator</div>
-          <h2>Simulate the whole thermal path, boundary by boundary.</h2>
-          <p class="lede">Before a test, a model helps choose the test conditions and gives a prediction to compare the measurement against. Before an order, it compares layouts and operating points. Pick a rack platform, a climate and a pipework layout, then watch temperatures, flow, pressure drop and pPUE settle, and stress the design with load steps, pump loss or fouling.</p>
+          <div class="eyebrow">03 · Predict</div>
+          <h2 class="big">Simulate the whole thermal path before you build or test it.</h2>
+          <p class="lede">Pick a rack platform, a climate and a pipework layout. Watch temperatures, flow, pressure drop and pPUE settle, then stress the design with load steps, pump loss or fouling.</p>
           <div class="btn-row">
-            <a class="btn ghost" href="https://sim.nextgenergy.ai">Open the simulator</a>
+            <a class="btn light" href="https://sim.nextgenergy.ai">Open the simulator</a>
             <a class="btn ghost" href="/tools">All planning tools</a>
           </div>
           <p class="small dim" style="margin-top:1.2rem">Sign-in required. Concept model for planning and comparison. Not for equipment selection, acceptance or performance claims.</p>
@@ -151,14 +182,12 @@ const why: [string, string, string, string][] = [
   <section class="section">
     <div class="wrap">
       <div class="eyebrow">Why NextGenergy</div>
-      <h2>Six reasons, each one checkable.</h2>
-      <div class="grid c3" style="margin-top:var(--sp-6)">
+      <h2 class="big">Six reasons, each one checkable.</h2>
+      <div class="why">
         {why.map(([t, d, href, label], i) => (
-          <a class="card pad-s" href={href}>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{t}</h3>
-            <p>{d}</p>
-            <span class="more">{label} →</span>
+          <a class="why-item" href={href}>
+            <span class="wn">{String(i + 1).padStart(2, '0')}</span>
+            <span class="wb"><b>{t}</b><span>{d}</span><span class="more">{label} →</span></span>
           </a>
         ))}
       </div>
@@ -190,49 +219,134 @@ const why: [string, string, string, string][] = [
 
   <section class="section ink cta">
     <div class="wrap center">
-      <h2>Bring us your project.</h2>
+      <h2 class="big">Bring us your project.</h2>
       <p class="lede">A hall that needs commissioning, a turnover package you would like verified, a new build, a retrofit or a heat-reuse scheme. Start with your system diagram, equipment list and existing records.</p>
-      <div class="btn-row" style="justify-content:center;align-items:center"><a class="btn ghost" href="/company/contact">Talk to our team</a><CallLink onDark /></div>
+      <div class="btn-row" style="justify-content:center;align-items:center"><a class="btn light" href="/company/contact">Talk to our team</a><CallLink onDark /></div>
     </div>
   </section>
 </Base>
 <style>
+  /* Hero: full-bleed split. Ink on the left, a light product stage that runs to the viewport edge. */
+  .hh { display: grid; grid-template-columns: 1fr; background: var(--ink-grad); color: var(--on-ink); }
+  .hh-copy { padding: clamp(3rem, 9vw, 4.5rem) 1.5rem; }
+  @media (min-width: 1000px) {
+    .hh { grid-template-columns: minmax(1.5rem, 1fr) minmax(0, calc(var(--max) * 0.54)) minmax(0, calc(var(--max) * 0.46)) minmax(1.5rem, 1fr); min-height: min(46rem, calc(100vh - 11rem)); }
+    .hh-copy { grid-column: 2; align-self: center; padding: 5rem 2.5rem 5rem 0; }
+    .stage { grid-column: 3 / 5; }
+  }
+  .hh-kicker { display: flex; align-items: center; gap: 0.8rem; font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-ink-muted); margin: 0 0 1.6rem; }
+  .hh-kicker::before { content: ""; width: 2.2rem; height: 3px; background: var(--heat); }
+  .hh h1 { color: var(--on-ink); font-size: clamp(2.4rem, 4.7vw, 4.4rem); line-height: 1.04; letter-spacing: -0.022em; margin: 0; max-width: 16ch; }
+  .hh-sub { font-family: var(--font-head); font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.25; color: var(--heat-2); margin: 1.3rem 0 0; }
+  .hh-lede { font-size: var(--fs-md); line-height: 1.55; color: var(--on-ink-muted); max-width: 44ch; margin: 1.5rem 0 0; }
+  .hh .btn-row { margin-top: 2.2rem; gap: 0.7rem; }
+  .hh .btn { padding-inline: 1.15rem; }
+  .btn.light { background: var(--white); border-color: var(--white); color: var(--ink); }
+  .btn.light:hover, .btn.light:active { background: var(--heat-2); border-color: var(--heat-2); color: var(--ink); }
+  .stage { margin: 0; display: grid; grid-template-rows: 1fr auto auto; align-items: center; justify-items: center; gap: 1rem; background: linear-gradient(160deg, #ffffff 35%, #e9eef6 100%); padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 3rem) 1.4rem; }
+  .stage picture { display: block; width: 100%; max-width: 52rem; }
+  .stage img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  .stage figcaption { font-size: var(--fs-xs); color: var(--ink-3); text-align: center; }
+  .gatebar { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 40rem; background: var(--ink); border-radius: 10px; overflow: hidden; color: var(--on-ink); box-shadow: var(--shadow-1); }
+  .gb { display: grid; gap: 0.15rem; padding: 0.75rem 0.9rem; border-left: 1px solid var(--on-ink-rule); }
+  .gb:first-child { border-left: 0; }
+  .gb b { font-family: var(--font-head); font-size: var(--fs-md); line-height: 1; }
+  .gb em { font-style: normal; font-size: 0.75rem; line-height: 1.25; color: var(--on-ink-muted); }
+  .gb.on { background: rgba(111, 216, 58, 0.16); }
+  .gb.on b { color: var(--heat-2); }
+  .gatebar:hover .gb b { color: var(--heat-2); }
+
+  /* Figures band, directly under the hero. */
+  .figs { background: #0b1a40; color: var(--on-ink); padding: clamp(2rem, 4vw, 3rem) 0 1.4rem; }
+  .figs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 0; margin: 0; }
+  .figs-row > div { padding: 0 1.2rem; border-left: 1px solid var(--on-ink-rule); }
+  @media (min-width: 820px) { .figs-row { grid-template-columns: repeat(4, 1fr); } .figs-row > div { padding: 0 2rem; } .figs-row > div:first-child { border-left: 0; padding-left: 0; } }
+  @media (max-width: 819px) { .figs-row > div:nth-child(odd) { border-left: 0; padding-left: 0; } }
+  .figs-row dt { font-family: var(--font-figure); font-weight: var(--fw-figure); font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.05; color: var(--on-ink); white-space: nowrap; }
+  .figs-row dd { margin: 0.5rem 0 0; font-size: var(--fs-sm); line-height: 1.4; color: var(--on-ink-muted); max-width: 24ch; }
+  .figs-note { max-width: none; margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--on-ink-rule); font-size: var(--fs-xs); color: var(--on-ink-dim); }
+  .figs-note a { color: var(--on-ink-muted); text-decoration: underline; text-underline-offset: 3px; }
+  .figs + .section { padding-top: var(--sec); }
+
+  /* Section labels on this page: plain sans, no monospace. */
+  .eyebrow { font-family: inherit; font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; }
+  .eyebrow::before { width: 2.2rem; height: 3px; }
+
+  h2.big { font-size: clamp(1.75rem, 3.2vw, 2.6rem); line-height: 1.1; letter-spacing: -0.015em; }
+  .mewc-head { display: grid; gap: 1.2rem 4rem; grid-template-columns: 1fr; align-items: end; }
+  @media (min-width: 900px) { .mewc-head { grid-template-columns: 1fr 1fr; } }
+  .mewc-head h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+  .mewc-head .lede { margin: 0; }
+  .pillars { display: grid; grid-template-columns: 1fr; margin-top: var(--sp-7); border-top: 2px solid var(--ink); }
+  @media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
+  .pillar { display: flex; flex-direction: column; gap: 0.5rem; padding: 2rem 0 2.2rem; border-bottom: 1px solid var(--line); color: inherit; }
+  @media (min-width: 900px) { .pillar { padding: 2.2rem 2.4rem 2.4rem; border-bottom: 0; border-left: 1px solid var(--line); } .pillar:first-child { padding-left: 0; border-left: 0; } .pillar:last-child { padding-right: 0; } }
+  .pnum { font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; color: var(--heat-text); }
+  .pk { font-family: var(--font-head); font-weight: var(--fw-head); font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.05; letter-spacing: -0.015em; color: var(--ink); }
+  .pt { font-weight: 600; color: var(--ink); margin-top: 0.3rem; }
+  .pd { color: var(--ink-2); font-size: var(--fs-sm); }
+  .pillar .more { margin-top: auto; padding-top: 1rem; font-size: var(--fs-sm); font-weight: 600; color: var(--water); }
+  .pillar:hover .pk, .pillar:hover .more { color: var(--water); }
+
+  .wp { background: var(--ink-grad); color: var(--on-ink); padding: clamp(2.5rem, 5vw, 4.5rem) 0; }
+  .wp-grid { display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 900px) { .wp-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+  .wp-cover { display: block; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-2); }
+  .wp-cover img { display: block; width: 100%; height: auto; }
+  .wp h2 { color: var(--on-ink); margin: 0 0 0.8rem; }
+  .wp .lede { color: var(--on-ink-muted); }
+  .wp .eyebrow { color: var(--heat-2); }
+  .wp .eyebrow::before { background: currentColor; }
+  .wp + .section { padding-top: var(--sec); }
+
+  .cxs { align-items: center; }
+  .cxs h2 { margin-top: 0; }
+  .gates-row { display: grid; gap: var(--sp-6); grid-template-columns: 1fr; margin-top: var(--sp-7); align-items: start; }
+  @media (min-width: 900px) { .gates-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .sub-h { margin: 0 0 var(--sp-3); font-family: var(--font-head); font-size: var(--fs-lg); }
+  .moment { padding: 1rem 0; border-top: 1px solid var(--line); }
+  .moment .num { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--heat-text); }
+  .moment h4 { margin: 0.2rem 0 0.3rem; font-family: var(--font-head); font-size: var(--fs-md); }
+  .moment p { margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
+
+  .pf-head { display: grid; gap: 1.2rem 4rem; grid-template-columns: 1fr; align-items: end; }
+  @media (min-width: 900px) { .pf-head { grid-template-columns: 1fr 1fr; } }
+  .pf-head h2 { margin: 0; }
+  .pf-head .lede { margin: 0; }
+  .pf-head .btn-row { margin-top: 1.4rem; }
+  .fams { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; margin-top: var(--sp-7); }
+  @media (min-width: 640px) { .fams { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .fams { grid-template-columns: repeat(4, 1fr); } }
+  .fam { display: flex; flex-direction: column; gap: 0.35rem; color: inherit; }
+  .fimg { display: grid; place-items: center; aspect-ratio: 4 / 3; background: linear-gradient(160deg, #ffffff 35%, #e9eef6 100%); border: 1px solid var(--line-2); border-radius: 10px; padding: 1.2rem; margin-bottom: 0.8rem; overflow: hidden; }
+  .fimg img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; transition: transform var(--dur-2); }
+  .fimg.cover { padding: 0; }
+  .fimg.cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; mix-blend-mode: normal; }
+  .fam:hover .fimg img { transform: scale(1.04); }
+  .ft { font-family: var(--font-head); font-weight: var(--fw-head); font-size: var(--fs-md); color: var(--ink); }
+  .fd { color: var(--ink-2); font-size: var(--fs-sm); }
+  .fam .more { margin-top: auto; padding-top: 0.5rem; font-size: var(--fs-sm); font-weight: 600; color: var(--water); }
+  .fam:hover .ft { color: var(--water); }
+
+  .why { display: grid; grid-template-columns: 1fr; margin-top: var(--sp-6); border-top: 1px solid var(--line); }
+  @media (min-width: 820px) { .why { grid-template-columns: 1fr 1fr; column-gap: var(--sp-7); } }
+  .why-item { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.6rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); color: inherit; }
+  .wn { font-family: var(--font-figure); font-size: var(--fs-lg); color: var(--heat-text); line-height: 1.2; }
+  .wb { display: grid; gap: 0.35rem; }
+  .wb b { font-family: var(--font-head); font-weight: var(--fw-head); font-size: var(--fs-md); line-height: var(--lh-head); color: var(--ink); }
+  .wb > span { color: var(--ink-2); font-size: var(--fs-sm); }
+  .wb .more { font-weight: 600; color: var(--water); }
+  .why-item:hover .more { color: var(--heat-text); }
+
   .deeper { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; margin-top: var(--sp-6); }
   @media (min-width: 640px) { .deeper { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1000px) { .deeper { grid-template-columns: repeat(4, 1fr); } }
   .deep .d { color: var(--ink-2); }
-  .home-hero { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-  .hero.home-hero h1 { max-width: none; }
-  .hero-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; align-items: center; }
-  @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 3.5rem; } }
-  .h1-b { display: block; margin-top: 0.6em; font-size: 0.6em; line-height: 1.3; color: var(--ink-2); }
-  .pe-note { margin: 1.1rem 0 0; font-size: var(--fs-xs); color: var(--ink-3); max-width: 48ch; }
 
-  .mewc h2 { font-size: var(--fs-xl); }
-  .pillars { display: grid; gap: 0; grid-template-columns: 1fr; margin-top: var(--sp-6); border-top: 2px solid var(--ink); }
-  @media (min-width: 820px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
-  .pillar { display: flex; flex-direction: column; gap: 0.45rem; padding: var(--sp-5) var(--sp-5) var(--sp-5) 0; color: inherit; border-bottom: 1px solid var(--line); }
-  @media (min-width: 820px) { .pillar { border-bottom: 0; padding-right: var(--sp-6); } .pillar + .pillar { padding-left: var(--sp-6); border-left: 1px solid var(--line); } }
-  .pk { font-family: var(--font-head); font-weight: var(--fw-head); font-size: var(--fs-xl); line-height: 1.1; color: var(--ink); }
-  .pk i { font-family: var(--mono); font-style: normal; font-size: var(--fs-xs); font-weight: 400; color: var(--heat-text); letter-spacing: 0.1em; margin-right: 0.7rem; vertical-align: 0.6em; }
-  .pt { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-  .pd { color: var(--ink-2); }
-  .pillar .more { margin-top: auto; padding-top: 0.5rem; font-size: var(--fs-sm); font-weight: 600; color: var(--water); }
-  .pillar:hover .pk, .pillar:hover .more { color: var(--heat-text); }
-
-  .cxs { align-items: center; }
-  .cxs h2 { margin-top: 0; }
-  .sub-h { margin: var(--sp-7) 0 var(--sp-5); font-family: var(--font-head); font-size: var(--fs-lg); }
-  .wp { display: grid; gap: 0.3rem; margin-top: var(--sp-6); padding: var(--sp-6); border-left: 3px solid var(--heat); background: var(--white); color: inherit; border-radius: 0 var(--r) var(--r) 0; }
-  .wp-k { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--heat-text); }
-  .wp-t { font-family: var(--font-head); font-size: var(--fs-lg); font-weight: var(--fw-head); line-height: var(--lh-head); color: var(--ink); }
-  .wp-d { color: var(--ink-2); max-width: var(--measure); }
-  .wp .more { font-size: var(--fs-sm); font-weight: 600; color: var(--water); margin-top: 0.4rem; }
-  .wp:hover .more { color: var(--heat-text); }
-
-  .stats { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: 1fr; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .stats { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: 1fr; margin-top: 2.5rem; padding-top: 2rem; }
   @media (min-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-  .stat .v { display: block; font-family: var(--font-figure); line-height: 1; font-weight: var(--fw-figure); color: var(--ink); margin-bottom: 0.4rem; }
+  .stats { border-top: 1px solid var(--line); }
+  .stat .v { font-size: var(--fs-xl); display: block; font-family: var(--font-figure); line-height: 1; font-weight: var(--fw-figure); color: var(--ink); margin-bottom: 0.4rem; }
   .stat .l { display: block; color: var(--ink-2); font-size: var(--fs-sm); }
   .stat .cond { display: block; font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-3); margin-top: 0.45rem; max-width: var(--measure-wide); }
   .stat .cond b { color: var(--ink-2); font-weight: 600; }
@@ -244,5 +358,6 @@ const why: [string, string, string, string][] = [
   .laptop .base::before { content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 16%; height: 6px; background: var(--device-notch); border-radius: 0 0 8px 8px; }
   .laptop:hover .screen { border-color: var(--device-edge-hover); }
   @media (min-width: 900px) { .sim .split { align-items: center; } }
-  .sim .lede { font-size: var(--fs-base); line-height: var(--lh-loose); }
+  .cta h2 { margin-bottom: 0.4em; }
+  .section.ink.sim, .section.ink.cta { background: var(--ink-grad); }
 </style>

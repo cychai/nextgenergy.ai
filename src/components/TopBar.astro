@@ -1,0 +1,24 @@
+---
+/** Slim utility bar above the header. Scrolls away; hidden on small screens, where the same links live in the menu and footer. */
+import { site } from '@/data/site';
+---
+<div class="topbar">
+  <div class="wrap tb">
+    <span class="tb-l">Liquid cooling for AI data centres · North America</span>
+    <span class="tb-r">
+      <a href="https://sim.nextgenergy.ai">Simulator</a>
+      <a href="https://lca.nextgenergy.ai">Liquid Cooling Academy</a>
+      <a href="/company/contact">Contact</a>
+      <a class="tb-tel" href={site.phone.tel}>{site.phone.display}</a>
+    </span>
+  </div>
+</div>
+<style>
+  .topbar { display: none; background: #0b1a40; color: var(--on-ink-muted); font-size: var(--fs-xs); }
+  @media (min-width: 900px) { .topbar { display: block; } }
+  .tb { display: flex; justify-content: space-between; align-items: center; gap: 2rem; min-height: 2.25rem; }
+  .tb-r { display: flex; gap: 1.6rem; align-items: center; }
+  .tb a { color: var(--on-ink-muted); text-decoration: none; }
+  .tb a:hover { color: var(--on-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .tb-tel { color: var(--on-ink) !important; font-weight: 600; white-space: nowrap; }
+</style>
