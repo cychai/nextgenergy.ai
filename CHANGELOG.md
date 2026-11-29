@@ -4,6 +4,7 @@
 
 ## 2026-11-28
 
+- 视觉改版，文案基本不动。首页首屏改成左深右浅的通栏分屏，产品图放大铺到右边缘，下方四格数字单独成深色带；三条主线改成大字三栏；新增白皮书深色通栏（新写一句导语）；预制产品改成四张图卡。内页页头（PageHero，38 页）统一成深色通栏，文章页与新闻详情页保持浅色。全站：小标签由等宽字改无衬线字，深色带去掉网格底纹，页头上方加细工具条（仿真台、液冷学院、联系、电话，900px 以下不显示，组件 TopBar.astro）。首页调试段第二个按钮由 Download the white paper 改为 Scope and gates。Jim 当天说「可以上线」。回滚点 eb7b31d。
 - `12cb30d` 调试作为主营业务的改版。首页头条改为液冷调试，预制化第二、仿真台第三，首屏换成「六边界 × 四闸门」证据矩阵，slogan 落成 Prove · Prefabricate · Predict，加六条优势；数字块去掉 Toronto 一格。新建调试栏目四页：/commissioning、/commissioning/scope、/commissioning/pre-fill、/commissioning/site-acceptance，共用数据在 src/data/commissioning.ts。产品主页重做为预制主页，仿真台提到第二屏并标 Sign-in required。导航改六项（Commissioning 在前）；/services/commissioning 跳 /commissioning，/services/operations 跳 /services/field#operations。口径统一：G3 为 Before production；「十个边界」改回「十个泄漏点」，交付资料包按六边界 × 四闸门编索引；故障分级 L0–L3 改 Sev 0–3；调试等级 L0–L6；commissioning authority (CxA)；controlled commissioning permit；Engineering tools 改 Planning tools。产品页、方案页加出厂放行与调试要点，设计、集成、冷板、边缘、合作方等短页扩写。经 ChatGPT 四轮校核，按白皮书 V1.6 与 SOP 对齐。白皮书留资、联系表单、短链接、后端均未动。中文站未同步；记录样张 PDF 未重做（第 2 份标题与网页不一致）。回滚点 17d87ea。
 
 ## 2026-11-26
