@@ -104,7 +104,7 @@ For cooling and electrical-infrastructure companies, the opportunity is no longe
 
 ## A NextGenergy perspective: liquid cooling is entering the definition of the compute platform
 
-NextGenergy has spent six years working in liquid cooling.
+Our founding team has worked in liquid cooling for six years.
 
 Over that period, we have watched liquid cooling move from a specialized requirement in a limited number of HPC projects to a prerequisite for high-density AI data centers. Helios represents a deeper shift than simply putting more servers on liquid.
 
@@ -116,7 +116,7 @@ That is what makes AMD’s move especially important to us at NextGenergy. The q
 
 If that coordination matures, the value of the cooling industry will extend beyond CDUs, cold plates and piping. It will include site readiness, rack-to-facility liquid interfaces, prefabricated power and cooling modules, factory acceptance testing, commissioning, operations, availability, warm-water cooling and heat reuse.
 
-For NextGenergy, this is both validation and responsibility. Six years of liquid-cooling experience must now be translated into the engineering and delivery capability required to bring the next generation of AI platforms online quickly and reliably.
+For NextGenergy, this is both validation and responsibility. Our founding team’s six years of liquid-cooling experience must now be translated into the engineering and delivery capability required to bring the next generation of AI platforms online quickly and reliably.
 
 ## Openness creates choice—and integration risk
 
@@ -136,7 +136,7 @@ AMD is not entering platforms for the first time, and it has not suddenly transf
 
 For AMD, that is a significant move from silicon and node-level platforms toward rack-scale architectural leadership. For large AI customers, it creates the possibility of a more complete and open alternative to NVIDIA’s stack. For companies such as NextGenergy, it brings liquid cooling, power, field integration and heat reuse into the definition of the compute platform—not merely into the later stages of the facility project.
 
-For six years, our work has focused on moving heat safely and efficiently away from the chip. Helios reinforces a broader conclusion: the next challenge is not simply how to cool a server. It is how to design compute, power, liquid cooling and the data center as one system from day one.
+For six years, our founding team’s work has focused on moving heat safely and efficiently away from the chip. Helios reinforces a broader conclusion: the next challenge is not simply how to cool a server. It is how to design compute, power, liquid cooling and the data center as one system from day one.
 
 Helios has not reshaped the industry yet. But it has elevated the question: who will define, integrate, deliver and ultimately stand behind the next generation of AI infrastructure?
 

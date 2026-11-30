@@ -7,27 +7,27 @@ import Related from '@/components/Related.astro';
 
 const lines = [
   {
-    k: 'A',
+    k: '1',
     t: 'Commissioning',
     s: 'Four gates, criteria agreed before the work, a turnover package at the end. Engageable gate by gate, including for loops somebody else built.',
   },
   {
-    k: 'B',
+    k: '2',
     t: 'Annual operations',
     s: 'Monthly pipework inspection, fluid sampling against the commissioning baseline, filter differential trending, quick-disconnect cycle records, annual re-verification.',
   },
   {
-    k: 'C',
+    k: '3',
     t: 'Repair and response',
     s: 'Call-out, labour and materials. Live-system repair is arranged through pre-qualified specialists under framework agreement, because the capability is scarce and has to be arranged in advance.',
   },
   {
-    k: 'D',
+    k: '4',
     t: 'Factory and receiving inspection',
     s: 'Gate one executed at the manufacturer, including in China: pressure test, cleanliness release, torque records, quick-disconnect register, document check.',
   },
   {
-    k: 'E',
+    k: '5',
     t: 'Advisory and records',
     s: 'Rebuilding a turnover package for a system already in service, gap assessment against acceptance criteria and insurer requirements, subcontractor qualification review.',
   },
@@ -47,7 +47,7 @@ const tiers = [
 ];
 
 const levels = [
-  { l: 'Sev 0', d: 'Liquid is escaping in the white space and automatic isolation has not contained it', a: 'Containment unsuccessful: activate the approved emergency procedure. Authorised isolation and electrical actions come before diagnosis.' },
+  { l: 'Sev 0', d: 'Liquid is escaping in the white space and automatic isolation has not contained it', a: 'Containment unsuccessful: activate the approved emergency procedure. Authorized isolation and electrical actions come before diagnosis.' },
   { l: 'Sev 1', d: 'A leak has been detected and isolated, or a CDU has failed and the loop has lost cooling', a: 'Protect the IT through the approved thermal response, then restore cooling to the loop.' },
   { l: 'Sev 2', d: 'A single point is weeping without spreading, a standby pump has taken over, or a rack is outside the flow tolerance', a: 'Assess the impact and schedule corrective work within the approved operating envelope.' },
   { l: 'Sev 3', d: 'Fluid chemistry drifting from baseline, filter differential climbing, a quick disconnect approaching its cycle limit', a: 'Investigate the trend and plan the intervention before limits are exceeded.' },
@@ -116,7 +116,7 @@ import CallLink from '@/components/CallLink.astro';
     <div class="wrap">
       <h2 class="sec-h">Operations: three tiers</h2>
       <p class="sec-lede">Service life is the clock most projects leave uncovered. We hand over baselines rather than binders, and we stay: scheduled fluid sampling against acceptance windows, performance trending against the commissioning baseline, and a logged re-test for every boundary the operator disturbs. When a server swap disturbs a quick disconnect in year three, there is a procedure and there is a record.</p>
-      <p class="sec-lede">The lowest tier is not a marketing floor. It is built around the practices property insurers publish for liquid-cooled halls: periodic inspection of the pipework in the equipment room, monitoring of coolant quality against its design range, and an operating team trained and authorised to isolate a leak at the nearest valve. Proposed frequencies are confirmed against OEM requirements, site risk and the contract or insurance conditions actually adopted; they are not universal insurer requirements.</p>
+      <p class="sec-lede">The lowest tier is not a marketing floor. It is built around the practices property insurers publish for liquid-cooled halls: periodic inspection of the pipework in the equipment room, monitoring of coolant quality against its design range, and an operating team trained and authorized to isolate a leak at the nearest valve. Proposed frequencies are confirmed against OEM requirements, site risk and the contract or insurance conditions actually adopted; they are not universal insurer requirements.</p>
       <Tiers title="Operations: three tiers" tiers={tiers} />
       <div class="grid c3">
         {tiers.map((t) => (
@@ -158,7 +158,7 @@ import CallLink from '@/components/CallLink.astro';
     <div class="wrap prose">
       <h2>How the work is delivered</h2>
       <p>
-        <strong>We hold the criteria, the coordination and the records.</strong> We bring the acceptance criteria, drawn from OCP, ASHRAE and the equipment manufacturers' requirements and set out in writing for the owner's engineer to approve, then hold every result against them. We sequence the work and assemble the turnover package. The owner or their authorised representative accepts the delivery.
+        <strong>We hold the criteria, the coordination and the records.</strong> We bring the acceptance criteria, drawn from OCP, ASHRAE and the equipment manufacturers' requirements and set out in writing for the owner's engineer to approve, then hold every result against them. We sequence the work and assemble the turnover package. The owner or their authorized representative accepts the delivery.
       </p>
       <p>
         <strong>We take projects anywhere in North America.</strong> Projects are coordinated from Toronto. For each project we engage qualified, licensed local partners for the site work, and attendance and response times are written into the contract rather than advertised. Records review, data review and procedures are supported remotely.

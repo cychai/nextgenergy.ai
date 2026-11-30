@@ -35,7 +35,7 @@ export const definitions: Record<string, Definition> = {
   '/evidence/commissioning': {
     term: 'Commissioning and acceptance criteria',
     alt: ['liquid-cooling commissioning', '调试与验收准则'],
-    text: 'Commissioning and acceptance criteria are the tests and pass/fail thresholds agreed in writing before a liquid-cooling system is built, then checked at four gates: factory release, before the loop is filled, before production, and before handover. A criterion agreed after the test only describes what happened; one agreed before the work is a specification.',
+    text: 'Commissioning and acceptance criteria are the tests and pass/fail thresholds agreed in writing before a liquid-cooling system is built, then checked at four gates: before shipment, before fill, before production and before handover. A criterion agreed after the test only describes what happened; one agreed before the work is a specification.',
   },
 };
 
@@ -95,7 +95,7 @@ export const faqs: Record<string, FaqItem[]> = {
     { q: 'How much does CDU approach temperature affect free-cooling hours?', a: 'Every kelvin of approach across the CDU, and every kelvin across the dry cooler, lowers the outdoor temperature at which the site can free-cool by about one kelvin. How many hours that costs depends on the local climate curve, which is why the tool shows the change against a stated climate profile rather than a single number.', href: '/approach/thermal-path', label: 'Where the CDU sits on the thermal path' },
     { q: 'What CDU approach temperature is the industry benchmark?', a: 'Published targets cluster at 3–4 K. Google\'s Project Deschutes CDU specification lists 3 K at a 2,000 kW thermal load with 500 gpm on both loops; KAORI cites 4 K or less as a common design target for the heat exchanger and AVC states its CDUs are designed to 4 K, both manufacturer statements (OCP APAC Summit 2026 presentations). Compare a quoted approach only when the load fraction, both flows and the fluid are stated, then enter it in the tool to see what it costs in free-cooling hours.', href: '/platform/cdu', label: 'How we specify the CDU' },
     { q: 'What are the ASHRAE W-classes?', a: 'ASHRAE liquid-cooling classes for IT equipment, W17, W27, W32, W40, W45 and W+, named for the maximum facility-water supply temperature in °C the equipment is declared for. A class is an operating envelope the equipment tolerates, not a set-point to run at.' },
-    { q: 'Why does the tool call its climate data illustrative?', a: 'Because it uses a normalised 8,760-hour temperature distribution for each climate type, not a measured file for your site. Use it to see the direction and rough size of the effect, then rerun the calculation with a TMY file for the actual location before sizing equipment.' },
+    { q: 'Why does the tool call its climate data illustrative?', a: 'Because it uses a normalized 8,760-hour temperature distribution for each climate type, not a measured file for your site. Use it to see the direction and rough size of the effect, then rerun the calculation with a TMY file for the actual location before sizing equipment.' },
   ],
   '/tools/leak-checklist': [
     { q: 'Where does my score go?', a: 'Nowhere outside your browser. Your ticks are saved in this browser\'s local storage so they survive a reload; nothing is sent to NextGenergy or anyone else. Use Reset to clear them. They do not sync across devices. Export CSV saves a file to your own computer only.' },
@@ -113,13 +113,13 @@ export const corePages: { section: string; pages: [string, string, string][] }[]
   { section: 'Evidence', pages: [
     ['/evidence/leak-points', 'Ten leak points', 'The ten places a loop can leak, in coolant order, with the record each should have.'],
     ['/evidence/turnover', 'The turnover package', 'Three questions for each of ten leak points: tested, against what, where is the record.'],
-    ['/evidence/commissioning', 'Commissioning and acceptance criteria', 'Four gates from factory release to handover, with criteria written before the work.'],
+    ['/evidence/commissioning', 'Commissioning and acceptance criteria', 'Four gates from shipment to handover, with criteria written before the work.'],
     ['/resources/commissioning-white-paper', 'White paper: Liquid Cooling Commissioning and Site Acceptance', 'Method paper for single-phase cold-plate systems: six functional boundaries (B1–B6), four release gates (G1–G4), a controlled commissioning permit, four kinds of determination and the limits of simulation; free PDF after registration.'],
     ['/evidence/standards', 'Standards we follow', 'ERF, ERE, EU 2024/1364, ASHRAE W-classes and OCP drafts, and what is asked of them.'],
     ['/evidence/canada-principles', 'The numbers Canada\'s principles ask for', 'Principles 3 and 4 ask developers for measured, verifiable water, heat and power figures; what the supplier measures, where, and who signs.'],
   ] },
   { section: 'Tools', pages: [
-    ['https://sim.nextgenergy.ai/', 'Liquid cooling simulator (sim.nextgenergy.ai)', 'Transient model of the whole loop from chip junction to heat rejection: rack platform, climate, pipework, load steps, pump loss and fouling; concept model, not for acceptance or performance claims.'],
+    ['https://sim.nextgenergy.ai/', 'Liquid cooling simulator (sim.nextgenergy.ai)', 'Transient model of the whole loop from the chip to heat rejection: rack platform, climate, pipework, load steps, pump loss and fouling; concept model, not for acceptance or performance claims.'],
     ['/tools/return-water', 'Return-water grade → heat buyers', 'Enter return temperature and heat-exchanger approach; see which off-takers can use the heat directly.'],
     ['/tools/approach-temp', 'CDU approach and free-cooling estimator', 'How CDU and dry-cooler approach move the facility supply temperature and free-cooling hours.'],
     ['/tools/leak-checklist', 'Turnover self-check', 'Score a turnover package out of 30 in the browser; nothing is uploaded.'],

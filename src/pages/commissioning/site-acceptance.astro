@@ -45,8 +45,8 @@ const retest: [string, string][] = [
       <h2>First each function, then the system as a whole.</h2>
       <p class="lede">We verify what the equipment manuals leave out: controls, failover and load steps, on the integrated system. Where the approved test plan calls for load equipment, it stands in for the servers for the identified thermal and hydraulic tests, and what it covers is recorded. Telemetry, power policy, isolation and shutdown interfaces are verified on the actual IT equipment for each batch.</p>
       <div class="grid c2 cx-gap">
-        <div class="card"><span class="num">L4</span><h3>Functional tests</h3><ul>{satFunctional.map((s) => <li>{s}</li>)}</ul></div>
-        <div class="card"><span class="num">L5</span><h3>Integrated systems test</h3><ul>{satIntegrated.map((s) => <li>{s}</li>)}</ul></div>
+        <div class="card"><span class="num">L4</span><h3>Functional performance testing</h3><ul>{satFunctional.map((s) => <li>{s}</li>)}</ul></div>
+        <div class="card"><span class="num">L5</span><h3>Integrated systems testing</h3><ul>{satIntegrated.map((s) => <li>{s}</li>)}</ul></div>
       </div>
       <div class="rule3">
         <div><b>Per rack, not per CDU</b><span>After venting, flow is measured and balanced at every rack. Differential pressure and temperature are recorded at the rack or branch points the test plan specifies. Total CDU flow cannot establish the flow at an individual rack.</span></div>

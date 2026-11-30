@@ -91,7 +91,7 @@ The economics already pencil out. Microsoft heats ~6,000 homes in Denmark (250,0
 
 ## We’ve been on this road for years
 
-As early as 2020 we began building liquid cooling and waste-heat recovery for high-density compute — and putting the captured heat to work for real communities. On technology refined since then, our systems are deployed across more than 1 GW of installed capacity and have delivered clean heat to over 2,000,000 m² — homes, greenhouses, industry. We design high-density AI infrastructure as one system: power, cooling, and heat recovery together.
+As early as 2020 our founding team began building liquid cooling and waste-heat recovery for high-density compute, at the company they built before NextGenergy, and putting the captured heat to work for real communities. On that platform they delivered nearly 1,000 MW of liquid-cooling equipment ([track record](/company/track-record)) and supplied clean heat to over 2,000,000 m² — homes, greenhouses, industry. We design high-density AI infrastructure as one system: power, cooling, and heat recovery together.
 
 Back to the three questions — why 45°C is possible, why the chips are safe, why it’s a milestone. They’re three faces of one fact: the relationship between data centers and the energy system is being redefined. The real opportunity isn’t moving heat away — that’s step one. It’s deciding, now, what that heat is for.
 

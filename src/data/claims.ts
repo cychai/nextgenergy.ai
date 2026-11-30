@@ -91,8 +91,8 @@ export const claims: Record<string, Claim> = {
     verifiedBy: 'Project operating record; not published, not third-party audited.',
     status: 'conditional',
   },
-  'founding-8-years': {
-    id: 'founding-8-years',
+  'founding-6-years': {
+    id: 'founding-6-years',
     value: '6 years',
     statement: 'Our founding team has worked on liquid cooling for six years, immersion first and then direct-to-chip.',
     condition: 'Counted from 2020, when the founding team\'s company entered liquid cooling, to 2026; immersion first, then direct-to-chip. Describes the team\'s experience, not NextGenergy, which was incorporated in 2025.',
