@@ -133,7 +133,7 @@ Next issue, we take that choice apart: water or oil, cold plate or immersion —
 
 — Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system.
 
-##### _Sources & Notes_
+## Sources & Notes
 
 -   _This is a personal account of work done before NextGenergy was founded, on the product platform the author built at a previous company. The scale figures — a thousand-plus units, ~200 MW delivered, ~2,000 tonnes of coolant in a year — are the author’s own operating history from that period, shared as experience, not industry statistics, and not NextGenergy deployments._
     

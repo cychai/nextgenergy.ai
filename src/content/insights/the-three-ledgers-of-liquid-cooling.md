@@ -107,7 +107,7 @@ Make every watt count — and count how many times that watt creates value.
 
 — Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system.
 
-##### _References & Notes_
+## References & Notes
 
 _• PUE: Uptime Institute, Global Data Center Survey 2024/2025 — average PUE ~1.56 (2024), ~1.54 (2025), little improvement for years (~1.55). PUE = total facility energy ÷ IT equipment energy, ≥ 1.0 by definition; it measures facility overhead only, not useful compute or exported-heat value._
 

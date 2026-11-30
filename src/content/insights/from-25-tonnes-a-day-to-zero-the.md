@@ -82,6 +82,6 @@ The journey from 25 tonnes of water a day toward zero is the same journey that t
 
 — Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system.
 
-##### _——— References & notes ———_
+## References & notes
 
 _FAO AQUASTAT (global split); USGS 2015 (~322 Bgal/day U.S. withdrawals); LBNL 2024 U.S. Data Center Energy Usage Report (2023 direct ~66B L, indirect ~800B L, avg indirect ~4.52 L/kWh; direct consumption well below 0.1% of national withdrawals); Siddik et al. 2021 (indirect ~3/4 of operational footprint; ~1.8 m³/MWh); cooling-tower makeup ~1.4–1.8 L/kWh (evap + blowdown + drift). Metrics — The Green Grid: WUE = Site Water / IT energy; PUE = Total Facility / IT energy (≥1.0); ERE = (Total − Reuse)/IT = (1−ERF)×PUE (can be <1.0). Stage figures (25/20 t/day; zero on-site evaporative water; ~35% cost offset; net economics ≈0.65) are first-hand, site-/load-/season-/architecture-/boundary-specific. On outrage vs engineering: Aquatech’s Michael Lesniak._

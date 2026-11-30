@@ -99,7 +99,7 @@ Make every watt count.
 
 — Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system.
 
-##### _References & notes_
+## References & notes
 
 _• “Hotter Than a Hot Tub,” NVIDIA blog, June 21, 2026._
 

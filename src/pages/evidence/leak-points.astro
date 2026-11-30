@@ -23,7 +23,7 @@ const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'Ten leak po
       <div class="split">
         <div class="sticky">
           <div class="eyebrow">Grouped by position on the path</div>
-          <ul class="toc">
+          <ul class="lp-groups">
             {groups.map((g) => <li><a href={`#${g.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{g}</a></li>)}
           </ul>
           <p class="small muted" style="margin-top:1.5rem">By Jim Li, first published September 2026. The list discusses practices, not specific vendors or products.</p>
@@ -64,8 +64,8 @@ const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'Ten leak po
   <Faq items={qa} />
 </Base>
 <style>
-  .toc { list-style: none; padding: 0; margin: 0; }
-  .toc li { border-bottom: 1px solid var(--line-2); font-weight: 500; }
-  .toc a { display: flex; align-items: center; min-height: var(--tap); padding: 0.3rem 0; }
-  .toc a:hover { color: var(--heat-text); }
+  .lp-groups { list-style: none; padding: 0; margin: 0; }
+  .lp-groups li { border-bottom: 1px solid var(--line-2); font-weight: 500; }
+  .lp-groups a { display: flex; align-items: center; min-height: var(--tap); padding: 0.3rem 0; }
+  .lp-groups a:hover { color: var(--heat-text); }
 </style>

@@ -13,6 +13,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month:
   </PageHero>
   <section class="section">
     <div class="wrap">
+      <h2 class="sr-only">Articles</h2>
       <div class="split">
         <aside class="sticky">
           {tags.length > 0 && <><div class="eyebrow">Topics</div><div class="tags" style="display:flex;flex-wrap:wrap;gap:0.4rem">{tags.map((t) => <a class="tag-pill" href={`/insights/tag/${t}`}>{t}</a>)}</div></>}

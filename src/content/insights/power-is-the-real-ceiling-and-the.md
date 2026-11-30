@@ -115,7 +115,7 @@ Make every watt count.
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-##### Sources & Notes
+## Sources & Notes
 
 _– QTS moved to terminate the Prince William Digital Gateway and withdraw associated filings; ~2,000 acres / 22M+ sq ft, “among the largest campuses ever proposed”; background of years-long local opposition, litigation and regulatory review — WTOP, Reuters, Washington Times (July 2026)._
 

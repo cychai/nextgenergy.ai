@@ -112,7 +112,7 @@ Make every watt count. And make the heat count too.
 
 _— Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system._
 
-##### References & notes
+## References & notes
 
 -   _Reporting: under the EU Energy Efficiency Directive (Commission Delegated Regulation (EU) 2024/1364), data centers >500 kW IT report PUE, WUE, ERF and Renewable Energy Factor annually; ERF is defined in ISO/IEC 50600-4-6 on a 0–1 scale. Per the European Commission’s July 2025 assessment: across ALL reporting data centers the average ERF is ~0.018 (~1.8%); among only the data centers that do reuse heat the average is ~0.205, with the highest member-state value ~0.457._
     

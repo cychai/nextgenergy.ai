@@ -144,7 +144,7 @@ That is the real shift I saw in San Francisco.
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-#### _Primary sources_
+## Primary sources
 
 -   _[AMD Helios product and architecture overview](https://www.amd.com/en/products/rackscale-solutions/helios.html)_
     

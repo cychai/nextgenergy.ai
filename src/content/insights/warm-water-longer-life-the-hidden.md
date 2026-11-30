@@ -78,7 +78,7 @@ We didn’t arrive at this from the sidelines. Our founding team built its first
 
 * * *
 
-##### _References & notes_
+## References & notes
 
 -   _Leakage current rises exponentially with temperature (Arrhenius); ~doubling every 8–11°C for modern CMOS. The electrolytic-capacitor “10-degree rule” (life ~halves per +10°C) is a widely used reliability heuristic; 2022–2024 manufacturer data remains consistent._
     

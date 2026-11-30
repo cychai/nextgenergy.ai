@@ -91,7 +91,7 @@ Not every old building qualifies. Some sites hold stranded capacity; others are 
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-##### _Sources & Notes_
+## Sources & Notes
 
 _\- MW glossary used throughout: utility capacity = contracted grid supply; gross (site) power = total site electrical capacity; critical IT load = power deliverable to IT equipment. Contract figures are labeled as contract value, expected contracted lease revenue, or revenue backlog, using each company’s own terminology. These measures are not interchangeable._
 

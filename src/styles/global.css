@@ -203,7 +203,7 @@ html.scrolled .hdr { box-shadow: var(--shadow-1); }
 .nav-item > a { padding-right: 0.2rem; }
 /* The indicator: a 6 x 3 px caret in a 10 px box, 1.5 px stroke, set tight against the label. It is muted at rest,
    takes the label colour with the item, and turns over while the panel is open. Wider on touch screens, where it is the only way in. */
-.dd-btn { display: flex; align-items: center; width: 1.25rem; min-height: var(--tap); padding: 0; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-3); cursor: pointer; }
+.dd-btn { display: flex; align-items: center; width: 1.5rem; min-height: var(--tap); padding: 0; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-3); cursor: pointer; }
 .dd-btn svg.ico { width: 0.625rem; height: 0.625rem; stroke-width: 1.5; }
 .nav-item:hover .dd-btn, .nav-item.open .dd-btn { color: var(--ink); }
 .nav-item.open .dd-btn svg, .mrow details[open] summary svg { transform: rotate(180deg); }
@@ -421,7 +421,7 @@ html.menu-open .mnav-scrim { visibility: visible; opacity: 1; }
 .skip:focus { left: 0.5rem; }
 /* Focus ring: brand blue outside a white inner ring, so it holds 3:1 on light and on dark surfaces. */
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--white); }
-.section.ink :focus-visible, .event-strip :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 2px var(--focus); }
+.section.ink :focus-visible, .hero.ink :focus-visible, .hh :focus-visible, .event-strip :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 2px var(--focus); }
 main:focus { outline: none; box-shadow: none; }
 .noscript { background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-text); padding: 0.7rem 1rem; border-radius: var(--r); margin-top: 1rem; font-size: var(--fs-sm); }
 details.method { border: 1px solid var(--line); border-radius: var(--r); padding: 0 1rem; background: var(--white); font-size: var(--fs-sm); }

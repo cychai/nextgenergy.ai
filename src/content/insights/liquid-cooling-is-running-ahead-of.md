@@ -201,7 +201,7 @@ _Which layer creates the most friction in your projects: safety approval, intero
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-#### _**Primary sources**_
+## Primary sources
 
 _[OSHA — NRTL Program](https://www.osha.gov/nationally-recognized-testing-laboratory-program/)_
 

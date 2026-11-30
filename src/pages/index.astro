@@ -15,8 +15,8 @@ const lines = [['01', 'Prove', '#prove'], ['02', 'Prefabricate', '#prefabricate'
 
 const families = [
   { href: '/platform/skids', t: 'Factory-built skids', img: '/products/hero-skid-700.webp', alt: 'Prefabricated liquid-cooling skid with racks, overhead headers and an integrated CDU', w: 700, h: 467 },
-  { href: '/platform/racks', t: 'ORv3 and 19-inch racks', img: '/products/racks-family.jpg', alt: 'Liquid-cooled rack configurations', w: 1200, h: 800 },
-  { href: '/platform/cdu', t: 'CDUs', img: '/products/cdu-family.jpg', alt: 'Three coolant distribution units: in-rack, liquid-to-air and in-row', w: 1200, h: 800 },
+  { href: '/platform/racks', t: 'ORv3 and 19-inch racks', img: '/products/racks-family-800.webp', srcset: '/products/racks-family-400.webp 400w, /products/racks-family-800.webp 800w', alt: 'Liquid-cooled rack configurations', w: 1200, h: 800 },
+  { href: '/platform/cdu', t: 'CDUs', img: '/products/cdu-family-800.webp', srcset: '/products/cdu-family-400.webp 400w, /products/cdu-family-800.webp 800w', alt: 'Three coolant distribution units: in-rack, liquid-to-air and in-row', w: 1200, h: 800 },
   { href: '/platform/cooling-equipment', t: 'Cooling equipment', img: '/products/cooling-equipment.jpg', alt: 'Heat-rejection equipment for a liquid-cooled hall', w: 627, h: 665, cover: true },
 ];
 
@@ -40,7 +40,7 @@ const why: [string, string, string, string][] = [
       </div>
     </div>
     <figure class="stage">
-      <picture><source type="image/webp" srcset="/products/hero-skid-700.webp 700w, /products/hero-skid-1400.webp 1400w" sizes="(min-width: 1000px) 50vw, 100vw" /><img src="/products/hero-skid.jpg" alt="Prefabricated liquid-cooling skid: a row of liquid-cooled racks on a steel frame with overhead supply and return headers, cable trays and an integrated CDU" width="1400" height="933" fetchpriority="high" decoding="async" /></picture>
+      <picture><source type="image/webp" srcset="/products/hero-skid-700.webp 700w, /products/hero-skid-1400.webp 1400w" sizes="(min-width: 1000px) min(50vw, 700px), 100vw" /><img src="/products/hero-skid.jpg" alt="Prefabricated liquid-cooling skid: a row of liquid-cooled racks on a steel frame with overhead supply and return headers, cable trays and an integrated CDU" width="1400" height="933" fetchpriority="high" decoding="async" /></picture>
       <a class="gatebar" href="/commissioning/scope#gates" aria-label="The four release gates">
         {heroGates.map(([g, t], i) => <span class:list={['gb', { on: i === 0 }]}><b>{g}</b><em>{t}</em></span>)}
       </a>
@@ -99,7 +99,7 @@ const why: [string, string, string, string][] = [
       <div class="fams">
         {families.map((f) => (
           <a class="fam" href={f.href}>
-            <span class:list={['fimg', { cover: f.cover }]}><img src={f.img} alt={f.alt} loading="lazy" width={f.w} height={f.h} /></span>
+            <span class:list={['fimg', { cover: f.cover }]}><img src={f.img} srcset={f.srcset} sizes="(min-width: 1000px) 300px, 45vw" alt={f.alt} loading="lazy" width={f.w} height={f.h} /></span>
             <span class="ft">{f.t} <span aria-hidden="true">→</span></span>
           </a>
         ))}
@@ -169,7 +169,7 @@ const why: [string, string, string, string][] = [
   .stage { margin: 0; display: grid; grid-template-rows: 1fr auto auto; align-items: center; justify-items: center; gap: 1rem; background: linear-gradient(160deg, #ffffff 35%, #e9eef6 100%); padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 3rem) 1.4rem; }
   .stage picture { display: block; width: 100%; max-width: 52rem; }
   .stage img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
-  .stage figcaption { font-size: var(--fs-xs); color: var(--ink-3); text-align: center; }
+  .stage figcaption { font-size: var(--fs-xs); color: var(--ink-2); text-align: center; }
   .gatebar { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 40rem; background: var(--ink); border-radius: 10px; overflow: hidden; color: var(--on-ink); box-shadow: var(--shadow-1); }
   .gb { display: grid; gap: 0.15rem; padding: 0.75rem 0.9rem; border-left: 1px solid var(--on-ink-rule); }
   .gb:first-child { border-left: 0; }
