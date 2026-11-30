@@ -2,6 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import Card from '@/components/Card.astro';
+import CtaBand from '@/components/CtaBand.astro';
 ---
 <Base title="Tools" description="Planning tools for liquid cooling: a full-loop transient thermal simulator, a public CDU catalog, and three calculators for return-water grade, approach temperature and turnover readiness.">
   <PageHero eyebrow="Tools" title="Planning tools for the liquid loop" lede="Each tool does one back-of-the-envelope calculation for the liquid loop, and states the assumptions it makes. Use them to sharpen a question before you bring it to us or to anyone else." />
@@ -24,7 +25,8 @@ import Card from '@/components/Card.astro';
       <h2>How we use them ourselves</h2>
       <p>The simulator is where a project conversation usually starts. Before an order, it compares layouts and operating points. Before a test, it helps choose the test conditions and puts a prediction on the table for the measurement to be compared against. The three calculators answer narrower questions: whether anyone can use your heat, what a few kelvin of approach costs in free-cooling hours, and how complete a turnover package really is.</p>
       <p>All of them are concept tools for planning and comparison. Their results are model outputs. They do not replace manufacturer data, project-specific calculations or acceptance testing.</p>
-      <div class="btn-row"><a class="btn primary" href="https://sim.nextgenergy.ai">Open the simulator</a><a class="btn" href="/commissioning#predict">Predict before you test</a></div>
+      <div class="btn-row"><a class="btn primary" href="https://sim.nextgenergy.ai">Open the simulator</a></div>
     </div>
   </section>
+  <CtaBand />
 </Base>

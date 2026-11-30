@@ -24,37 +24,15 @@ const why = [
   ['One integration scope', 'Each manufacturer warrants its own equipment at its own flange. We hold one integration scope across them, with written acceptance criteria for how the parts perform together.'],
 ];
 import CallLink from '@/components/CallLink.astro';
-import { gates } from '@/data/commissioning';
-const g1 = gates[0];
 ---
 <Base title="Prefabricated liquid cooling systems" description="Prefabricated liquid cooling for AI data centres: factory-built skids, racks, CDUs and cooling equipment, with the first commissioning gate closed at the factory.">
   <PageHero eyebrow="Products · Prefabricated systems" title="Prefabricated liquid cooling, released at the factory." lede="Four product families, built to work together. Select individual products or a coordinated package, with interfaces and acceptance criteria agreed before manufacture. We plan the system, specify each product, have it built by manufacturing partners we qualify, and each assembly ships after its first-gate sign-off under the approved test plan.">
     <div class="btn-row" style="margin-top:1.6rem;align-items:center">
-      <a class="btn primary" href="https://sim.nextgenergy.ai">Explore configurations in the simulator</a>
-      <a class="btn" href="/company/contact?topic=product">Discuss a configuration</a>
+      <a class="btn primary" href="/company/contact?topic=product#form">Discuss a configuration</a>
+      <a class="btn" href="https://sim.nextgenergy.ai">Try a configuration in the simulator</a>
       <CallLink />
     </div>
   </PageHero>
-
-  <section class="section ink sim">
-    <div class="wrap">
-      <div class="split even">
-        <div>
-          <div class="eyebrow">Start here · Liquid cooling simulator</div>
-          <h2>See how the system behaves before anything is built.</h2>
-          <p class="lede">Pick a rack platform, a climate and a pipework layout. Watch temperatures, flow, pressure drop and pPUE settle, then stress the design with load steps, pump loss or fouling. It runs in the browser.</p>
-          <div class="btn-row">
-            <a class="btn ghost" href="https://sim.nextgenergy.ai">Open the simulator</a>
-            <a class="btn ghost" href="/tools">All planning tools</a>
-          </div>
-          <p class="small dim" style="margin-top:1.2rem">Sign-in required. Concept model for planning and comparison. Not for equipment selection, acceptance or performance claims.</p>
-        </div>
-        <a class="simcard" href="https://sim.nextgenergy.ai" aria-label="Open the liquid cooling simulator">
-          <picture><source type="image/webp" srcset="/products/simulator.webp" /><img src="/products/simulator.jpg" alt="Liquid cooling simulator: racks, CDU, dry cooler and trim chiller with live temperatures, flows and pPUE" width="1440" height="900" loading="eager" /></picture>
-        </a>
-      </div>
-    </div>
-  </section>
 
   <section class="section">
     <div class="wrap">
@@ -77,26 +55,32 @@ const g1 = gates[0];
     </div>
   </section>
 
+  <section class="section ink sim">
+    <div class="wrap">
+      <div class="split even">
+        <div>
+          <div class="eyebrow">Liquid cooling simulator</div>
+          <h2>See how the system behaves before anything is built.</h2>
+          <p class="lede">Pick a rack platform, a climate and a pipework layout. Watch temperatures, flow, pressure drop and pPUE settle, then stress the design with load steps, pump loss or fouling. It runs in the browser.</p>
+          <div class="btn-row">
+            <a class="btn ghost" href="https://sim.nextgenergy.ai">Open the simulator</a>
+            <a class="btn ghost" href="/tools">All planning tools</a>
+          </div>
+          <p class="small dim" style="margin-top:1.2rem">Sign-in required. Concept model for planning and comparison. Not for equipment selection, acceptance or performance claims.</p>
+        </div>
+        <a class="simcard" href="https://sim.nextgenergy.ai" aria-label="Open the liquid cooling simulator">
+          <picture><source type="image/webp" srcset="/products/simulator.webp" /><img src="/products/simulator.jpg" alt="Liquid cooling simulator: racks, CDU, dry cooler and trim chiller with live temperatures, flows and pPUE" width="1440" height="900" loading="eager" /></picture>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section alt">
     <div class="wrap">
       <div class="eyebrow">Why prefabricate</div>
       <h2>Fewer unknowns reach the hall.</h2>
       <div class="grid c2" style="margin-top:var(--sp-6)">
         {why.map(([t, d]) => <div class="card pad-s"><h3>{t}</h3><p>{d}</p></div>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="split even">
-        <div>
-          <div class="eyebrow">Factory release · Gate 1</div>
-          <h2>{g1.q}</h2>
-          <p class="lede">That is the question the first commissioning gate asks, and for a prefabricated assembly it is answered at the factory, per serial number, before shipment.</p>
-          <div class="btn-row"><a class="btn" href="/commissioning/scope#gates">The four release gates</a></div>
-        </div>
-        <ul class="g1">{g1.items.map((it) => <li>{it}</li>)}</ul>
       </div>
     </div>
   </section>
@@ -126,7 +110,7 @@ const g1 = gates[0];
         <div><h3>Commissioning and site acceptance</h3><p>Gate-by-gate testing and a turnover package, including for systems supplied by others. <a href="/commissioning">Commissioning</a></p></div>
         <div><h3>Operations</h3><p>A maintenance programme for the liquid loop after handover, in three tiers. <a href="/services/field#operations">Field testing and operations</a></p></div>
       </div>
-      <div class="btn-row" style="margin-top:1.5rem;align-items:center"><a class="btn primary" href="/company/contact?topic=product">Discuss a configuration</a><CallLink /></div>
+      <div class="btn-row" style="margin-top:1.5rem;align-items:center"><a class="btn primary" href="/company/contact?topic=product#form">Discuss a configuration</a><CallLink /></div>
     </div>
   </section>
 
@@ -147,9 +131,6 @@ const g1 = gates[0];
   .sim .split { align-items: center; }
   .sim .lede { font-size: var(--fs-base); }
   .split.even { align-items: center; }
-  .g1 { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .g1 li { padding: 0.9rem 0 0.9rem 2rem; border-bottom: 1px solid var(--line); position: relative; color: var(--ink); }
-  .g1 li::before { content: ""; position: absolute; left: 0.2rem; top: 1.35rem; width: 11px; height: 11px; border-radius: var(--r-pill); background: var(--heat); }
   .buy { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-top: 1rem; }
   @media (min-width: 700px) { .buy { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .buy { grid-template-columns: repeat(4, 1fr); } }

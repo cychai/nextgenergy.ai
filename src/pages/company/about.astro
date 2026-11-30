@@ -3,13 +3,14 @@ import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import { site } from '@/data/site';
 import VideoEmbed from '@/components/VideoEmbed.astro';
+import CtaBand from '@/components/CtaBand.astro';
 ---
 <Base title="About" description="NextGenergy plans and designs liquid-cooled AI data centres, delivers them as prefabricated skids, CDUs, ORv3 racks and cooling plant, and provides field testing, commissioning and operations for the liquid loop across North America.">
   <PageHero eyebrow="Company" title="Liquid-cooling commissioning and prefabricated systems, from Toronto" lede="NextGenergy is a Toronto-based liquid-cooling company. We commission liquid-cooled AI data centres across North America, on systems we supplied and on systems we did not, and we look after the liquid loop in operation. We also plan and design liquid-cooled halls and deliver them as prefabricated skids, CDUs, ORv3 racks and cooling plant. Every boundary is handed over with its evidence." />
   <section class="section">
     <div class="wrap prose">
       <h2>What we do</h2>
-      <p>Two things. First, <a href="/commissioning">commissioning and site acceptance</a> for liquid-cooled halls across North America, on systems we supplied and on systems we did not: four release gates with written criteria, and a three-tier <a href="/services/field">operations programme</a> for the cooling loop, not the servers. We bring the criteria for the owner's engineer to approve, train the field teams and hold the records; licensed and insured partner companies perform the regulated site work.</p>
+      <p>Two things. First, <a href="/commissioning">commissioning and site acceptance</a> for liquid-cooled halls across North America, on systems we supplied and on systems we did not, followed by an <a href="/services/field#operations">operations programme</a> for the cooling loop. We bring the criteria for the owner's engineer to approve and hold the records; licensed and insured partner companies perform the regulated site work.</p>
       <p>Second, <a href="/platform">prefabricated liquid cooling systems</a>: we plan and design the liquid-cooled compute hall and deliver the cooling system as a coordinated package of prefabricated skids, ORv3 racks, CDUs and cooling equipment, with interfaces and acceptance criteria agreed before manufacture. Products are built to our specification by manufacturing partners we qualify, and the first release gate is closed at the factory.</p>
       <p>Liquid cooling is bought as components and fails as a system. Cold-plate makers, CDU makers, rack integrators and facility contractors each warrant their own boundary. We are accountable for the line, within a written scope and written acceptance criteria, and we hand over the evidence for every boundary.</p>
       <h2>Where we come from</h2>
@@ -34,13 +35,10 @@ import VideoEmbed from '@/components/VideoEmbed.astro';
       </table></div>
       <h2>Track record</h2>
       <p>Our founding team has delivered nearly 1,000 MW of liquid cooling through the company they built before NextGenergy. <a href="/company/track-record">See representative projects</a>.</p>
-      <h2>News</h2>
-      <p>Events, new tools and training, and published guidance, with dates: see <a href="/company/news">News</a>.</p>
       <h2>In three minutes</h2>
       <VideoEmbed id="mspdoVebVyk" title="NextGenergy: liquid cooling for AI data centres" />
       <p class="small muted">A short introduction to what we do.</p>
-      <h2>Contact</h2>
-      <p>{site.location}. <a href={`mailto:${site.email}`}>{site.email}</a>. Or bring us your last turnover package via the <a href="/company/contact">contact page</a>.</p>
     </div>
   </section>
+  <CtaBand />
 </Base>

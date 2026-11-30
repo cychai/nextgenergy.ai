@@ -24,6 +24,7 @@ const path = '/evidence/turnover';
 const d = definitions[path];
 const qa = faqs[path];
 const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'One evidence index: six boundaries, four gates, three questions for every leak point.', description: 'What a liquid-cooling turnover package should contain: for each of ten leak points, the test, the acceptance criterion and the record.', about: 'term' }), faqLd(path, qa)];
+import CtaBand from '@/components/CtaBand.astro';
 ---
 <Base ld={ld} title="The turnover package" description="What a liquid-cooling turnover package should contain: for each of ten leak points, the test, the acceptance criterion and the record.">
   <PageHero eyebrow="Evidence · Records" title="One evidence index: six boundaries, four gates, three questions for every leak point." lede="Was it tested? Against what acceptance criteria? Where is the record? Below is the minimum we hand over for a liquid-cooled deployment: the index it is filed under, then the ten leak points one by one. A package should answer all three for all ten." crumbs={[['/evidence', 'Evidence']]} />
@@ -85,4 +86,5 @@ const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'One evidenc
     </div>
   </section>
   <Faq items={qa} />
+  <CtaBand title="Bring us the loop." href="/company/contact?topic=commissioning#form" label="Request a commissioning review" />
 </Base>

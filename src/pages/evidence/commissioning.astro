@@ -17,6 +17,7 @@ const path = '/evidence/commissioning';
 const d = definitions[path];
 const qa = faqs[path];
 const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'Commissioning: where powered-on becomes AI-ready', description: 'How NextGenergy commissions liquid cooling: acceptance criteria written before the work, four gates from shipment to handover, and records at each gate.', about: 'term' }), faqLd(path, qa)];
+import CtaBand from '@/components/CtaBand.astro';
 ---
 <Base ld={ld} title="Commissioning and acceptance criteria" description="How NextGenergy commissions liquid cooling: acceptance criteria written before the work, four gates from shipment to handover, and records at each gate.">
   <PageHero eyebrow="Evidence · Criteria" title="Commissioning: where powered-on becomes AI-ready" lede="A liquid-cooled hall can be powered on, pass a walk-through and still not be ready to carry a training run. The gap is a set of acceptance criteria that were agreed before the work and tested against, gate by gate." crumbs={[['/evidence', 'Evidence']]} />
@@ -49,4 +50,5 @@ const ld = [definedTermLd(path, d), techArticleLd(path, { headline: 'Commissioni
     </div>
   </section>
   <Faq items={qa} />
+  <CtaBand title="Bring us the loop." href="/company/contact?topic=commissioning#form" label="Request a commissioning review" />
 </Base>

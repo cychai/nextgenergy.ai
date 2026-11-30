@@ -1,0 +1,23 @@
+---
+/** Closing band shared by hub pages: one next step, the same on every page. */
+import CallLink from '@/components/CallLink.astro';
+interface Props { title?: string; lede?: string; href?: string; label?: string }
+const {
+  title = 'Bring us your project.',
+  lede = 'Start with your system diagram, equipment list and existing records.',
+  href = '/company/contact#form',
+  label = 'Talk to our team',
+} = Astro.props;
+---
+<section class="section ink cta-band">
+  <div class="wrap center">
+    <h2>{title}</h2>
+    <p class="lede">{lede}</p>
+    <div class="btn-row" style="justify-content:center;align-items:center"><a class="btn light" href={href}>{label}</a><CallLink onDark /></div>
+  </div>
+</section>
+<style>
+  .cta-band { background: var(--ink-grad); }
+  .cta-band h2 { margin-bottom: 0.4em; }
+  .cta-band .lede { margin-inline: auto; }
+</style>

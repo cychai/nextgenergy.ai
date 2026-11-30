@@ -23,8 +23,8 @@ const eventOn = showEvent();
             <p class="eyebrow plain" style="margin:0 0 0.6rem">Where to start</p>
             {eventOn && <a class="card tight start event" href={`?topic=${event.topic}#form`} data-topic={event.topic} data-hide-from={event.hideFrom.toISOString()}><strong>Book a time at the booth: {event.name}, booth {event.booth}</strong><span>{event.dates} · {event.venue}. Pick a day and a morning or afternoon slot. The team confirms by email; a request is not a booking until then.</span></a>}
             {eventOn && <script is:inline src="/event-expiry.js" defer></script>}
-            <a class="card tight start" href="?topic=product#form" data-topic="product"><strong>Discuss a cooling configuration</strong><span>Tell us the IT load, site, timeline and main constraints.</span></a>
             <a class="card tight start" href="?topic=commissioning#form" data-topic="commissioning"><strong>Request a commissioning review</strong><span>Tell us what records exist, the state of the system and what can be tested.</span></a>
+            <a class="card tight start" href="?topic=product#form" data-topic="product"><strong>Discuss a cooling configuration</strong><span>Tell us the IT load, site, timeline and main constraints.</span></a>
             <a class="card tight start" href="?topic=heat#form" data-topic="heat"><strong>Assess heat-reuse potential</strong><span>Tell us the heat source, possible users, distance and temperatures.</span></a>
           </div>
           <p class="small muted" style="margin-top:1.2rem"><strong>Early-stage projects are welcome.</strong> If you do not yet have a system diagram or equipment list, tell us what you know and we will help define the next step.</p>
@@ -37,7 +37,7 @@ const eventOn = showEvent();
           <div class="field"><label for="topic">What is this about?<span class="req" data-v2>required</span></label>
             <select id="topic" name="topic" required aria-describedby="topic-err" data-req="Choose a topic.">
               <option value="" selected disabled>Choose a topic</option>
-              <option>Product enquiry or quote</option><option>Field testing or operations</option><option>New build</option><option>Retrofit</option><option>Heat reuse</option><option>Commissioning or verification of an existing system</option><option>Partnership</option>{eventOn && <option data-hide-from={event.hideFrom.toISOString()}>Meeting at GDCC Canada 2026</option>}<option>Something else</option>
+              <option>Commissioning or verification of an existing system</option><option>Product enquiry or quote</option><option>Field testing or operations</option><option>New build</option><option>Retrofit</option><option>Heat reuse</option><option>Partnership</option>{eventOn && <option data-hide-from={event.hideFrom.toISOString()}>Meeting at GDCC Canada 2026</option>}<option>Something else</option>
             </select><p class="field-err" id="topic-err" data-v2 hidden></p></div>
           <fieldset class="details" data-details hidden>
             <legend>Project details <span class="small muted">All optional. A rough idea is fine.</span></legend>

@@ -3,6 +3,7 @@ import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import Card from '@/components/Card.astro';
 import { solutions as items } from '@/data/sections';
+import CtaBand from '@/components/CtaBand.astro';
 ---
 <Base title="Solutions" description="The same approach, applied to the situations we are usually called into. Each page says what we design for, what we ask the project to decide early, and where the evidence lives.">
   <PageHero eyebrow="Solutions" title="Solutions by project type" lede="The same approach, applied to the situations we are usually called into. Each page says what we design for, what we ask the project to decide early, and where the evidence lives." />
@@ -26,6 +27,7 @@ import { solutions as items } from '@/data/sections';
       <div class="btn-row" style="margin-top:var(--sp-6)"><a class="btn primary" href="/commissioning">Commissioning and site acceptance</a><a class="btn" href="/platform">Prefabricated systems</a><a class="btn" href="https://sim.nextgenergy.ai">Try your case in the simulator</a></div>
     </div>
   </section>
+  <CtaBand />
 </Base>
 <style>
   .three { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; margin-top: var(--sp-6); }

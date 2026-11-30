@@ -1,5 +1,4 @@
 ---
-import Gates from '@/components/diagram/Gates.astro';
 import Tiers from '@/components/diagram/Tiers.astro';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
@@ -33,12 +32,6 @@ const lines = [
   },
 ];
 
-const gates = [
-  { g: 'Gate 1', t: 'Before shipment', items: ['Pressure test of every prefabricated assembly, with serials', 'Cleanliness release of wetted surfaces, verified by sample', 'Torque record for every threaded and flanged joint, with the wrench calibration certificate', 'Quick-disconnect register opened, with the mate cycles made during factory testing recorded'] },
-  { g: 'Gate 2', t: 'Before fill', items: ['Segmented pressure test, zone by zone, with the pressure–time record', 'Flush to a stated end point, measured rather than observed', 'CDU readiness verified under the approved connection path', 'Operating-fluid product, lot and concentration basis confirmed before fill'] },
-  { g: 'Gate 3', t: 'Before production', items: ['For each batch, representative leak-detection points and the agreed isolation sequence verified by approved fault injection, triggered physically at least once under field conditions', 'After venting, flow measured and balanced at every rack; differential pressure and temperature recorded at the points the test plan specifies', 'Where the design includes standby or switchover, switchover and remaining capacity verified under the approved load, standby configuration and fault scenario; loss of facility water as its own scenario', 'Leak, low-flow and high-temperature alarms reaching both the BMS and the actual duty endpoint, and acknowledged by on-duty staff'] },
-  { g: 'Gate 4', t: 'Before handover', items: ['Turnover package assembled and indexed by boundary and release gate', 'Operating baselines recorded at a stated load', 'Eligible open items documented and accepted in writing by the owner', 'Warranty boundary written per interface, with a start date'] },
-];
 
 const tiers = [
   { n: 'Tier 1 · Routine care', p: 'Inspection, sampling and records', i: ['Monthly pipework inspection to the CDU or heat exchanger connection', 'Quarterly fluid sampling and laboratory analysis', 'Filter differential logged against baseline', 'Quick-disconnect register maintained', 'Annual report'] },
@@ -86,26 +79,6 @@ import CallLink from '@/components/CallLink.astro';
             <span class="num">{l.k}</span>
             <h3>{l.t}</h3>
             <p>{l.s}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2 class="sec-h">Commissioning: four gates</h2>
-      <p class="sec-lede"><a href="/commissioning">Commissioning and site acceptance now has its own section</a>, with the scope and gates, the pre-fill work, and site acceptance and handover each on a page. The summary below stays here for readers who arrive from our printed material.</p>
-      <p class="sec-lede">A gate is a point of no return. Past it, the cost of going back rises sharply. The criteria for all four gates are approved at H0, before the work, and never after a test. Factory criteria go into the purchase specification before ordering. For equipment that has already shipped, the original factory evidence is reviewed at H0 and supplemented by testing where needed, and any unresolved gap is recorded for disposition before the applicable release.</p>
-      <Gates title="Commissioning: four gates" gates={gates} />
-      <div class="grid c2">
-        {gates.map((s) => (
-          <div class="card">
-            <span class="num">{s.g}</span>
-            <h3>{s.t}</h3>
-            <ul style="margin:0.5rem 0 0;padding-left:1.1rem;color:var(--ink-2);font-size:var(--fs-sm)">
-              {s.items.map((it) => <li style="margin-bottom:0.4rem">{it}</li>)}
-            </ul>
           </div>
         ))}
       </div>
@@ -183,7 +156,7 @@ import CallLink from '@/components/CallLink.astro';
       </p>
       <p>The same records document the agreed warranty interfaces between the parties, and they can support the owner's discussions with its insurer.
       </p>
-      <div class="btn-row" style="align-items:center"><a class="btn primary" href="/company/contact?topic=commissioning">Request a commissioning review</a><CallLink /></div>
+      <div class="btn-row" style="align-items:center"><a class="btn primary" href="/company/contact?topic=commissioning#form">Request a commissioning review</a><CallLink /></div>
       <Related items={[
         { href: '/evidence/commissioning', label: 'Acceptance criteria, gate by gate', kind: 'evidence' },
         { href: '/evidence/turnover', label: 'The turnover package', kind: 'evidence' },
