@@ -52,7 +52,7 @@ const items: NewsItem[] = [
     'The white paper is available in English at <a href="/resources/commissioning-white-paper">nextgenergy.ai/resources/commissioning-white-paper</a>. Readers register with their name, organisation and work email to download it.',
   ],
   links: [
-    ['/resources/commissioning-white-paper', 'Download the white paper'],
+    ['/resources/commissioning-white-paper', 'Get the white paper'],
     ['/evidence/commissioning', 'Commissioning and acceptance criteria'],
     ['/services/field', 'Field testing and operations'],
   ],

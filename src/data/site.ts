@@ -6,7 +6,7 @@ export const site = {
   legalName: 'NextGenergy Technology Inc.',
   foundingDate: '2025',
   description:
-    'NextGenergy commissions liquid-cooled AI data centres across North America and delivers prefabricated liquid cooling systems: skids, CDUs, ORv3 racks and cooling plant, with the evidence for every boundary.',
+    'Liquid-cooling commissioning and site acceptance for AI data centres across North America, and prefabricated skids, CDUs, ORv3 racks and cooling plant.',
   email: 'sales@nextgenergy.ai',
   /** Business line. Answered 24/7 by an AI receptionist that takes inquiries and messages for the team; not an emergency line, no SMS. */
   phone: { display: '+1 (877) 373-7761', tel: 'tel:+18773737761', e164: '+18773737761' },
@@ -32,7 +32,7 @@ export const footerNav = [
       ['/services/field', 'Field testing and operations'],
       ['/platform', 'Products: skids, racks, CDUs, cooling plant'],
       ['/solutions', 'Solutions by project type'],
-      ['/resources', 'Resources: approach, evidence, tools, insights'],
+      ['/insights', 'Insights'],
     ],
   },
   {
@@ -50,6 +50,7 @@ export const footerNav = [
     title: 'Tools',
     links: [
       ['https://sim.nextgenergy.ai', 'Liquid cooling simulator'],
+      ['https://sim.nextgenergy.ai/catalog/', 'CDU catalog'],
       ['/tools/return-water', 'Return-water → heat buyers'],
       ['/tools/approach-temp', 'CDU approach & free cooling'],
       ['/tools/leak-checklist', 'Turnover self-check'],

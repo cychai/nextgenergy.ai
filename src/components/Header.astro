@@ -59,7 +59,8 @@ const sub = (label: string) => `${label} submenu`;
       ))}
     </div>
     <div class="mbar">
-      <a class="mcta" href="/company/contact" aria-current={cur('/company/contact')}>Contact</a>
+      <a class="mcta" href="/company/contact#form" aria-current={cur('/company/contact')}>Talk to our team</a>
+      <div class="mlinks"><a href={site.phone.tel}>{site.phone.display}</a><a href="https://sim.nextgenergy.ai">Simulator</a><a href="https://lca.nextgenergy.ai">Academy</a></div>
     </div>
   </nav>
   <div class="mnav-scrim" data-menu-scrim></div>

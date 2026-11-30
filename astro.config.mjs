@@ -119,7 +119,7 @@ const searchIndex = () => ({
 
 export default defineConfig({
   site: 'https://nextgenergy.ai',
-  integrations: [sitemap(), lazyArticleImages(), icons(), searchIndex(), pageNav('On this page')],
+  integrations: [sitemap({ filter: (page) => !page.includes('/insights/tag/') && !page.endsWith('/404') }), lazyArticleImages(), icons(), searchIndex(), pageNav('On this page')],
   trailingSlash: 'never',
   build: { format: 'file' },
   markdown: { shikiConfig: { theme: 'github-light' } },

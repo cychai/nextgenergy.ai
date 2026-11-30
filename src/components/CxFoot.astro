@@ -8,7 +8,7 @@ const { next, more } = Astro.props;
   <div class="wrap">
     <div class="next">
       <div><small>Next</small><a class="nx" href={next[0]}>{next[1]} →</a></div>
-      <div class="btn-row" style="align-items:center"><a class="btn primary" href="/company/contact?topic=commissioning#form">Request a commissioning review</a><a class="btn" href="/resources/commissioning-white-paper">Download the white paper</a><CallLink /></div>
+      <div class="btn-row" style="align-items:center"><a class="btn primary" href="/company/contact?topic=commissioning#form">Request a commissioning review</a><a class="btn" href="/resources/commissioning-white-paper">Get the white paper</a><CallLink /></div>
     </div>
     <p class="src">{more ?? 'This page summarises our published method. The white paper carries the full text and its sources.'} Acceptance values are set per project in the approved criteria and are not published here. Professional engineering, where required, is carried out by licensed engineers engaged by the owner.</p>
   </div>

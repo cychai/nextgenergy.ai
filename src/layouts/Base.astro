@@ -26,11 +26,13 @@ interface Props {
   eventBar?: boolean;
   /** Overrides the default og:image (site-absolute path). */
   ogImage?: { src: string; w?: number; h?: number; alt?: string };
+  /** Keep thin listing pages (insights tags) out of search results while following their links. */
+  noindex?: boolean;
 }
-const { title, description = site.description, canonical, type = 'website', published, modified, ld = [], mdAlternate, eventBar = false, ogImage } = Astro.props;
+const { title, description = site.description, canonical, type = 'website', published, modified, ld = [], mdAlternate, eventBar = false, ogImage, noindex = false } = Astro.props;
 const og = ogImage ?? { src: '/products/hero-skid.jpg', w: 1400, h: 933, alt: 'NextGenergy prefabricated liquid-cooling skid' };
 const ogSrc = new URL(og.src, Astro.site).href;
-const fullTitle = title === site.name ? `${site.name} | ${site.headline}` : `${title} | ${site.name} – ${site.tagline}`;
+const fullTitle = title === site.name ? `Liquid-Cooling Commissioning for AI Data Centres | ${site.name}` : `${title} | ${site.name}`;
 const cleanPath = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const url = new URL(cleanPath, Astro.site);
 const jsonld = JSON.stringify({
@@ -49,6 +51,7 @@ const jsonld = JSON.stringify({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    {noindex && <meta name="robots" content="noindex,follow" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical ?? url.href} />
     <!-- Analytics consent banner. Google Analytics is loaded only after the visitor accepts (see /google-analytics.js and /company/privacy). -->
