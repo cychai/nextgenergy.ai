@@ -107,7 +107,7 @@ The right cooling method is never the one that cools hardest — it’s the one 
 
 I break down one “heat and power” topic like this every week in Every Watt Counts. If this was useful, subscribe — the next one is on why power, not the chip, is the real ceiling.
 
-##### Sources & Notes
+## Sources & Notes
 
 _\- Ecolab / CoolIT acquisition: Ecolab press releases on the March 20 announcement and July 2 closing (~$4.75B, all-cash, from funds managed by KKR; ~29x next-12-month EBITDA; Ecolab targets $4B High-Tech sales by 2030)._
 

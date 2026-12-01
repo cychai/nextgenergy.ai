@@ -206,7 +206,7 @@ Open weights address the first barrier to making AI broadly accessible, not the 
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-#### _References_
+## References
 
 -   _[“Open Weights and American AI Leadership,” July 24, 2026, Microsoft official page (the same letter is also available as an NVIDIA PDF).](https://www.microsoft.com/en-us/corporate-responsibility/topics/open-weight/)_
     

@@ -69,7 +69,7 @@ The same warm-water loop does three things from one decision: it cuts cooling en
 
 ![Diagram of a warm-water loop yielding lower energy use, reusable heat and healthier hardware](https://nextgenergy.ai/insights-img/warm-water-longer-life-the-hidden/05.webp)
 
-We didn’t arrive at this from the sidelines. We built our first immersion systems in 2020, moved cold-plate into volume the following year, and have since deployed across more than 1 GW of installed capacity — delivering recovered heat into district heating, greenhouses and aquaculture, over 2,000,000 m² of it. The longevity case, the reliability numbers, and the trade-offs above aren’t theory to us; they’re what we engineered around to make those systems run.
+We didn’t arrive at this from the sidelines. Our founding team built its first immersion systems in 2020, then moved to direct-to-chip, and at the company they built before NextGenergy delivered nearly 1,000 MW of liquid-cooling equipment, with the recovered heat going into district heating, greenhouses and aquaculture, over 2,000,000 m² of it. The longevity case, the reliability numbers, and the trade-offs above aren’t theory to us; they’re what we engineered around to make those systems run.
 
 **The cheapest GPU — and the greenest one — is the one you don’t have to replace.** Make every watt count. And make every chip last.
 
@@ -77,7 +77,7 @@ We didn’t arrive at this from the sidelines. We built our first immersion syst
 
 * * *
 
-##### _References & notes_
+## References & notes
 
 -   _Leakage current rises exponentially with temperature (Arrhenius); ~doubling every 8–11°C for modern CMOS. The electrolytic-capacitor “10-degree rule” (life ~halves per +10°C) is a widely used reliability heuristic; 2022–2024 manufacturer data remains consistent._
     

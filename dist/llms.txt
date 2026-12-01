@@ -1,6 +1,6 @@
 # NextGenergy
 
-> Liquid-Cooling Commissioning and Prefabricated Systems for AI Data Centres. NextGenergy commissions liquid-cooled AI data centres across North America and delivers prefabricated liquid cooling systems: skids, CDUs, ORv3 racks and cooling plant, with the evidence for every boundary.
+> Liquid-Cooling Commissioning and Prefabricated Systems for AI Data Centres. Liquid-cooling commissioning and site acceptance for AI data centres across North America, and prefabricated skids, CDUs, ORv3 racks and cooling plant.
 
 NextGenergy (NextGenergy Technology Inc.) is based in Toronto, Canada, founded 2025 by Jim (Junming) Li. It does two things: it plans and designs liquid-cooled AI data centres and delivers them as prefabricated skids, ORv3 racks, CDUs and cooling equipment, built to its specification by manufacturing partners it qualifies; and across North America it provides field testing, commissioning and operations for the liquid cooling loop, with licensed and insured partner companies performing regulated site work. Every boundary is handed over with its evidence. Chinese sister site: 清链科技 (Tsingchain Global), https://tsingchain.ai. Contact: sales@nextgenergy.ai.
 
@@ -14,13 +14,13 @@ Terms used consistently on this site: the whole thermal path; return-water grade
 ## Evidence
 - [Ten leak points](https://nextgenergy.ai/evidence/leak-points): The ten places a loop can leak, in coolant order, with the record each should have.
 - [The turnover package](https://nextgenergy.ai/evidence/turnover): Three questions for each of ten leak points: tested, against what, where is the record.
-- [Commissioning and acceptance criteria](https://nextgenergy.ai/evidence/commissioning): Four gates from factory release to handover, with criteria written before the work.
+- [Commissioning and acceptance criteria](https://nextgenergy.ai/evidence/commissioning): Four gates from shipment to handover, with criteria written before the work.
 - [White paper: Liquid Cooling Commissioning and Site Acceptance](https://nextgenergy.ai/resources/commissioning-white-paper): Method paper for single-phase cold-plate systems: six functional boundaries (B1–B6), four release gates (G1–G4), a controlled commissioning permit, four kinds of determination and the limits of simulation; free PDF after registration.
 - [Standards we follow](https://nextgenergy.ai/evidence/standards): ERF, ERE, EU 2024/1364, ASHRAE W-classes and OCP drafts, and what is asked of them.
 - [The numbers Canada's principles ask for](https://nextgenergy.ai/evidence/canada-principles): Principles 3 and 4 ask developers for measured, verifiable water, heat and power figures; what the supplier measures, where, and who signs.
 
 ## Tools
-- [Liquid cooling simulator (sim.nextgenergy.ai)](https://sim.nextgenergy.ai/): Transient model of the whole loop from chip junction to heat rejection: rack platform, climate, pipework, load steps, pump loss and fouling; concept model, not for acceptance or performance claims.
+- [Liquid cooling simulator (sim.nextgenergy.ai)](https://sim.nextgenergy.ai/): Transient model of the whole loop from the chip to heat rejection: rack platform, climate, pipework, load steps, pump loss and fouling; concept model, not for acceptance or performance claims.
 - [Return-water grade → heat buyers](https://nextgenergy.ai/tools/return-water): Enter return temperature and heat-exchanger approach; see which off-takers can use the heat directly.
 - [CDU approach and free-cooling estimator](https://nextgenergy.ai/tools/approach-temp): How CDU and dry-cooler approach move the facility supply temperature and free-cooling hours.
 - [Turnover self-check](https://nextgenergy.ai/tools/leak-checklist): Score a turnover package out of 30 in the browser; nothing is uploaded.

@@ -1,6 +1,6 @@
 # NextGenergy — full text for language models
 
-> Liquid-Cooling Commissioning and Prefabricated Systems for AI Data Centres. NextGenergy commissions liquid-cooled AI data centres across North America and delivers prefabricated liquid cooling systems: skids, CDUs, ORv3 racks and cooling plant, with the evidence for every boundary.
+> Liquid-Cooling Commissioning and Prefabricated Systems for AI Data Centres. Liquid-cooling commissioning and site acceptance for AI data centres across North America, and prefabricated skids, CDUs, ORv3 racks and cooling plant.
 
 Source: https://nextgenergy.ai · Generated at build time · Short index: https://nextgenergy.ai/llms.txt
 
@@ -38,7 +38,7 @@ Page: https://nextgenergy.ai/evidence/turnover
 
 ### Commissioning and acceptance criteria
 
-Commissioning and acceptance criteria are the tests and pass/fail thresholds agreed in writing before a liquid-cooling system is built, then checked at four gates: factory release, before the loop is filled, before production, and before handover. A criterion agreed after the test only describes what happened; one agreed before the work is a specification.
+Commissioning and acceptance criteria are the tests and pass/fail thresholds agreed in writing before a liquid-cooling system is built, then checked at four gates: before shipment, before fill, before production and before handover. A criterion agreed after the test only describes what happened; one agreed before the work is a specification.
 
 Page: https://nextgenergy.ai/evidence/commissioning
 
@@ -137,7 +137,7 @@ A: A missing required record is logged as an open item and cannot support a pass
 
 ### Commissioning and acceptance criteria
 
-Four gates from factory release to handover, with criteria written before the work. (https://nextgenergy.ai/evidence/commissioning)
+Four gates from shipment to handover, with criteria written before the work. (https://nextgenergy.ai/evidence/commissioning)
 
 **Q: When is a liquid-cooled hall ready to carry an AI training run?**
 
@@ -185,7 +185,7 @@ A: No. Closed loops still take make-up water for leaks, sampling and fluid repla
 
 ### Liquid cooling simulator (sim.nextgenergy.ai)
 
-Transient model of the whole loop from chip junction to heat rejection: rack platform, climate, pipework, load steps, pump loss and fouling; concept model, not for acceptance or performance claims. (https://sim.nextgenergy.ai/)
+Transient model of the whole loop from the chip to heat rejection: rack platform, climate, pipework, load steps, pump loss and fouling; concept model, not for acceptance or performance claims. (https://sim.nextgenergy.ai/)
 
 ### Return-water grade → heat buyers
 
@@ -221,7 +221,7 @@ A: ASHRAE liquid-cooling classes for IT equipment, W17, W27, W32, W40, W45 and W
 
 **Q: Why does the tool call its climate data illustrative?**
 
-A: Because it uses a normalised 8,760-hour temperature distribution for each climate type, not a measured file for your site. Use it to see the direction and rough size of the effect, then rerun the calculation with a TMY file for the actual location before sizing equipment.
+A: Because it uses a normalized 8,760-hour temperature distribution for each climate type, not a measured file for your site. Use it to see the direction and rough size of the effect, then rerun the calculation with a TMY file for the actual location before sizing equipment.
 
 ### Turnover self-check
 
@@ -333,7 +333,7 @@ Every performance number on the site is published with its condition and source.
 
 ## Leadership
 
-- **Jim Li**, Founder & Chief Executive Officer. Jim founded NextGenergy to move AI data centres beyond single-point equipment optimisation toward integrated system design across power, liquid cooling and heat recovery. He is co-founder and vice president of Tsingchain Technology (Beijing), where he built and operated immersion and direct-to-chip liquid-cooled compute whose recovered heat was delivered into district heating, greenhouses and aquaculture. Earlier he was a senior product manager at Baidu. He holds an MBA and a bachelor's degree in international economics and trade, writes Every Watt Counts, reviews open liquid-cooling specifications, and is the author of the three-clock model and the ten leak points. LinkedIn: https://www.linkedin.com/in/junming-li-liquid-cooling/
+- **Jim Li**, Founder & Chief Executive Officer. Jim founded NextGenergy to move AI data centres beyond single-point equipment optimization toward integrated system design across power, liquid cooling and heat recovery. He is co-founder and vice president of Tsingchain Technology (Beijing), where he built and operated immersion and direct-to-chip liquid-cooled compute whose recovered heat was delivered into district heating, greenhouses and aquaculture. Earlier he was a senior product manager at Baidu. He holds an MBA and a bachelor's degree in international economics and trade, writes Every Watt Counts, reviews open liquid-cooling specifications, and is the author of the three-clock model and the ten leak points. LinkedIn: https://www.linkedin.com/in/junming-li-liquid-cooling/
 - **Chenli Wang**, Chief Strategy Officer. Chenli leads strategy, partnerships and commercial operations, including the off-take side of heat-reuse projects: identifying heat buyers, structuring supply agreements and aligning them with the return-water grade the plant is designed for. She brings twenty years of general and operational management, most recently in enterprise IT product management at Anhui Shangxin Information Technology, and holds an MBA.
 - **Richard Li**, Chief Business Development Officer. Richard leads business development: the operator, developer and channel relationships behind NextGenergy's North American projects, and the qualification of the ones where the whole thermal path — not a single component — is what the customer actually needs. He brings twenty-five years of experience and expertise in ICT business development and management, including head of the AI business unit at NXAI, country manager for Vidyo in China and general manager of the VBU at Avaya China. He holds a bachelor's degree in automation control from CSU.
 
@@ -955,7 +955,7 @@ _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse
 
 _**Public references include:**_
 
-_\[OCP/Vertiv, “Leak Detection and Intervention”\](https://www.opencompute.org/documents/acs-cold-plate-leak-detection-and-intervention-white-paper-pdf-1); \[OCP, “ACS Liquid Cooling Cold Plate Requirements”\](https://www.opencompute.org/documents/ocp-acs-liquid-cooling-cold-plate-requirements-pdf); \[OCP, “OAI System Liquid Cooling Guidelines”\](https://www.opencompute.org/documents/oai-system-liquid-cooling-guidelines-in-ocp-template-mar-3-2023-update-pdf); \[OCP, “Universal Quick Disconnect Specification”\](https://www.opencompute.org/documents/ocp-universal-quick-disconnect-uqd-specification-rev-1-0-2-pdf); \[OCP, “Cold Plate Development and Qualification”\](https://www.opencompute.org/documents/ocp-cold-plate-development-and-qualification-with-integrated-comments-pdf); and \[NVIDIA, “Mission Control Software Administration Guide—Leak Detection”\](https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.3.0/leak-detection.html)._
+_[OCP/Vertiv, “Leak Detection and Intervention”](https://www.opencompute.org/documents/acs-cold-plate-leak-detection-and-intervention-white-paper-pdf-1); [OCP, “ACS Liquid Cooling Cold Plate Requirements”](https://www.opencompute.org/documents/ocp-acs-liquid-cooling-cold-plate-requirements-pdf); [OCP, “OAI System Liquid Cooling Guidelines”](https://www.opencompute.org/documents/oai-system-liquid-cooling-guidelines-in-ocp-template-mar-3-2023-update-pdf); [OCP, “Universal Quick Disconnect Specification”](https://www.opencompute.org/documents/ocp-universal-quick-disconnect-uqd-specification-rev-1-0-2-pdf); [OCP, “Cold Plate Development and Qualification”](https://www.opencompute.org/documents/ocp-cold-plate-development-and-qualification-with-integrated-comments-pdf); and [NVIDIA, “Mission Control Software Administration Guide—Leak Detection”](https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.3.0/leak-detection.html)._
 
 
 ---
@@ -1163,7 +1163,7 @@ _Which layer creates the most friction in your projects: safety approval, intero
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-#### _**Primary sources**_
+## Primary sources
 
 _[OSHA — NRTL Program](https://www.osha.gov/nationally-recognized-testing-laboratory-program/)_
 
@@ -1392,7 +1392,7 @@ Open weights address the first barrier to making AI broadly accessible, not the 
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-#### _References_
+## References
 
 -   _[“Open Weights and American AI Leadership,” July 24, 2026, Microsoft official page (the same letter is also available as an NVIDIA PDF).](https://www.microsoft.com/en-us/corporate-responsibility/topics/open-weight/)_
     
@@ -1515,7 +1515,7 @@ For cooling and electrical-infrastructure companies, the opportunity is no longe
 
 ## A NextGenergy perspective: liquid cooling is entering the definition of the compute platform
 
-NextGenergy has spent six years working in liquid cooling.
+Our founding team has worked in liquid cooling for six years.
 
 Over that period, we have watched liquid cooling move from a specialized requirement in a limited number of HPC projects to a prerequisite for high-density AI data centers. Helios represents a deeper shift than simply putting more servers on liquid.
 
@@ -1527,7 +1527,7 @@ That is what makes AMD’s move especially important to us at NextGenergy. The q
 
 If that coordination matures, the value of the cooling industry will extend beyond CDUs, cold plates and piping. It will include site readiness, rack-to-facility liquid interfaces, prefabricated power and cooling modules, factory acceptance testing, commissioning, operations, availability, warm-water cooling and heat reuse.
 
-For NextGenergy, this is both validation and responsibility. Six years of liquid-cooling experience must now be translated into the engineering and delivery capability required to bring the next generation of AI platforms online quickly and reliably.
+For NextGenergy, this is both validation and responsibility. Our founding team’s six years of liquid-cooling experience must now be translated into the engineering and delivery capability required to bring the next generation of AI platforms online quickly and reliably.
 
 ## Openness creates choice—and integration risk
 
@@ -1547,7 +1547,7 @@ AMD is not entering platforms for the first time, and it has not suddenly transf
 
 For AMD, that is a significant move from silicon and node-level platforms toward rack-scale architectural leadership. For large AI customers, it creates the possibility of a more complete and open alternative to NVIDIA’s stack. For companies such as NextGenergy, it brings liquid cooling, power, field integration and heat reuse into the definition of the compute platform—not merely into the later stages of the facility project.
 
-For six years, our work has focused on moving heat safely and efficiently away from the chip. Helios reinforces a broader conclusion: the next challenge is not simply how to cool a server. It is how to design compute, power, liquid cooling and the data center as one system from day one.
+For six years, our founding team’s work has focused on moving heat safely and efficiently away from the chip. Helios reinforces a broader conclusion: the next challenge is not simply how to cool a server. It is how to design compute, power, liquid cooling and the data center as one system from day one.
 
 Helios has not reshaped the industry yet. But it has elevated the question: who will define, integrate, deliver and ultimately stand behind the next generation of AI infrastructure?
 
@@ -1555,7 +1555,7 @@ That is the real shift I saw in San Francisco.
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-#### _Primary sources_
+## Primary sources
 
 -   _[AMD Helios product and architecture overview](https://www.amd.com/en/products/rackscale-solutions/helios.html)_
     
@@ -1669,7 +1669,7 @@ Not every old building qualifies. Some sites hold stranded capacity; others are 
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-##### _Sources & Notes_
+## Sources & Notes
 
 _\- MW glossary used throughout: utility capacity = contracted grid supply; gross (site) power = total site electrical capacity; critical IT load = power deliverable to IT equipment. Contract figures are labeled as contract value, expected contracted lease revenue, or revenue backlog, using each company’s own terminology. These measures are not interchangeable._
 
@@ -1805,7 +1805,7 @@ Make every watt count.
 
 _— Jim Li, founder of NextGenergy, focuses on power, cooling, and energy reuse for AI compute infrastructure. He is working to move next-generation AI data centers beyond single-point equipment optimization toward integrated system design across power, liquid cooling, and heat recovery._
 
-##### Sources & Notes
+## Sources & Notes
 
 _– QTS moved to terminate the Prince William Digital Gateway and withdraw associated filings; ~2,000 acres / 22M+ sq ft, “among the largest campuses ever proposed”; background of years-long local opposition, litigation and regulatory review — WTOP, Reuters, Washington Times (July 2026)._
 
@@ -1939,7 +1939,7 @@ The right cooling method is never the one that cools hardest — it’s the one 
 
 I break down one “heat and power” topic like this every week in Every Watt Counts. If this was useful, subscribe — the next one is on why power, not the chip, is the real ceiling.
 
-##### Sources & Notes
+## Sources & Notes
 
 _\- Ecolab / CoolIT acquisition: Ecolab press releases on the March 20 announcement and July 2 closing (~$4.75B, all-cash, from funds managed by KKR; ~29x next-12-month EBITDA; Ecolab targets $4B High-Tech sales by 2030)._
 
@@ -2091,9 +2091,9 @@ Next issue, we take that choice apart: water or oil, cold plate or immersion —
 
 — Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system.
 
-##### _Sources & Notes_
+## Sources & Notes
 
--   _This is a personal account of work done before NextGenergy was founded, on the product platform the author built at a previous company. The scale figures — a thousand-plus units, ~200 MW deployed, ~2,000 tonnes of coolant in a year — are the author’s own operating history from that period, shared as experience, not industry statistics, and not NextGenergy deployments._
+-   _This is a personal account of work done before NextGenergy was founded, on the product platform the author built at a previous company. The scale figures — a thousand-plus units, ~200 MW delivered, ~2,000 tonnes of coolant in a year — are the author’s own operating history from that period, shared as experience, not industry statistics, and not NextGenergy deployments._
     
 -   _Cold plate is mainstream for current AI racks: NVIDIA’s GB200 NVL72 is a rack-scale, liquid-cooled design; Lenovo’s GB300 NVL72 materials describe hybrid liquid-air cooling with roughly 90% liquid / 10% air at the rack level, with cold plates on CPU, GPU, NVSwitch and NIC._
     
@@ -2141,7 +2141,7 @@ But that’s the wrong denominator. The question isn’t “cost per watt” —
 
 ![Table comparing capital cost items for air-cooled and liquid-cooled data centers](https://nextgenergy.ai/insights-img/the-three-ledgers-of-liquid-cooling/03.webp)
 
-The mechanism lives in that half-floor. Air cooling spreads compute thinly across a sea of low-density racks: more racks, more floors, more electrical and mechanical plant, more building. Past roughly 100 kW per rack, air simply can’t hold the load, and liquid becomes the main path. Liquid packs hundreds of kilowatts into a single rack — so the same mechanical, electrical, and building investment now carries far more compute.
+The mechanism lives in that half-floor. Air cooling spreads compute thinly across a sea of low-density racks: more racks, more floors, more electrical and mechanical plant, more building. Past a few tens of kilowatts per rack, air struggles to hold the load, and liquid becomes the main path. Liquid packs hundreds of kilowatts into a single rack — so the same mechanical, electrical, and building investment now carries far more compute.
 
 Schneider Electric’s white paper WP282 (a system-level immersion model) quantified it: at the same rack density (its baseline is a 10 kW/rack immersion design), liquid essentially breaks even — about $6.98/W versus $7.02/W for air. And once you use density to compact, liquid gets cheaper: about $6.33/W at 20 kW/rack and $6.02/W at 40 kW/rack — roughly 14% below the air case. (Boundary: that study is a 2019/2020, system-level, same-compute immersion model; don’t generalize it to every DLC or GB200 project.)
 
@@ -2217,7 +2217,7 @@ Make every watt count — and count how many times that watt creates value.
 
 — Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system.
 
-##### _References & Notes_
+## References & Notes
 
 _• PUE: Uptime Institute, Global Data Center Survey 2024/2025 — average PUE ~1.56 (2024), ~1.54 (2025), little improvement for years (~1.55). PUE = total facility energy ÷ IT equipment energy, ≥ 1.0 by definition; it measures facility overhead only, not useful compute or exported-heat value._
 
@@ -2233,7 +2233,7 @@ _• Metrics: ERE = (1 − ERF) × PUE, which can fall below 1.0 (The Green Grid
 
 _• Regulation (a European example; more in the power issue): Germany’s Energy Efficiency Act (EnEfG) sets minimum ERF for new data centers commissioned after 2026/2027/2028 at 10%/15%/20% (applies at ≥300 kW, with technical/economic-feasibility and compliance detail). (White & Case / Cundall)_
 
-_• NextGenergy: warm-water systems since 2020; large-scale heat delivery since 2021; >1 GW deployed are internal totals. This follows “45°C Inlet Water,” “Warm Water, Longer Life,” and “Waste Heat Becomes an Asset.”_
+_• Founding team, at the company they built before NextGenergy: warm-water systems since 2020; large-scale heat delivery since 2021; nearly 1,000 MW of liquid-cooling equipment delivered (internal records, not capacity in operation). This follows “45°C Inlet Water,” “Warm Water, Longer Life,” and “Waste Heat Becomes an Asset.”_
 
 
 ---
@@ -2321,7 +2321,7 @@ The journey from 25 tonnes of water a day toward zero is the same journey that t
 
 — Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system.
 
-##### _——— References & notes ———_
+## References & notes
 
 _FAO AQUASTAT (global split); USGS 2015 (~322 Bgal/day U.S. withdrawals); LBNL 2024 U.S. Data Center Energy Usage Report (2023 direct ~66B L, indirect ~800B L, avg indirect ~4.52 L/kWh; direct consumption well below 0.1% of national withdrawals); Siddik et al. 2021 (indirect ~3/4 of operational footprint; ~1.8 m³/MWh); cooling-tower makeup ~1.4–1.8 L/kWh (evap + blowdown + drift). Metrics — The Green Grid: WUE = Site Water / IT energy; PUE = Total Facility / IT energy (≥1.0); ERE = (Total − Reuse)/IT = (1−ERF)×PUE (can be <1.0). Stage figures (25/20 t/day; zero on-site evaporative water; ~35% cost offset; net economics ≈0.65) are first-hand, site-/load-/season-/architecture-/boundary-specific. On outrage vs engineering: Aquatech’s Michael Lesniak._
 
@@ -2365,7 +2365,7 @@ Air cooling tends to produce the low-grade kind. It pulls heat off the chips int
 
 This is the quiet payoff of the warm-water architecture from the first two issues. Cool with liquid instead of air and you don’t dilute the heat — you keep it concentrated in a pipe, at a temperature you can actually do something with.
 
-But let’s be precise. Warm water doesn’t make heat valuable by magic. It keeps the heat concentrated, hot enough, metered, and contractable — so someone else can use it. Cold-plate loops carry heat away as hot water around 50–60°C; in our own systems we deliver it at about 55°C, and immersion can return fluid above 60°C. Modern low-temperature district networks — the 4th-generation systems being built across Europe — typically want supply somewhere around 50–70°C. Exact numbers vary by network, season, and how old the buildings are, but the direction is unmistakable: warm-water output often lands inside the band a buyer wants, with little or no heat-pump lift. The same architectural choice that lowered your power bill and extended your hardware just turned your reject heat from a liability into a feedstock.
+But let’s be precise. Warm water doesn’t make heat valuable by magic. It keeps the heat concentrated, hot enough, metered, and contractable — so someone else can use it. Cold-plate loops carry heat away as hot water around 50–60°C; on the platform our founding team built it was delivered at about 55°C, and immersion can return fluid above 60°C. Modern low-temperature district networks — the 4th-generation systems being built across Europe — typically want supply somewhere around 50–70°C. Exact numbers vary by network, season, and how old the buildings are, but the direction is unmistakable: warm-water output often lands inside the band a buyer wants, with little or no heat-pump lift. The same architectural choice that lowered your power bill and extended your hardware just turned your reject heat from a liability into a feedstock.
 
 ![Thermometer chart placing immersion, cold-plate and air-cooled heat against the district heating band](https://nextgenergy.ai/insights-img/waste-heat-becomes-an-asset/04.webp)
 
@@ -2441,7 +2441,7 @@ Make every watt count. And make the heat count too.
 
 _— Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system._
 
-##### References & notes
+## References & notes
 
 -   _Reporting: under the EU Energy Efficiency Directive (Commission Delegated Regulation (EU) 2024/1364), data centers >500 kW IT report PUE, WUE, ERF and Renewable Energy Factor annually; ERF is defined in ISO/IEC 50600-4-6 on a 0–1 scale. Per the European Commission’s July 2025 assessment: across ALL reporting data centers the average ERF is ~0.018 (~1.8%); among only the data centers that do reuse heat the average is ~0.205, with the highest member-state value ~0.457._
     
@@ -2451,7 +2451,7 @@ _— Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI da
     
 -   _Public examples: Meta’s Odense (Denmark) facility supplies surplus heat to the municipal district network (using heat pumps to upgrade low-grade air-side heat); Stockholm’s data-park program and a Microsoft–Fortum project near Helsinki supply a significant share of local district heat._
     
--   _NextGenergy: warm-water systems since 2020; large-scale heat delivery since 2021 into community/space heating, greenhouses and constant-temperature aquaculture; >1 GW deployed and >2,000,000 m² of recovered-heat delivery are internal deployment totals. This issue follows “45°C Inlet Water” (energy/water) and “Warm Water, Longer Life” (hardware longevity)._
+-   _Founding team, at the company they built before NextGenergy: warm-water systems since 2020; large-scale heat delivery since 2021 into community/space heating, greenhouses and constant-temperature aquaculture; nearly 1,000 MW of liquid-cooling equipment delivered (equipment delivered, not capacity in operation) and >2,000,000 m² of recovered-heat delivery are internal records, not third-party audited. This issue follows “45°C Inlet Water” (energy/water) and “Warm Water, Longer Life” (hardware longevity)._
 
 
 ---
@@ -2527,7 +2527,7 @@ The same warm-water loop does three things from one decision: it cuts cooling en
 
 ![Diagram of a warm-water loop yielding lower energy use, reusable heat and healthier hardware](https://nextgenergy.ai/insights-img/warm-water-longer-life-the-hidden/05.webp)
 
-We didn’t arrive at this from the sidelines. We built our first immersion systems in 2020, moved cold-plate into volume the following year, and have since deployed across more than 1 GW of installed capacity — delivering recovered heat into district heating, greenhouses and aquaculture, over 2,000,000 m² of it. The longevity case, the reliability numbers, and the trade-offs above aren’t theory to us; they’re what we engineered around to make those systems run.
+We didn’t arrive at this from the sidelines. Our founding team built its first immersion systems in 2020, then moved to direct-to-chip, and at the company they built before NextGenergy delivered nearly 1,000 MW of liquid-cooling equipment, with the recovered heat going into district heating, greenhouses and aquaculture, over 2,000,000 m² of it. The longevity case, the reliability numbers, and the trade-offs above aren’t theory to us; they’re what we engineered around to make those systems run.
 
 **The cheapest GPU — and the greenest one — is the one you don’t have to replace.** Make every watt count. And make every chip last.
 
@@ -2535,7 +2535,7 @@ We didn’t arrive at this from the sidelines. We built our first immersion syst
 
 * * *
 
-##### _References & notes_
+## References & notes
 
 -   _Leakage current rises exponentially with temperature (Arrhenius); ~doubling every 8–11°C for modern CMOS. The electrolytic-capacitor “10-degree rule” (life ~halves per +10°C) is a widely used reliability heuristic; 2022–2024 manufacturer data remains consistent._
     
@@ -2645,7 +2645,7 @@ The economics already pencil out. Microsoft heats ~6,000 homes in Denmark (250,0
 
 ## We’ve been on this road for years
 
-As early as 2020 we began building liquid cooling and waste-heat recovery for high-density compute — and putting the captured heat to work for real communities. On technology refined since then, our systems are deployed across more than 1 GW of installed capacity and have delivered clean heat to over 2,000,000 m² — homes, greenhouses, industry. We design high-density AI infrastructure as one system: power, cooling, and heat recovery together.
+As early as 2020 our founding team began building liquid cooling and waste-heat recovery for high-density compute, at the company they built before NextGenergy, and putting the captured heat to work for real communities. On that platform they delivered nearly 1,000 MW of liquid-cooling equipment ([track record](/company/track-record)) and supplied clean heat to over 2,000,000 m² — homes, greenhouses, industry. We design high-density AI infrastructure as one system: power, cooling, and heat recovery together.
 
 Back to the three questions — why 45°C is possible, why the chips are safe, why it’s a milestone. They’re three faces of one fact: the relationship between data centers and the energy system is being redefined. The real opportunity isn’t moving heat away — that’s step one. It’s deciding, now, what that heat is for.
 
@@ -2653,7 +2653,7 @@ Make every watt count.
 
 — Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system.
 
-##### _References & notes_
+## References & notes
 
 _• “Hotter Than a Hot Tub,” NVIDIA blog, June 21, 2026._
 
@@ -2689,7 +2689,7 @@ We like to imagine artificial intelligence as something weightless: you type a s
 
 For most of this industry’s history, that last step — cooling — was treated as back-office plumbing: necessary, unglamorous, and mainly a cost to minimize. I think that era is ending. As rack densities climb from tens of kilowatts toward hundreds, cooling stops being an afterthought; it becomes part of the foundation that decides whether a site can be built, how large it can become, how reliably it runs, how much water it consumes, and how much value it can create.
 
-I’ve spent two decades moving toward this problem: from software architecture, to a decade building large-scale internet products, and since 2020, to designing and deploying liquid-cooling and heat-recovery systems for high-density compute. The work has spanned projects totaling more than 1 GW of liquid-cooled capacity, and heat-recovery systems serving more than 2 million square meters of homes, greenhouses and industrial facilities. The throughline is simple: the waste heat of computing is not waste. At the right temperature, with the right system design, it becomes an asset.
+I’ve spent two decades moving toward this problem: from software architecture, to a decade building large-scale internet products, and since 2020, to designing and deploying liquid-cooling and heat-recovery systems for high-density compute. At the company I built before NextGenergy, that work delivered nearly 1,000 MW of liquid-cooling equipment, and heat-recovery systems serving more than 2 million square meters of homes, greenhouses and industrial facilities. The throughline is simple: the waste heat of computing is not waste. At the right temperature, with the right system design, it becomes an asset.
 
 The whole idea fits in one line: AI compute creates heat, and smart systems give it a second life. That same heat can become warmth and comfort for homes, year-round growth in greenhouses, and process heat that makes industry more efficient. The pipe between “compute makes heat” and “communities use heat” is the most underrated opportunity of the coming decade.
 

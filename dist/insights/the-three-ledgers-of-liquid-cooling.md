@@ -31,7 +31,7 @@ But that’s the wrong denominator. The question isn’t “cost per watt” —
 
 ![Table comparing capital cost items for air-cooled and liquid-cooled data centers](https://nextgenergy.ai/insights-img/the-three-ledgers-of-liquid-cooling/03.webp)
 
-The mechanism lives in that half-floor. Air cooling spreads compute thinly across a sea of low-density racks: more racks, more floors, more electrical and mechanical plant, more building. Past roughly 100 kW per rack, air simply can’t hold the load, and liquid becomes the main path. Liquid packs hundreds of kilowatts into a single rack — so the same mechanical, electrical, and building investment now carries far more compute.
+The mechanism lives in that half-floor. Air cooling spreads compute thinly across a sea of low-density racks: more racks, more floors, more electrical and mechanical plant, more building. Past a few tens of kilowatts per rack, air struggles to hold the load, and liquid becomes the main path. Liquid packs hundreds of kilowatts into a single rack — so the same mechanical, electrical, and building investment now carries far more compute.
 
 Schneider Electric’s white paper WP282 (a system-level immersion model) quantified it: at the same rack density (its baseline is a 10 kW/rack immersion design), liquid essentially breaks even — about $6.98/W versus $7.02/W for air. And once you use density to compact, liquid gets cheaper: about $6.33/W at 20 kW/rack and $6.02/W at 40 kW/rack — roughly 14% below the air case. (Boundary: that study is a 2019/2020, system-level, same-compute immersion model; don’t generalize it to every DLC or GB200 project.)
 
@@ -107,7 +107,7 @@ Make every watt count — and count how many times that watt creates value.
 
 — Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system.
 
-##### _References & Notes_
+## References & Notes
 
 _• PUE: Uptime Institute, Global Data Center Survey 2024/2025 — average PUE ~1.56 (2024), ~1.54 (2025), little improvement for years (~1.55). PUE = total facility energy ÷ IT equipment energy, ≥ 1.0 by definition; it measures facility overhead only, not useful compute or exported-heat value._
 
@@ -123,4 +123,4 @@ _• Metrics: ERE = (1 − ERF) × PUE, which can fall below 1.0 (The Green Grid
 
 _• Regulation (a European example; more in the power issue): Germany’s Energy Efficiency Act (EnEfG) sets minimum ERF for new data centers commissioned after 2026/2027/2028 at 10%/15%/20% (applies at ≥300 kW, with technical/economic-feasibility and compliance detail). (White & Case / Cundall)_
 
-_• NextGenergy: warm-water systems since 2020; large-scale heat delivery since 2021; >1 GW deployed are internal totals. This follows “45°C Inlet Water,” “Warm Water, Longer Life,” and “Waste Heat Becomes an Asset.”_
+_• Founding team, at the company they built before NextGenergy: warm-water systems since 2020; large-scale heat delivery since 2021; nearly 1,000 MW of liquid-cooling equipment delivered (internal records, not capacity in operation). This follows “45°C Inlet Water,” “Warm Water, Longer Life,” and “Waste Heat Becomes an Asset.”_

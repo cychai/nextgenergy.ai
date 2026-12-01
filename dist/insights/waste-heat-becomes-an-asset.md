@@ -35,7 +35,7 @@ Air cooling tends to produce the low-grade kind. It pulls heat off the chips int
 
 This is the quiet payoff of the warm-water architecture from the first two issues. Cool with liquid instead of air and you don’t dilute the heat — you keep it concentrated in a pipe, at a temperature you can actually do something with.
 
-But let’s be precise. Warm water doesn’t make heat valuable by magic. It keeps the heat concentrated, hot enough, metered, and contractable — so someone else can use it. Cold-plate loops carry heat away as hot water around 50–60°C; in our own systems we deliver it at about 55°C, and immersion can return fluid above 60°C. Modern low-temperature district networks — the 4th-generation systems being built across Europe — typically want supply somewhere around 50–70°C. Exact numbers vary by network, season, and how old the buildings are, but the direction is unmistakable: warm-water output often lands inside the band a buyer wants, with little or no heat-pump lift. The same architectural choice that lowered your power bill and extended your hardware just turned your reject heat from a liability into a feedstock.
+But let’s be precise. Warm water doesn’t make heat valuable by magic. It keeps the heat concentrated, hot enough, metered, and contractable — so someone else can use it. Cold-plate loops carry heat away as hot water around 50–60°C; on the platform our founding team built it was delivered at about 55°C, and immersion can return fluid above 60°C. Modern low-temperature district networks — the 4th-generation systems being built across Europe — typically want supply somewhere around 50–70°C. Exact numbers vary by network, season, and how old the buildings are, but the direction is unmistakable: warm-water output often lands inside the band a buyer wants, with little or no heat-pump lift. The same architectural choice that lowered your power bill and extended your hardware just turned your reject heat from a liability into a feedstock.
 
 ![Thermometer chart placing immersion, cold-plate and air-cooled heat against the district heating band](https://nextgenergy.ai/insights-img/waste-heat-becomes-an-asset/04.webp)
 
@@ -111,7 +111,7 @@ Make every watt count. And make the heat count too.
 
 _— Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI data centers, designed as one system._
 
-##### References & notes
+## References & notes
 
 -   _Reporting: under the EU Energy Efficiency Directive (Commission Delegated Regulation (EU) 2024/1364), data centers >500 kW IT report PUE, WUE, ERF and Renewable Energy Factor annually; ERF is defined in ISO/IEC 50600-4-6 on a 0–1 scale. Per the European Commission’s July 2025 assessment: across ALL reporting data centers the average ERF is ~0.018 (~1.8%); among only the data centers that do reuse heat the average is ~0.205, with the highest member-state value ~0.457._
     
@@ -121,4 +121,4 @@ _— Jim Li, founder of NextGenergy. Power, cooling, and heat recovery for AI da
     
 -   _Public examples: Meta’s Odense (Denmark) facility supplies surplus heat to the municipal district network (using heat pumps to upgrade low-grade air-side heat); Stockholm’s data-park program and a Microsoft–Fortum project near Helsinki supply a significant share of local district heat._
     
--   _NextGenergy: warm-water systems since 2020; large-scale heat delivery since 2021 into community/space heating, greenhouses and constant-temperature aquaculture; >1 GW deployed and >2,000,000 m² of recovered-heat delivery are internal deployment totals. This issue follows “45°C Inlet Water” (energy/water) and “Warm Water, Longer Life” (hardware longevity)._
+-   _Founding team, at the company they built before NextGenergy: warm-water systems since 2020; large-scale heat delivery since 2021 into community/space heating, greenhouses and constant-temperature aquaculture; nearly 1,000 MW of liquid-cooling equipment delivered (equipment delivered, not capacity in operation) and >2,000,000 m² of recovered-heat delivery are internal records, not third-party audited. This issue follows “45°C Inlet Water” (energy/water) and “Warm Water, Longer Life” (hardware longevity)._
