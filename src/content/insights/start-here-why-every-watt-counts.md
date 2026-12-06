@@ -21,7 +21,7 @@ The whole idea fits in one line: AI compute creates heat, and smart systems give
 
 This publication is where I’ll think out loud about that. Expect essays on liquid cooling — and why warmer water, not colder water, is the real unlock; the economics of turning reject heat into revenue; the energy and grid story underneath the AI buildout; and the engineering details that decide whether any of it actually works.
 
-I’ll also serialize my book, _The Liquid Cooling Revolution_, chapter by chapter — starting with where this all came from, and how a sixty-year-old “old technology” suddenly became unavoidable.
+I’ll also serialize _The Liquid Cooling Revolution_, the book I co-wrote with Hui Wang, chapter by chapter — starting with where this all came from, and how a sixty-year-old “old technology” suddenly became unavoidable.
 
 My north star is on the masthead — make every watt count: more compute, less waste, a second life for the heat, and greater impact for people and planet.
 
