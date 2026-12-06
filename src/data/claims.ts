@@ -82,6 +82,15 @@ export const claims: Record<string, Claim> = {
     verifiedBy: 'Internal records; not third-party audited.',
     status: 'conditional',
   },
+  'heat-recovery-2m-m2': {
+    id: 'heat-recovery-2m-m2',
+    value: 'Over 2,000,000 m²',
+    statement: 'Heat-recovery systems delivered by our founding team supply heat to more than 2,000,000 m² of homes, greenhouses and industrial facilities.',
+    condition: 'Cumulative floor area heated by the heat-recovery part of the liquid-cooling equipment counted in deployed-1000mw (community and space heating, greenhouses, aquaculture and industrial facilities), delivered by the founding team through the company they built before NextGenergy, counted to the first quarter of 2026; not a NextGenergy installed base; not third-party audited.',
+    source: 'Founding team project records; see /company/track-record.',
+    verifiedBy: 'Internal records; not third-party audited.',
+    status: 'conditional',
+  },
   'case-aquaculture-25c': {
     id: 'case-aquaculture-25c',
     value: 'About 25 °C',
